@@ -184,7 +184,7 @@ namespace CulturalGuideBACKEND.Services
                 else
                 {
                     sb.AppendLine(isItalian
-                        ? $"In {municipality} können Sie wunderschöne historische Orte, die Marken und die Aktivitäten von ESN Camerino entdecken."
+                        ? $"In {municipality} können Sie wunderschöne historische Orte, die Dörfer der Marken und das Universitätsleben der UNICAM entdecken."
                         : $"In {municipality} können Sie wunderschöne historische Orte, erstklassige Museen und malerische Schweizer Landschaften entdecken.");
                 }
             }
@@ -207,8 +207,8 @@ namespace CulturalGuideBACKEND.Services
                 else
                 {
                     sb.AppendLine(isItalian
-                        ? $"In {municipality}, you can explore historic Italian landmarks, universities, and student life with ESN Camerino."
-                        : $"In {municipality}, you can explore historic landmarks, Swiss cultural heritage, and scenic alpine panoramas with ESN Olten.");
+                        ? $"In {municipality}, you can explore historic Italian landmarks, villages of the Marche and university life at UNICAM."
+                        : $"In {municipality}, you can explore historic landmarks, Swiss cultural heritage, and scenic walks along the Aare.");
                 }
             }
             else
@@ -230,7 +230,7 @@ namespace CulturalGuideBACKEND.Services
                 else
                 {
                     sb.AppendLine(isItalian
-                        ? $"A {municipality} puoi scoprire splendidi beni storici, borghi marchigiani, tesori d'arte e la comunità universitaria di ESN Camerino."
+                        ? $"A {municipality} puoi scoprire splendidi beni storici, borghi marchigiani, tesori d'arte e la vita universitaria di UNICAM."
                         : $"A {municipality} puoi scoprire splendidi beni storici, musei dell'inventario culturale svizzero e suggestive passeggiate panoramiche.");
                 }
             }

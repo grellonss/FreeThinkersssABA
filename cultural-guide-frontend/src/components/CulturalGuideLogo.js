@@ -2,8 +2,8 @@ import React from "react";
 
 /**
  * CulturalGuideLogo - Split Swiss & Italian Emblem
- * Left half: Swiss Red with White Cross (ESN Olten)
- * Right half: Italian Tricolor Green-White-Red (ESN Camerino)
+ * Left half: Swiss Red with White Cross (Olten)
+ * Right half: Italian Tricolor Green-White-Red (Camerino)
  */
 export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle = true, onClick }) {
     const emblemSizes = {
@@ -26,7 +26,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
             {/* Left 50% - Switzerland (Red + White Cross) */}
             <div
                 className="absolute top-0 left-0 w-1/2 h-full bg-[#D52B1E] flex items-center justify-center overflow-hidden"
-                title="Svizzera - ESN Olten"
+                title="Svizzera - Olten"
             >
                 {/* Swiss Cross */}
                 <div className="relative w-full h-full flex items-center justify-end pr-[2px]">
@@ -54,7 +54,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
             {/* Right 50% - Italy (Green / White / Red Tricolor) */}
             <div
                 className="absolute top-0 right-0 w-1/2 h-full flex overflow-hidden"
-                title="Italia - ESN Camerino"
+                title="Italia - Camerino"
             >
                 {/* Italian Green */}
                 <div className="w-1/3 h-full bg-[#008C45]" />
@@ -86,19 +86,19 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
 
             <div className="flex flex-col text-left">
                 <span className={`font-black tracking-tight leading-tight transition-colors ${
-                    size === "lg" ? "text-2xl md:text-3xl text-gray-900" :
-                    size === "sm" ? "text-base text-gray-900 group-hover:text-red-600" :
-                    "text-xl text-gray-900 group-hover:text-red-600"
+                    size === "lg" ? "text-2xl md:text-3xl" :
+                    size === "sm" ? "text-[15px] sm:text-base" :
+                    "text-xl"
                 }`}>
-                    <span className="text-red-600">Cultural</span>
-                    <span className="text-green-700 ml-1">Guide</span>
+                    <span className="text-red-600 dark:text-red-400">Cultural</span>
+                    <span className="text-green-700 dark:text-emerald-400 ml-1">Guide</span>
                 </span>
 
                 {showSubtitle && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-500 tracking-wide mt-0.5">
-                        <span className="inline-flex items-center text-red-600 font-bold">🇨🇭 Olten</span>
+                    <div className="hidden min-[380px]:flex items-center gap-1.5 text-[11px] font-semibold text-gray-500 tracking-wide mt-0.5">
+                        <span className="inline-flex items-center text-red-600 dark:text-red-400 font-bold">🇨🇭 Olten</span>
                         <span className="text-gray-300">•</span>
-                        <span className="inline-flex items-center text-green-700 font-bold">🇮🇹 Camerino</span>
+                        <span className="inline-flex items-center text-green-700 dark:text-emerald-400 font-bold">🇮🇹 Camerino</span>
                     </div>
                 )}
             </div>

@@ -46,10 +46,10 @@ namespace CulturalGuideBACKEND.Services
 
             var isIt = SwaggerEppoiApiService.IsItalianDestination(cleanCity, userPreference?.Country);
             var countryName = isIt ? "Italia" : "Svizzera";
-            var esnPartner = isIt ? "ESN Camerino (Italia)" : "ESN Olten (Svizzera)";
+            var university = isIt ? "UNICAM (Università di Camerino)" : "FHNW (Fachhochschule Nordwestschweiz)";
 
-            _logger.LogInformation("Building chat context for user {UserId} in city {City} ({Country}, partner {Partner}) with language {Language}.",
-                userId, cleanCity, countryName, esnPartner, langCode);
+            _logger.LogInformation("Building chat context for user {UserId} in city {City} ({Country}, university {University}) with language {Language}.",
+                userId, cleanCity, countryName, university, langCode);
 
             // Fetch POI details for this city
             var query = _db.CardItemDetails.Where(c => c.Municipality == cleanCity);
@@ -63,7 +63,7 @@ namespace CulturalGuideBACKEND.Services
 
             var sb = new StringBuilder();
             sb.AppendLine($"Destination: {cleanCity}, {countryName}");
-            sb.AppendLine($"Partner Organization: {esnPartner}");
+            sb.AppendLine($"Host university: {university}");
             if (userPreference != null)
             {
                 sb.AppendLine($"User Travel Window: {userPreference.StartTime:yyyy-MM-dd HH:mm} to {userPreference.EndTime:yyyy-MM-dd HH:mm}");

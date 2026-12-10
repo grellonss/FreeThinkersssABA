@@ -27,7 +27,7 @@ export function PasswordRecovery({ onBackToLogin }) {
         setIsLoading(true);
 
         try {
-            const response = await fetch("http://localhost:5203/api/auth/password-recovery", {
+            const response = await fetch("/api/auth/password-recovery", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -57,7 +57,7 @@ export function PasswordRecovery({ onBackToLogin }) {
     // -------------------------------
     if (emailSent) {
         return (
-            <div className="min-h-[calc(100vh-68px)] flex items-center justify-center py-8 px-4 sm:px-6">
+            <div className="flex justify-center px-4 py-6 sm:min-h-[calc(100vh-68px-6rem)] sm:items-center sm:px-6 sm:py-10">
                 <div className="w-full max-w-md">
                     <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-8 text-center transition-all">
                         <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 dark:bg-emerald-950/60 rounded-full mb-4">
@@ -90,9 +90,9 @@ export function PasswordRecovery({ onBackToLogin }) {
     // Input form
     // -------------------------------
     return (
-        <div className="min-h-[calc(100vh-68px)] flex items-center justify-center py-8 px-4 sm:px-6">
+        <div className="flex justify-center px-4 py-6 sm:min-h-[calc(100vh-68px-6rem)] sm:items-center sm:px-6 sm:py-10">
             <div className="w-full max-w-md">
-                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-7 sm:p-9 transition-all">
+                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
                     
                     <button
                         type="button"

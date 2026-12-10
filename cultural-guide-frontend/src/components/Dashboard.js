@@ -1,10 +1,11 @@
 import React from "react";
-import { ArrowRight, Bus, CalendarDays, Check, ClipboardList, Compass, MapPin, MessageSquare, Settings2 } from "lucide-react";
+import { ArrowRight, Bus, CalendarDays, Check, ClipboardList, Compass, MapPin, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { countryTheme } from "../theme";
 import { getTransportGuide } from "../data/transport";
 import { getArrivalGuide, loadDone } from "../data/arrival";
 import { cleanMunicipalityName } from "../services/apiUtils";
+import { UniversityPanel } from "./UniversityPanel";
 
 export function Dashboard({ user, preferences, onNavigate, onSwitchCountry }) {
     const { t, i18n } = useTranslation();
@@ -24,25 +25,27 @@ export function Dashboard({ user, preferences, onNavigate, onSwitchCountry }) {
 
     let dates = t("home_flexible_dates");
     if (preferences?.startTime && preferences?.endTime) {
-        const fmt = (d) => new Date(d).toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
+        // Per un semestre contano mese e anno, non il giorno
+        const long = new Date(preferences.endTime) - new Date(preferences.startTime) > 45 * 86400000;
+        const fmt = (d) => new Date(d).toLocaleDateString(i18n.language, long ? { month: "short", year: "numeric" } : { day: "numeric", month: "short" });
         dates = `${fmt(preferences.startTime)} – ${fmt(preferences.endTime)}`;
     }
 
-    const card = `group flex flex-col rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 ${theme.hoverBorder} ${theme.ring}`;
+    const card = `group flex flex-col rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 ${theme.hoverBorder} ${theme.ring}`;
     const cardCta = `mt-6 inline-flex items-center gap-2 self-start rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`;
     const iconBox = `flex h-12 w-12 items-center justify-center rounded-2xl ${theme.soft}`;
     const none = (text) => <p className="mt-4 flex-1 text-sm text-gray-500 dark:text-gray-400">{text}</p>;
 
     return (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div className="max-w-6xl mx-auto space-y-6 px-4 py-6 sm:px-6 sm:py-8">
 
             {/* HERO: dove sei e per quanto */}
             <header className="relative overflow-hidden rounded-3xl bg-gray-900">
                 <img src={theme.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20" />
-                <div className="relative flex min-h-[15rem] flex-col justify-end p-6 sm:p-8 text-white">
+                <div className="relative flex min-h-[13rem] sm:min-h-[15rem] flex-col justify-end p-5 sm:p-8 text-white">
                     <p className="text-sm font-medium text-white/85">{theme.flag} {theme.label}</p>
-                    <h1 className="mt-1 text-3xl sm:text-4xl font-bold tracking-tight">
+                    <h1 className="mt-1 text-2xl sm:text-4xl font-bold tracking-tight [text-wrap:balance]">
                         {t("home_hello", { name: firstName, city })}
                     </h1>
                     <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -60,8 +63,11 @@ export function Dashboard({ user, preferences, onNavigate, onSwitchCountry }) {
                 </div>
             </header>
 
+            {/* Annunci del referente universitario e link a corsi e International Office */}
+            <UniversityPanel city={city} theme={theme} />
+
             {/* TRE LIVELLI (interview International Office): obblighi, vita pratica, tempo libero */}
-            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
                 <button type="button" onClick={() => onNavigate("arrival")} className={card}>
                     <span className={iconBox}><ClipboardList className="h-6 w-6" /></span>
                     <h2 className="mt-4 text-2xl font-semibold text-gray-900 dark:text-white">{t("home_first_title")}</h2>
@@ -123,19 +129,6 @@ export function Dashboard({ user, preferences, onNavigate, onSwitchCountry }) {
                 </button>
             </div>
 
-            {/* ASSISTENTE */}
-            <button
-                type="button"
-                onClick={() => onNavigate("chatbot")}
-                className={`group mt-6 flex w-full items-center gap-4 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 ${theme.hoverBorder} ${theme.ring}`}
-            >
-                <span className={iconBox}><MessageSquare className="h-6 w-6" /></span>
-                <span className="flex-1">
-                    <span className="block text-lg font-semibold text-gray-900 dark:text-white">{t("home_chat_title")}</span>
-                    <span className="block text-base text-gray-600 dark:text-gray-300">{t("home_chat_desc")}</span>
-                </span>
-                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${theme.text}`} />
-            </button>
         </div>
     );
 }

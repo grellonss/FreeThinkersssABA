@@ -40,6 +40,13 @@ export function SwipeCarouselDetail({ item, onClose }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [item?.id, i18n.language]);
 
+    // Esc chiude il dettaglio, come le altre finestre dell'app
+    useEffect(() => {
+        const onKey = (e) => e.key === "Escape" && onClose();
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [onClose]);
+
     if (!item) return null;
 
     // -----------------------------------------------------------

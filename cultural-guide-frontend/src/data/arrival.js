@@ -1,7 +1,7 @@
 // shortcut: contenuti statici nel frontend, come data/transport.js; spostarli dietro un endpoint
 // quando UNICAM / FHNW o gli studenti dovranno aggiornarli senza toccare il codice.
 //
-// Fonti: interview Sprint 1 (studenti e ex ESN Camerino) e Sprint 2 (International Office FHNW e HSLU),
+// Fonti: interview Sprint 1 (studenti ed ex organizzatori di eventi a Camerino) e Sprint 2 (International Office FHNW e HSLU),
 // guide UNICAM / ERDIS, siti ufficiali linkati sotto. Le procedure legali restano generiche e rimandano
 // sempre alla fonte ufficiale (requisito emerso dalle interview con gli International Office).
 
@@ -15,11 +15,14 @@ const LINKS = {
     fhnwHousing: { label: "FHNW Accommodation", url: "https://www.fhnw.ch/en/business/degree-programmes/international/accommodation" },
     fhnwInfo: { label: "FHNW Info Switzerland", url: "https://www.fhnw.ch/en/degree-programmes/international/incoming/info-switzerland" },
     olten: { label: "Stadt Olten", url: "https://www.olten.ch" },
+    unicamCourses: { label: "UNICAM Courses", url: "https://www.unicam.it/international-student/courses" },
+    fhnwCourses: { label: "FHNW Course offer", url: "https://www.fhnw.ch/en/business/degree-programmes/international/offers-for-incoming-students" },
     bag: { label: "BAG / FOPH", url: "https://www.bag.admin.ch" },
 };
 
 // Struttura comune a tutte le lingue: ordine, fase, prerequisiti, link. I testi stanno sotto, per lingua.
 const CAMERINO_STEPS = [
+    { id: "courses", phase: "before", needs: [], links: [LINKS.unicamCourses] },
     { id: "visa", phase: "before", needs: [], links: [LINKS.visaIt] },
     { id: "codice", phase: "before", needs: [], links: [LINKS.agenzia] },
     { id: "housing", phase: "before", needs: [], links: [LINKS.erdis, LINKS.unicamIntl] },
@@ -34,6 +37,7 @@ const CAMERINO_STEPS = [
 const CAMERINO_TEXT = {
     it: {
         steps: {
+            courses: { title: "Corsi e learning agreement", text: "Scegli i corsi dall'offerta UNICAM per studenti internazionali e concordali nel learning agreement con la tua università di origine. Controlla la lingua di ogni corso: non tutti sono in inglese." },
             visa: { title: "Visto di studio (solo fuori UE)", text: "Se non sei cittadino UE o Schengen ti serve un visto per studio (tipo D) dall'ambasciata o dal consolato italiano. Inizia presto: un visto in ritardo può farti perdere la scadenza per ritirare le chiavi dell'alloggio." },
             codice: { title: "Codice fiscale", text: "Quasi tutto dipende da questo codice: iscrizione, abbonamento bus gratuito, mensa. Puoi chiederlo al consolato italiano prima di partire o a un ufficio dell'Agenzia delle Entrate. Chiedi all'International Office UNICAM se possono aiutarti.", bring: ["Passaporto o carta d'identità"] },
             housing: { title: "Alloggio e ritiro chiavi", text: "Residenze e mensa sono gestite da ERDIS Marche. Chiedi in anticipo quando e dove ritirare le chiavi e se serve un certificato medico: alcuni studenti lo hanno dovuto presentare per la residenza." },
@@ -52,6 +56,7 @@ const CAMERINO_TEXT = {
     },
     en: {
         steps: {
+            courses: { title: "Courses and learning agreement", text: "Choose your courses from the UNICAM offer for international students and agree them in the learning agreement with your home university. Check the language of each course: not all of them are taught in English." },
             visa: { title: "Study visa (non-EU only)", text: "If you are not an EU or Schengen citizen you need a study visa (type D) from the Italian embassy or consulate. Start early: a late visa can make you miss the deadline to collect your room keys." },
             codice: { title: "Tax code (codice fiscale)", text: "Almost everything depends on it: enrolment, the free bus pass, the canteen. You can request it from the Italian consulate before you leave or at an Agenzia delle Entrate office. Ask the UNICAM International Office whether they can help.", bring: ["Passport or ID card"] },
             housing: { title: "Housing and key collection", text: "Residences and the canteen are run by ERDIS Marche. Ask in advance when and where to collect the keys and whether a medical certificate is needed: some students had to show one for the residence." },
@@ -70,6 +75,7 @@ const CAMERINO_TEXT = {
     },
     de: {
         steps: {
+            courses: { title: "Kurse und Learning Agreement", text: "Wähle deine Kurse aus dem UNICAM-Angebot für internationale Studierende und vereinbare sie im Learning Agreement mit deiner Heimuniversität. Prüfe die Sprache jedes Kurses: Nicht alle werden auf Englisch unterrichtet." },
             visa: { title: "Studienvisum (nur Nicht-EU)", text: "Wenn du nicht aus der EU oder dem Schengen-Raum kommst, brauchst du ein Studienvisum (Typ D) von der italienischen Botschaft oder dem Konsulat. Fang früh an: Ein verspätetes Visum kann dazu führen, dass du die Frist für die Schlüsselübergabe verpasst." },
             codice: { title: "Steuernummer (codice fiscale)", text: "Fast alles hängt davon ab: Einschreibung, Gratis-Busabo, Mensa. Du kannst sie vor der Abreise beim italienischen Konsulat oder bei einem Büro der Agenzia delle Entrate beantragen. Frag das UNICAM International Office, ob es dir helfen kann.", bring: ["Pass oder Identitätskarte"] },
             housing: { title: "Wohnen und Schlüsselübergabe", text: "Wohnheime und Mensa betreibt ERDIS Marche. Frag vorher, wann und wo du die Schlüssel abholst und ob ein Arztzeugnis nötig ist: Einige Studierende mussten eines für das Wohnheim vorlegen." },
@@ -89,6 +95,7 @@ const CAMERINO_TEXT = {
 };
 
 const OLTEN_STEPS = [
+    { id: "courses", phase: "before", needs: [], links: [LINKS.fhnwCourses] },
     { id: "visa", phase: "before", needs: [], links: [LINKS.sem] },
     { id: "housing", phase: "before", needs: [], links: [LINKS.fhnwHousing] },
     { id: "register", phase: "first", needs: [], links: [LINKS.olten, LINKS.fhnwInfo] },
@@ -99,6 +106,7 @@ const OLTEN_STEPS = [
 const OLTEN_TEXT = {
     it: {
         steps: {
+            courses: { title: "Corsi e learning agreement", text: "Gli studenti in scambio scelgono i corsi dall'offerta per incoming della FHNW e preparano un learning agreement provvisorio già durante la candidatura. Servono almeno 15 ECTS per semestre." },
             visa: { title: "Visto (solo fuori UE/AELS)", text: "Se non sei cittadino UE o AELS controlla sul sito della Segreteria di Stato della migrazione se ti serve un visto e richiedilo per tempo." },
             housing: { title: "Cerca casa presto", text: "Trovare casa in Svizzera è difficile e caro. L'Accommodation Office della FHNW aiuta gli studenti in scambio e a Olten ci sono poche stanze a prezzi accessibili: chiedi subito." },
             register: { title: "Registrati in comune entro 14 giorni", text: "Annunciati all'ufficio controllo abitanti (Einwohnerkontrolle) del comune dove vivi entro 14 giorni dall'arrivo. Riceverai il permesso di soggiorno." },
@@ -109,6 +117,7 @@ const OLTEN_TEXT = {
     },
     en: {
         steps: {
+            courses: { title: "Courses and learning agreement", text: "Exchange students choose their courses from the FHNW offer for incoming students and draft a provisional learning agreement during the application. You need at least 15 ECTS per semester." },
             visa: { title: "Visa (non-EU/EFTA only)", text: "If you are not an EU or EFTA citizen, check on the State Secretariat for Migration website whether you need a visa and apply in good time." },
             housing: { title: "Look for housing early", text: "Housing in Switzerland is hard to find and expensive. The FHNW Accommodation Office helps exchange students, and Olten has only a few affordable rooms: ask right away." },
             register: { title: "Register with the municipality within 14 days", text: "Register at the residents' office (Einwohnerkontrolle) of the town where you live within 14 days of arrival. You will receive your residence permit." },
@@ -119,6 +128,7 @@ const OLTEN_TEXT = {
     },
     de: {
         steps: {
+            courses: { title: "Kurse und Learning Agreement", text: "Austauschstudierende wählen ihre Kurse aus dem FHNW-Angebot für Incomings und erstellen schon bei der Bewerbung ein provisorisches Learning Agreement. Pro Semester sind mindestens 15 ECTS nötig." },
             visa: { title: "Visum (nur Nicht-EU/EFTA)", text: "Wenn du nicht aus der EU oder EFTA kommst, prüfe auf der Website des Staatssekretariats für Migration, ob du ein Visum brauchst, und beantrage es rechtzeitig." },
             housing: { title: "Früh eine Wohnung suchen", text: "Wohnen in der Schweiz ist schwierig und teuer. Das Accommodation Office der FHNW hilft Austauschstudierenden, und in Olten gibt es nur wenige günstige Zimmer: frag sofort." },
             register: { title: "Innerhalb von 14 Tagen anmelden", text: "Melde dich innerhalb von 14 Tagen nach der Ankunft bei der Einwohnerkontrolle deines Wohnorts an. Du erhältst deine Aufenthaltsbewilligung." },

@@ -154,6 +154,19 @@ using (var scope = app.Services.CreateScope())
     try { db.Database.ExecuteSqlRaw("ALTER TABLE ProfileVector ADD COLUMN FirstName TEXT;"); } catch {}
     try { db.Database.ExecuteSqlRaw("ALTER TABLE ProfileVector ADD COLUMN LastName TEXT;"); } catch {}
 
+    // shortcut: tabella creata a mano come le colonne sopra, non con una migration EF; aggiungere una migration quando si sistemano le altre
+    db.Database.ExecuteSqlRaw(@"CREATE TABLE IF NOT EXISTS Announcements (
+        Id INTEGER PRIMARY KEY AUTOINCREMENT,
+        City TEXT NOT NULL,
+        Title TEXT NOT NULL,
+        Body TEXT NOT NULL,
+        Link TEXT NULL,
+        AuthorEmail TEXT NOT NULL,
+        CreatedAt TEXT NOT NULL);");
+
+    // Nessuna affiliazione con ESN: togliamo dalla cache le vecchie card "ESN hub"
+    db.Database.ExecuteSqlRaw("DELETE FROM CardItemDetails WHERE EntityId LIKE 'curated-%-esn-hub';");
+
     if (!db.Users.Any())
     {
         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
@@ -167,6 +180,16 @@ using (var scope = app.Services.CreateScope())
 
         u.PasswordHash = hasher.HashPassword(u, "Password123");
         db.Users.Add(u);
+        db.SaveChanges();
+    }
+
+    // Solo in sviluppo: un referente universitario di prova per pubblicare annunci (vedi "Referees" in appsettings.Development.json)
+    if (app.Environment.IsDevelopment() && !db.Users.Any(x => x.Email == "referee@example.com"))
+    {
+        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+        var referee = new User { Email = "referee@example.com", Name = "University Referee", EmailVerified = true };
+        referee.PasswordHash = hasher.HashPassword(referee, "Password123");
+        db.Users.Add(referee);
         db.SaveChanges();
     }
 }

@@ -43,7 +43,7 @@ export function LanguageSelector({ currentLanguage, onLanguageChange }) {
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-expanded={isOpen}
-                className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/80 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xs transition-all duration-150 text-xs font-semibold text-gray-700 dark:text-gray-200"
+                className="flex h-10 items-center gap-2 px-3 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/80 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xs transition-all duration-150 text-xs font-semibold text-gray-700 dark:text-gray-200"
             >
                 <span className="text-base leading-none">{currentLang.flag}</span>
                 <span className="hidden sm:inline font-medium">{currentLang.label}</span>

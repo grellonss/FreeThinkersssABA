@@ -22,8 +22,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         private readonly ILogger<SwaggerEppoiApiService> _logger;
         private readonly AppDbContext _db;
 
-        // Predefined Swiss Cities with accurate coordinates and high-res imagery (ESN Olten partner)
-        // Predefined Swiss Cities with accurate coordinates and authentic imagery (ESN Olten partner)
+        // Predefined Swiss Cities with accurate coordinates and high-res imagery
         private static readonly List<CityLocationInfo> SwissCities = new()
         {
             new("Olten", "SO", "CH", 47.3522, 7.9077, "https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=800"),
@@ -51,7 +50,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             new("Thun", "BE", "CH", 46.7580, 7.6280, "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=80")
         };
 
-        // Predefined Italian Cities (Marche & partners - ESN Camerino partner)
+        // Predefined Italian Cities (Marche)
         private static readonly List<CityLocationInfo> ItalianCities = new()
         {
             new("Camerino", "MC", "IT", 43.1364, 13.0683, "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino_veduta_04.jpg?width=800"),
@@ -987,7 +986,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             langCode switch { "it" => it, "de" => de, _ => en };
 
         // =====================
-        // AUTHENTIC CURATED SWISS SIGHTS PER CATEGORY (ESN Olten Partner)
+        // CURATED SWISS SIGHTS PER CATEGORY
         // =====================
         private List<EppoiUnifiedCardDTO> GetCuratedSwissCards(string cleanCity, CityLocationInfo city, string category, string langCode)
         {
@@ -1002,7 +1001,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                 Description = description, Latitude = lat, Longitude = lon, Language = langCode, Municipality = cleanCity
             };
 
-            // Olten specific highlights (ESN Olten partner)
+            // Olten specific highlights
             if (cleanCity.Equals("Olten", StringComparison.OrdinalIgnoreCase))
             {
                 list.Add(Card("curated-olten-holzbruecke",
@@ -1010,20 +1009,10 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     T("Simbolo di Olten", "Olten landmark", "Wahrzeichen von Olten"),
                     $"Brückengasse, 4600 Olten (SO), {ch}",
                     "https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=800",
-                    T("Lo storico ponte in legno coperto sull'Aare, risalente al 1803, punto d'incontro degli studenti internazionali e di ESN Olten.",
-                      "Historic covered wooden bridge over the Aare, built in 1803 and a meeting place for international students and ESN Olten.",
-                      "Die historische gedeckte Holzbrücke über die Aare von 1803, Treffpunkt der internationalen Studierenden und von ESN Olten."),
+                    T("Lo storico ponte in legno coperto sull'Aare, del 1803, che collega il centro storico alla riva destra del fiume.",
+                      "The historic covered wooden bridge over the Aare, built in 1803, linking the old town to the right bank of the river.",
+                      "Die historische gedeckte Holzbrücke über die Aare von 1803 verbindet die Altstadt mit dem rechten Flussufer."),
                     47.3512, 7.9048));
-
-                list.Add(Card("curated-olten-esn-hub",
-                    T("ESN Olten, punto d'incontro studenti", "ESN Olten student hub", "ESN Olten Studierendentreff"),
-                    "ESN Olten",
-                    "Riggenbachstrasse 16, 4600 Olten (FHNW Campus)",
-                    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
-                    T("Il punto di riferimento dell'Erasmus Student Network Olten: eventi interculturali, visite nel cantone Soletta e scambi linguistici.",
-                      "The home of Erasmus Student Network Olten: intercultural events, trips around the canton of Solothurn and language exchanges.",
-                      "Der Treffpunkt des Erasmus Student Network Olten: interkulturelle Events, Ausflüge im Kanton Solothurn und Sprachaustausch."),
-                    47.3489, 7.9021));
             }
 
             if (category.Contains("eat") || category.Contains("drink"))
@@ -1089,7 +1078,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         }
 
         // =====================
-        // AUTHENTIC CURATED ITALIAN SIGHTS PER CATEGORY (ESN Camerino & Marche Partner)
+        // CURATED ITALIAN SIGHTS PER CATEGORY
         // =====================
         private List<EppoiUnifiedCardDTO> GetCuratedItalianCards(string cleanCity, CityLocationInfo city, string category, string langCode)
         {
@@ -1104,7 +1093,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                 Description = description, Latitude = lat, Longitude = lon, Language = langCode, Municipality = cleanCity
             };
 
-            // Camerino specific highlights (ESN Camerino partner)
+            // Camerino specific highlights
             if (cleanCity.Equals("Camerino", StringComparison.OrdinalIgnoreCase))
             {
                 list.Add(Card("curated-camerino-rocca-borgesca",
@@ -1136,16 +1125,6 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                       "Founded in 1828 below the ducal walls, it holds over 1,000 species from the central Apennines and is run by the University of Camerino.",
                       "1828 unterhalb der Herzogsmauern gegründet, mit über 1000 Arten aus dem zentralen Apennin, betrieben von der Universität Camerino."),
                     43.1372, 13.0695));
-
-                list.Add(Card("curated-camerino-esn-hub",
-                    T("ESN Camerino, punto d'incontro studenti", "ESN Camerino student hub", "ESN Camerino Studierendentreff"),
-                    "ESN Camerino",
-                    $"Campus Universitario UNICAM, 62032 Camerino (MC), {italy}",
-                    "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
-                    T("Punto di riferimento per gli studenti Erasmus e internazionali: escursioni sui Sibillini, eventi e supporto all'arrivo.",
-                      "The reference point for Erasmus and international students: trips to the Sibillini, events and help when you arrive.",
-                      "Anlaufstelle für Erasmus- und internationale Studierende: Ausflüge in die Sibillinischen Berge, Events und Hilfe bei der Ankunft."),
-                    43.1360, 13.0670));
             }
 
             // Massignano specific highlights (original Eppoi Marche partner)
