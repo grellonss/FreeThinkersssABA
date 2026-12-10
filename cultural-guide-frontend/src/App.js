@@ -10,6 +10,7 @@ import { Chatbot } from "./components/Chatbot";
 import { Transport } from "./components/Transport";
 import { Arrival } from "./components/Arrival";
 import { useTranslation } from "react-i18next";
+import { MessageCircle } from "lucide-react";
 import { Header } from "./components/Header";
 
 export const AuthView = {
@@ -20,13 +21,24 @@ export const AuthView = {
     PROFILE_PREFERENCES: "profile_preferences",
     DASHBOARD: "dashboard",
     SWIPECAROUSEL: "swipecarousel",
-    CHATBOT: "chatbot",
     TRANSPORT: "transport",
     ARRIVAL: "arrival",
 };
 
 function App() {
     const [currentView, setCurrentView] = useState(AuthView.LOGIN);
+    // L'assistente vive in un pannello sempre raggiungibile; resta montato per non perdere la conversazione
+    const [chatOpen, setChatOpen] = useState(false);
+    const [chatStarted, setChatStarted] = useState(false);
+    const openChat = () => {
+        setChatStarted(true);
+        setChatOpen(true);
+    };
+
+    // Ogni cambio di schermata riparte dall'alto (su telefono si restava a metà pagina)
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [currentView]);
     const [user, setUser] = useState(null);
     const [activeCountry, setActiveCountry] = useState(() => localStorage.getItem("cultural_guide_country") || "CH");
     const [selectedCity, setSelectedCity] = useState(() => localStorage.getItem("cultural_guide_city") || "Olten");
@@ -59,7 +71,7 @@ function App() {
     };
 
     const [currentLanguage, setCurrentLanguage] = useState(() => localStorage.getItem("lang") || "it");
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const handleLanguageChange = (lang) => {
         setCurrentLanguage(lang);
@@ -130,6 +142,8 @@ function App() {
 
     const handleLogout = () => {
         setUser(null);
+        setChatOpen(false);
+        setChatStarted(false);
         localStorage.removeItem("jwt");
         localStorage.removeItem("user_email");
         setCurrentView(AuthView.LOGIN);
@@ -163,8 +177,21 @@ function App() {
         setCurrentView(AuthView.DASHBOARD);
     };
 
+    const goTo = (target) => {
+        const views = {
+            swipecarousel: AuthView.SWIPECAROUSEL,
+            transport: AuthView.TRANSPORT,
+            arrival: AuthView.ARRIVAL,
+            "profile-preferences": AuthView.PROFILE_PREFERENCES,
+        };
+        if (target === "chatbot") openChat();
+        else if (views[target]) setCurrentView(views[target]);
+    };
+    const backHome = () => setCurrentView(AuthView.DASHBOARD);
+    const showAssistant = user && ![AuthView.LOGIN, AuthView.REGISTER, AuthView.RECOVERY, AuthView.COUNTRY_SELECT].includes(currentView);
+
     return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-bold text-gray-500">Caricamento Cultural Guide...</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-bold text-gray-500">Cultural Guide…</div>}>
             <Header
                 activeCountry={user && currentView !== AuthView.COUNTRY_SELECT ? activeCountry : null}
                 selectedCity={user && currentView !== AuthView.COUNTRY_SELECT ? selectedCity : null}
@@ -187,9 +214,8 @@ function App() {
                 navigateToLogin={() => setCurrentView(AuthView.LOGIN)}
             />
 
-            <div style={{ paddingTop: 68 }} className="min-h-screen bg-slate-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+            <div className="min-h-screen overflow-x-hidden pt-[60px] sm:pt-[68px] pb-24 bg-slate-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
 
-                {/* 1. LOGIN */}
                 {currentView === AuthView.LOGIN && (
                     <LoginForm
                         onLogin={handleLogin}
@@ -198,7 +224,6 @@ function App() {
                     />
                 )}
 
-                {/* 2. REGISTER */}
                 {currentView === AuthView.REGISTER && (
                     <RegisterForm
                         onRegister={handleRegister}
@@ -206,21 +231,14 @@ function App() {
                     />
                 )}
 
-                {/* 3. RECOVERY */}
                 {currentView === AuthView.RECOVERY && (
-                    <PasswordRecovery
-                        onBackToLogin={() => setCurrentView(AuthView.LOGIN)}
-                    />
+                    <PasswordRecovery onBackToLogin={() => setCurrentView(AuthView.LOGIN)} />
                 )}
 
-                {/* 4. COUNTRY SELECTION (SWITZERLAND OR ITALY) */}
                 {currentView === AuthView.COUNTRY_SELECT && user && (
-                    <CountrySelection
-                        onSelectCountry={handleSelectCountry}
-                    />
+                    <CountrySelection onSelectCountry={handleSelectCountry} />
                 )}
 
-                {/* 5. COMPACT PROFILE & PREFERENCES (PROFILE + DATES + DESTINATION + CATEGORIES) */}
                 {currentView === AuthView.PROFILE_PREFERENCES && user && (
                     <ProfilePreferences
                         user={user}
@@ -228,39 +246,19 @@ function App() {
                         initialData={preferences}
                         onSwitchCountry={() => setCurrentView(AuthView.COUNTRY_SELECT)}
                         onComplete={handlePreferencesComplete}
-                        onBack={() => {
-                            if (preferences) {
-                                setCurrentView(AuthView.DASHBOARD);
-                            } else {
-                                setCurrentView(AuthView.COUNTRY_SELECT);
-                            }
-                        }}
+                        onBack={() => setCurrentView(preferences ? AuthView.DASHBOARD : AuthView.COUNTRY_SELECT)}
                     />
                 )}
 
-                {/* 6. MAIN 3-CARD DASHBOARD */}
                 {currentView === AuthView.DASHBOARD && user && (
                     <Dashboard
                         user={user}
                         preferences={preferences}
                         onSwitchCountry={() => setCurrentView(AuthView.COUNTRY_SELECT)}
-                        onNavigate={(target) => {
-                            if (target === "swipecarousel") {
-                                setCurrentView(AuthView.SWIPECAROUSEL);
-                            } else if (target === "chatbot") {
-                                setCurrentView(AuthView.CHATBOT);
-                            } else if (target === "transport") {
-                                setCurrentView(AuthView.TRANSPORT);
-                            } else if (target === "arrival") {
-                                setCurrentView(AuthView.ARRIVAL);
-                            } else if (target === "profile-preferences") {
-                                setCurrentView(AuthView.PROFILE_PREFERENCES);
-                            }
-                        }}
+                        onNavigate={goTo}
                     />
                 )}
 
-                {/* 7. SWIPE CAROUSEL (DIRECT ACCESS FROM RECOMMENDATION CARD) */}
                 {currentView === AuthView.SWIPECAROUSEL && user && (
                     <SwipeCarousel
                         key={`${activeCountry}-${selectedCity}-${currentLanguage}`}
@@ -269,41 +267,56 @@ function App() {
                         preferences={preferences}
                         activeCountry={activeCountry}
                         currentLanguage={currentLanguage}
-                        onBack={() => setCurrentView(AuthView.DASHBOARD)}
+                        onBack={backHome}
                         onNavigateToPreferences={() => setCurrentView(AuthView.PROFILE_PREFERENCES)}
                     />
                 )}
 
-                {/* ARRIVAL CHECKLIST */}
                 {currentView === AuthView.ARRIVAL && user && (
                     <Arrival
                         city={selectedCity}
                         activeCountry={activeCountry}
-                        onBack={() => setCurrentView(AuthView.DASHBOARD)}
+                        onBack={backHome}
                         onOpenTransport={() => setCurrentView(AuthView.TRANSPORT)}
-                        onOpenChat={() => setCurrentView(AuthView.CHATBOT)}
+                        onOpenChat={openChat}
                     />
                 )}
 
-                {/* TRANSPORT GUIDE */}
                 {currentView === AuthView.TRANSPORT && user && (
                     <Transport
                         city={selectedCity}
                         activeCountry={activeCountry}
-                        onBack={() => setCurrentView(AuthView.DASHBOARD)}
-                        onOpenChat={() => setCurrentView(AuthView.CHATBOT)}
+                        onBack={backHome}
+                        onOpenChat={openChat}
                     />
                 )}
-
-                {/* 8. CHATBOT (DIRECT ACCESS FROM CHATBOT CARD) */}
-                {currentView === AuthView.CHATBOT && user && (
-                    <Chatbot
-                        user={user}
-                        onBack={() => setCurrentView(AuthView.DASHBOARD)}
-                    />
-                )}
-
             </div>
+
+            {/* ASSISTENTE: icona sempre visibile, il pannello si apre sopra la pagina */}
+            {showAssistant && !chatOpen && (
+                <button
+                    type="button"
+                    onClick={openChat}
+                    aria-label={t("assistant_open")}
+                    title={t("assistant_open")}
+                    className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 ${
+                        activeCountry === "IT" ? "bg-emerald-700 focus-visible:ring-emerald-300" : "bg-red-800 focus-visible:ring-red-300"
+                    }`}
+                    style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+                >
+                    <MessageCircle className="h-6 w-6" />
+                </button>
+            )}
+            {user && chatStarted && (
+                <Chatbot
+                    user={user}
+                    name={preferences?.firstName || user.name}
+                    city={selectedCity}
+                    activeCountry={activeCountry}
+                    open={chatOpen}
+                    onClose={() => setChatOpen(false)}
+                />
+            )}
         </Suspense>
     );
 }

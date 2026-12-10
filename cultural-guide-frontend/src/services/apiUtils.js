@@ -1,6 +1,6 @@
 import { getAuthenticFallbackImage } from "./imageResolver";
 
-export const API_BASE_URL = "http://localhost:5203/api/eppoiapi";
+export const API_BASE_URL = "/api/eppoiapi";
 
 export const cleanMunicipalityName = (municipality) => {
     if (!municipality) return "Olten";
@@ -39,10 +39,7 @@ export const fetchCategoryCards = async (endpoint, municipality, language = "it"
         const items = Array.isArray(data) ? data : (data?.items || []);
 
         return items.map((item, idx) => {
-            let img = item.imagePath || item.image || item.primaryImage;
-            if (img && img.startsWith('/')) {
-                img = `http://localhost:5203${img}`;
-            }
+            const img = item.imagePath || item.image || item.primaryImage;
 
             const title = item.entityName || item.title || item.name || "Attrazione Culturale";
             const authenticImg = (!img || img.includes("photo-1568084680786-a84f91d1153c"))

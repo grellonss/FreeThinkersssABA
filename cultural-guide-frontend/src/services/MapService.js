@@ -39,10 +39,7 @@ export const fetchMap = async (municipality, language = "it") => {
         const markers = Array.isArray(data.markers) ? data.markers : [];
 
         const transformedMarkers = markers.map((item, idx) => {
-            let img = item.imagePath || item.image || item.primaryImage;
-            if (img && img.startsWith('/')) {
-                img = `http://localhost:5203${img}`;
-            }
+            const img = item.imagePath || item.image || item.primaryImage;
 
             const title = item.entityName || item.title || item.name || (country === "IT" ? "Attrazione Marche" : "Attrazione Svizzera");
             const authenticImg = (!img || img.includes("photo-1568084680786-a84f91d1153c"))

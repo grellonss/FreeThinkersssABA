@@ -75,6 +75,25 @@ npm run dev
 npm start
 ```
 
+Il dev server inoltra tutte le chiamate `/api` al backend (`src/setupProxy.js`), quindi il frontend non contiene indirizzi del backend.
+
+### 3. Provarla dal telefono
+
+1. Telefono e Mac devono essere sulla stessa rete Wi-Fi.
+2. Avvia backend e frontend come sopra.
+3. Nel terminale del frontend, `npm start` stampa una riga `On Your Network: http://192.168.x.x:3000`: apri quell'indirizzo dal browser del telefono.
+
+Il backend resta in ascolto solo sul Mac: è il dev server a inoltrargli le richieste.
+
+### 4. Account di prova (solo in sviluppo)
+
+| Account | Email | Password | Cosa può fare |
+| --- | --- | --- | --- |
+| Studente | `test@example.com` | `Password123` | Usa l'app |
+| Referente universitario | `referee@example.com` | `Password123` | Pubblica ed elimina gli annunci per Camerino e Olten |
+
+I referenti si configurano per destinazione nella sezione `Referees` di `appsettings*.json` (in `appsettings.Development.json` c'è quello di prova).
+
 ---
 
 ## 🗺️ Funzionalità Chiave

@@ -1,4 +1,4 @@
-// shortcut: contenuti statici nel frontend; quando ESN deve aggiornarli da sola (US 2.1.1 / 2.1.2)
+// shortcut: contenuti statici nel frontend; quando l'università deve aggiornarli da sola (US 2.1.1 / 2.1.2)
 // spostare questo stesso JSON dietro un endpoint del backend.
 //
 // Fonti Camerino (controllate a novembre 2026): unicam.it/studente/vivere-unicam/trasporti,
@@ -37,7 +37,7 @@ const CAMERINO = {
                     "Scarica l'app Contram Mobilità (Android e iOS) e registra la tessera.",
                     "Ogni mese rinnova dall'app: sezione Tessere, pulsante «Rinnova ora».",
                 ],
-                warning: "Sei in scambio o Erasmus? Le fonti ufficiali parlano di «studenti UNICAM idonei» senza citare gli studenti in mobilità: chiedi conferma a ESN Camerino o all'International Office prima di andare in biglietteria.",
+                warning: "Sei in scambio o Erasmus? Le fonti ufficiali parlano di «studenti UNICAM idonei» senza citare gli studenti in mobilità: chiedi conferma all'International Office UNICAM prima di andare in biglietteria.",
                 links: [
                     { label: "Trasporti UNICAM (pagina ufficiale)", url: L.unicam },
                     { label: "Contram", url: L.contram },
@@ -96,7 +96,7 @@ const CAMERINO = {
                     "Download the Contram Mobilità app (Android and iOS) and register the card.",
                     "Renew every month in the app: Tessere section, «Rinnova ora» button.",
                 ],
-                warning: "On exchange or Erasmus? Official sources say «eligible UNICAM students» and do not mention exchange students: confirm with ESN Camerino or the International Office before going to the ticket office.",
+                warning: "On exchange or Erasmus? Official sources say «eligible UNICAM students» and do not mention exchange students: confirm with the UNICAM International Office before going to the ticket office.",
                 links: [
                     { label: "UNICAM transport (official page)", url: L.unicam },
                     { label: "Contram", url: L.contram },
@@ -155,7 +155,7 @@ const CAMERINO = {
                     "Lade die App Contram Mobilità (Android und iOS) herunter und registriere die Karte.",
                     "Verlängere jeden Monat in der App: Bereich «Tessere», Knopf «Rinnova ora».",
                 ],
-                warning: "Im Austausch oder Erasmus? Die offiziellen Quellen nennen «berechtigte UNICAM-Studierende» und erwähnen Austauschstudierende nicht: frag bei ESN Camerino oder beim International Office nach, bevor du zum Schalter gehst.",
+                warning: "Im Austausch oder Erasmus? Die offiziellen Quellen nennen «berechtigte UNICAM-Studierende» und erwähnen Austauschstudierende nicht: frag beim UNICAM International Office nach, bevor du zum Schalter gehst.",
                 links: [
                     { label: "UNICAM Verkehr (offizielle Seite)", url: L.unicam },
                     { label: "Contram", url: L.contram },

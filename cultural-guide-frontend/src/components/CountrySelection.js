@@ -1,181 +1,78 @@
 import React from "react";
-import { CulturalGuideLogo } from "./CulturalGuideLogo";
-import { MapPin, Sparkles, GraduationCap, ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { countryTheme } from "../theme";
+
+const DESTINATIONS = [
+    {
+        country: "CH",
+        city: "Olten",
+        name: "country_switzerland",
+        tag: "country_switzerland_tag",
+        desc: "country_switzerland_desc",
+        dest: "country_ch_dest",
+        community: "country_ch_community",
+        assets: "country_ch_assets",
+        alt: "Alte Holzbrücke, Olten",
+    },
+    {
+        country: "IT",
+        city: "Camerino",
+        name: "country_italy",
+        tag: "country_italy_tag",
+        desc: "country_italy_desc",
+        dest: "country_it_dest",
+        community: "country_it_community",
+        assets: "country_it_assets",
+        alt: "Camerino",
+    },
+];
 
 export function CountrySelection({ onSelectCountry }) {
     const { t } = useTranslation();
 
     return (
-        <div className="min-h-[calc(100vh-68px)] py-3 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center">
-            <div className="max-w-5xl xl:max-w-6xl w-full">
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+            <header className="text-center">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white [text-wrap:balance]">
+                    {t("country_welcome_title")}
+                </h1>
+                <p className="mx-auto mt-2 max-w-2xl text-base text-gray-600 dark:text-gray-300">{t("country_welcome_desc")}</p>
+            </header>
 
-                {/* Hero section */}
-                <div className="text-center mb-3 sm:mb-4 flex flex-col items-center">
-                    {/* Logo */}
-                    <div className="inline-flex justify-center mb-1">
-                        <CulturalGuideLogo size="md" showText={true} showSubtitle={false} />
-                    </div>
-
-                    {/* Official Initiative Badge */}
-                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-gradient-to-r from-red-50 via-white to-emerald-50 dark:from-red-950/40 dark:via-gray-900 dark:to-emerald-950/40 border border-gray-200 dark:border-gray-800 rounded-full text-[11px] font-bold text-gray-700 dark:text-gray-300 shadow-xs mb-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                        <span>{t('country_official_subtitle', 'Iniziativa ufficiale in collaborazione con ESN Olten e ESN Camerino')}</span>
-                    </div>
-
-                    {/* Welcome Title */}
-                    <h1 className="mt-3 sm:mt-3.5 text-xl sm:text-2xl lg:text-3xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
-                        {t('country_welcome_title', 'Benvenuto in Cultural Guide')}
-                    </h1>
-
-                    <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-normal">
-                        {t('country_welcome_desc', 'Un ponte culturale e accademico tra ESN Olten (Svizzera) ed ESN Camerino (Italia). Scegli il territorio che desideri scoprire:')}
-                    </p>
-                </div>
-
-                {/* Dual Country Selection Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full items-stretch">
-
-                    {/* SWITZERLAND CARD */}
-                    <div
-                        onClick={() => onSelectCountry("CH", "Olten")}
-                        className="group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl border-2 border-gray-200/80 dark:border-gray-800 hover:border-red-700 dark:hover:border-red-600 bg-white dark:bg-gray-900 shadow-md flex flex-col justify-between"
-                    >
-                        <div>
-                            {/* Banner Immagine Allungato (h-52 sm:h-56 md:h-64) */}
-                            <div className="relative h-52 sm:h-56 md:h-64 overflow-hidden bg-gray-100 dark:bg-gray-800">
-                                <img
-                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=900"
-                                    alt=""
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    loading="eager"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-
-                                {/* Badge */}
-                                <div className="absolute top-2.5 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-800 text-white text-[10px] font-bold shadow-md">
-                                    <span>🇨🇭</span>
-                                    <span>ESN Olten Partner</span>
-                                </div>
-
-                                <div className="absolute bottom-2.5 left-3.5 right-3.5">
-                                    <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2 leading-tight">
-                                        <span>{t('country_switzerland', 'Svizzera')}</span>
-                                        <span className="text-red-300 text-[11px] font-semibold tracking-normal">{t('country_switzerland_tag', 'Elvezia')}</span>
-                                    </h3>
-                                    <p className="text-white/80 text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5">
-                                        {t('country_switzerland_hub', 'Hub Centrale: Olten (Canton Soletta) & Grandi Città')}
-                                    </p>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+                {DESTINATIONS.map((d) => {
+                    const theme = countryTheme(d.country);
+                    return (
+                        <button
+                            key={d.country}
+                            type="button"
+                            onClick={() => onSelectCountry(d.country, d.city)}
+                            className={`group flex flex-col overflow-hidden rounded-3xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-4 ${theme.hoverBorder} ${theme.ring}`}
+                        >
+                            <div className="relative h-40 w-full overflow-hidden sm:h-56">
+                                <img src={theme.image} alt={d.alt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                                <div className="absolute bottom-3 left-4 right-4 text-white">
+                                    <p className="text-sm font-medium text-white/85">{theme.flag} {theme.label}</p>
+                                    <h2 className="text-2xl font-bold">{t(d.name)}</h2>
                                 </div>
                             </div>
-
-                            {/* Card Body */}
-                            <div className="p-3.5 sm:p-4 bg-white dark:bg-gray-900">
-                                <p className="text-gray-600 dark:text-gray-300 text-xs leading-relaxed mb-2.5 line-clamp-2">
-                                    {t('country_switzerland_desc', 'Esplora il cuore della Svizzera tra lo storico ponte in legno coperto di Olten (Alte Holzbrücke), i percorsi lungo il fiume Aare, le vette alpine e le eccellenze elvetiche.')}
-                                </p>
-
-                                {/* Highlights */}
-                                <div className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-medium">
-                                    <div className="flex items-center gap-2">
-                                        <MapPin className="w-3.5 h-3.5 text-red-800 dark:text-red-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>{t('country_dest_label')}:</strong> {t('country_ch_dest')}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <GraduationCap className="w-3.5 h-3.5 text-red-800 dark:text-red-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>Community:</strong> {t('country_ch_community')}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Sparkles className="w-3.5 h-3.5 text-red-800 dark:text-red-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>{t('country_assets_label')}:</strong> {t('country_ch_assets')}</span>
-                                    </div>
-                                </div>
+                            <div className="flex flex-1 flex-col p-5">
+                                <p className="text-[15px] text-gray-600 dark:text-gray-300">{t(d.desc)}</p>
+                                <ul className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                                    <li className="flex gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_dest_label")}:</strong> {t(d.dest)}</span></li>
+                                    <li className="flex gap-2"><GraduationCap className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_uni_label")}:</strong> {t(d.community)}</span></li>
+                                    <li className="flex gap-2"><Sparkles className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_assets_label")}:</strong> {t(d.assets)}</span></li>
+                                </ul>
+                                <span className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}>
+                                    {t(d.country === "IT" ? "country_italy_btn" : "country_switzerland_btn")}
+                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </span>
                             </div>
-                        </div>
-
-                        {/* Action Button */}
-                        <div className="p-3.5 sm:p-4 pt-0 bg-white dark:bg-gray-900">
-                            <button
-                                type="button"
-                                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-800 to-rose-900 hover:from-red-900 hover:to-rose-950 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm group-hover:shadow-md transition-all"
-                            >
-                                <span>{t('country_switzerland_btn', 'Esplora la Svizzera')}</span>
-                                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* ITALY CARD */}
-                    <div
-                        onClick={() => onSelectCountry("IT", "Camerino")}
-                        className="group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl border-2 border-gray-200/80 dark:border-gray-800 hover:border-emerald-600 dark:hover:border-emerald-500 bg-white dark:bg-gray-900 shadow-md flex flex-col justify-between"
-                    >
-                        <div>
-                            {/* Banner Immagine Allungato (h-52 sm:h-56 md:h-64) */}
-                            <div className="relative h-52 sm:h-56 md:h-64 overflow-hidden bg-gray-100 dark:bg-gray-800">
-                                <img
-                                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Camerino_veduta_04.jpg?width=900"
-                                    alt=""
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    loading="eager"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-
-                                {/* Badge */}
-                                <div className="absolute top-2.5 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold shadow-md">
-                                    <span>🇮🇹</span>
-                                    <span>ESN Camerino Partner</span>
-                                </div>
-
-                                <div className="absolute bottom-2.5 left-3.5 right-3.5">
-                                    <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2 leading-tight">
-                                        <span>{t('country_italy', 'Italia')}</span>
-                                        <span className="text-emerald-300 text-[11px] font-semibold tracking-normal">{t('country_italy_tag', 'Marche & Territorio')}</span>
-                                    </h3>
-                                    <p className="text-white/80 text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5">
-                                        {t('country_italy_hub', 'Hub Centrale: Camerino (Città Ducale UNICAM) & Borghi')}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Card Body */}
-                            <div className="p-3.5 sm:p-4 bg-white dark:bg-gray-900">
-                                <p className="text-gray-600 dark:text-gray-300 text-xs leading-snug mb-2.5 line-clamp-2">
-                                    {t('country_italy_desc', 'Scopri il fascino senza tempo dell\'Italia centrale tra le mura rinascimentali della Rocca Borgesca di Camerino, l\'Università UNICAM (1336), l\'Appennino e la cucina marchigiana.')}
-                                </p>
-
-                                {/* Highlights */}
-                                <div className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-medium">
-                                    <div className="flex items-center gap-2">
-                                        <MapPin className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>{t('country_dest_label')}:</strong> Camerino, Urbino, Ascoli Piceno, Macerata, Jesi</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <GraduationCap className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>Community:</strong> {t('country_it_community')}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
-                                        <span className="truncate"><strong>{t('country_assets_label')}:</strong> {t('country_it_assets')}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Action Button */}
-                        <div className="p-3.5 sm:p-4 pt-0 bg-white dark:bg-gray-900">
-                            <button
-                                type="button"
-                                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-green-800 hover:from-emerald-800 hover:to-green-900 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm group-hover:shadow-md transition-all"
-                            >
-                                <span>{t('country_italy_btn', 'Esplora l\'Italia')}</span>
-                                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-
+                        </button>
+                    );
+                })}
             </div>
         </div>
     );

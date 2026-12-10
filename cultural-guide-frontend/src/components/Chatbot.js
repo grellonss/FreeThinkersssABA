@@ -1,322 +1,158 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Send, ArrowLeft, MapPin, User as UserIcon, Bot, Sparkles } from 'lucide-react';
-import { toast } from 'sonner';
+import React, { useEffect, useRef, useState } from "react";
+import { Bot, Send, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { countryTheme } from "../theme";
+import { cleanMunicipalityName } from "../services/apiUtils";
 
-export function Chatbot({ user, onBack }) {
+// Le risposte usano **grassetto** in stile Markdown: lo rendiamo senza interpretare altro HTML.
+const withBold = (text) =>
+    String(text).split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
+// Pannello dell'assistente: a tutto schermo sul telefono, finestra in basso a destra su desktop.
+export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
     const { t, i18n } = useTranslation();
-    const storedCountry = localStorage.getItem("cultural_guide_country") || "CH";
-    const storedCity = localStorage.getItem("cultural_guide_city") || (storedCountry === "IT" ? "Camerino" : "Olten");
+    const theme = countryTheme(activeCountry);
+    const cityName = cleanMunicipalityName(city);
 
-    const [selectedCity, setSelectedCity] = useState(storedCity);
-    const [activeCountry, setActiveCountry] = useState(storedCountry);
-    const isIt = activeCountry === "IT";
-
-    // Country Theme styles: Bordeaux Red for CH vs Emerald Green for IT
-    const themeBgBtn = isIt ? "bg-emerald-700 hover:bg-emerald-800 text-white" : "bg-red-800 hover:bg-red-900 text-white";
-    const themeText = isIt ? "text-emerald-700 hover:text-emerald-800" : "text-red-800 hover:text-red-900";
-    const themeHighlight = isIt ? "text-emerald-700" : "text-red-800";
-    const themeBadgeClass = isIt ? "bg-emerald-50 text-emerald-900 border-emerald-200" : "bg-red-50 text-red-900 border-red-200";
-    const themeFocusBorder = isIt ? "focus:border-emerald-600" : "focus:border-red-800";
-    const themeUserBubble = isIt ? "bg-emerald-700 text-white" : "bg-red-800 text-white";
-
-    const [messages, setMessages] = useState([
-        {
-            id: '1',
-            text: i18n.language === 'de'
-                ? `Hallo ${user?.name || ''}! Ich bin Ihr persönlicher Kulturführer für ${isIt ? 'Italien & ESN Camerino' : 'die Schweiz & ESN Olten'}. Wie kann ich Ihnen bei Ihrem Aufenthalt in ${storedCity} behilflich sein?`
-                : i18n.language === 'en'
-                    ? `Hello ${user?.name || ''}! I am your Cultural Guide assistant for ${isIt ? 'Italy & ESN Camerino' : 'Switzerland & ESN Olten'}. How can I help you explore ${storedCity} today?`
-                    : `Ciao ${user?.name || ''}! Sono il tuo assistente per la Cultural Guide (${isIt ? 'ESN Camerino 🇮🇹' : 'ESN Olten 🇨🇭'}). Come posso aiutarti a scoprire ${storedCity} oggi? Chiedimi cosa visitare, dove mangiare o consigli per studenti!`,
-            sender: 'bot',
-            timestamp: new Date(),
-        },
-    ]);
-    const [inputText, setInputText] = useState('');
+    const [messages, setMessages] = useState([]);
+    const [inputText, setInputText] = useState("");
     const [isTyping, setIsTyping] = useState(false);
-    const messagesEndRef = useRef(null);
+    const endRef = useRef(null);
     const inputRef = useRef(null);
-    const [loading, setLoading] = useState(false);
 
-    const [startSelection, setStartSelection] = useState({ date: null, hour: null });
-    const [endSelection, setEndSelection] = useState({ date: null, hour: null });
-    const [profileVector, setProfileVector] = useState(null);
-
-    // Auto-scroll to bottom
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages, isTyping]);
+        endRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [messages, isTyping, open]);
 
-    // Check preferences
     useEffect(() => {
-        if (!user) return;
+        if (!open) return undefined;
+        inputRef.current?.focus();
+        const onKey = (e) => e.key === "Escape" && onClose();
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open, onClose]);
 
-        const checkUserProfileVector = async () => {
-            setLoading(true);
-            try {
-                const userId = user.id || user.email;
-                const response = await fetch(
-                    `http://localhost:5203/api/eppoiapi/profile-vector/${encodeURIComponent(userId)}`,
-                    {
-                        method: "GET",
-                        headers: { "Content-Type": "application/json" },
-                        credentials: "include",
-                    }
-                );
-
-                if (response.ok) {
-                    const vector = await response.json();
-                    setProfileVector(vector);
-                    if (vector.municipality) setSelectedCity(vector.municipality);
-                    if (vector.country) setActiveCountry(vector.country);
-                } else {
-                    const local = localStorage.getItem("cultural_guide_preferences");
-                    if (local) {
-                        const parsed = JSON.parse(local);
-                        setProfileVector(parsed);
-                        if (parsed.municipality) setSelectedCity(parsed.municipality);
-                        if (parsed.country) setActiveCountry(parsed.country);
-                    }
-                }
-            } catch (err) {
-                console.warn("User preferences sync note:", err);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        checkUserProfileVector();
-    }, [user]);
-
-    // Time availability
-    useEffect(() => {
-        if (!profileVector) return;
-        if (profileVector.startTime) {
-            const startDate = new Date(profileVector.startTime);
-            setStartSelection({
-                date: startDate,
-                hour: startDate.getHours()
-            });
-        }
-        if (profileVector.endTime) {
-            const endDate = new Date(profileVector.endTime);
-            setEndSelection({
-                date: endDate,
-                hour: endDate.getHours()
-            });
-        }
-    }, [profileVector]);
-
-    const isTimeAvailabilityReady =
-        startSelection?.date &&
-        startSelection?.hour !== null &&
-        endSelection?.date &&
-        endSelection?.hour !== null;
-
-    const sendMessage = async () => {
-        if (!inputText.trim()) return;
-
-        const userMessage = {
-            id: Date.now().toString(),
-            text: inputText.trim(),
-            sender: 'user',
-            timestamp: new Date(),
-        };
-
-        setMessages((prev) => [...prev, userMessage]);
-        const messageToSend = inputText.trim();
-        setInputText('');
+    const send = async (text) => {
+        const message = text.trim();
+        if (!message || isTyping) return;
+        setMessages((prev) => [...prev, { id: Date.now(), sender: "user", text: message }]);
+        setInputText("");
         setIsTyping(true);
-
         try {
-            const userId = user.id || user.email || 'visitor';
-            const currentLang = i18n.language || 'it';
-
-            const response = await fetch('http://localhost:5203/api/chatbot/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+            const response = await fetch("/api/chatbot/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    userId: userId.toString(),
-                    municipality: selectedCity,
-                    language: currentLang,
-                    message: messageToSend,
+                    userId: String(user?.id || user?.email || "visitor"),
+                    municipality: cityName,
+                    language: i18n.language || "it",
+                    message,
                 }),
             });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
-
-            const botResponse = {
-                id: (Date.now() + 1).toString(),
-                text: data.response || t('chatbot.errorSending'),
-                sender: 'bot',
-                timestamp: new Date(data.responseDate) || new Date(),
-            };
-
-            setMessages((prev) => [...prev, botResponse]);
+            setMessages((prev) => [...prev, { id: Date.now() + 1, sender: "bot", text: data.response || t("assistant_error") }]);
         } catch (error) {
-            console.error('Error sending message:', error);
-            const errorMessage = {
-                id: (Date.now() + 1).toString(),
-                text: t('chatbot.errorSending', 'Si è verificato un errore di connessione. Riprova tra poco.'),
-                sender: 'bot',
-                timestamp: new Date(),
-            };
-            setMessages((prev) => [...prev, errorMessage]);
-            toast.error(t('chatbot.errorSending', 'Errore durante l\'invio del messaggio'));
+            console.error("Error sending message:", error);
+            setMessages((prev) => [...prev, { id: Date.now() + 1, sender: "bot", text: t("assistant_error"), error: true }]);
         } finally {
             setIsTyping(false);
         }
     };
 
-    const handleKeyPress = (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            sendMessage();
-        }
-    };
+    const suggestions = [t("assistant_suggest_1"), t("assistant_suggest_2"), t("assistant_suggest_3")];
+    const bubble = "max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap";
+    const botBubble = `${bubble} rounded-tl-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700`;
 
     return (
-        <div className="min-h-5 p-4 md:p-8 flex items-center justify-center">
-            <div className="w-full max-w-4xl h-[calc(100vh-8rem)] flex flex-col">
+        <section
+            hidden={!open}
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="assistant-title"
+            className={`${open ? "flex" : "hidden"} fixed inset-0 z-50 flex-col bg-slate-50 dark:bg-gray-950 sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(640px,calc(100vh-6rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-gray-200 sm:dark:border-gray-800 sm:shadow-2xl`}
+            style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+            <header className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3">
+                <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${theme.soft}`}>
+                    <Bot className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                    <h2 id="assistant-title" className="font-semibold text-gray-900 dark:text-white">{t("assistant_title")}</h2>
+                    <p className="truncate text-xs text-gray-500 dark:text-gray-400">{theme.flag} {cityName} · {t("assistant_subtitle")}</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label={t("carousel_close")}
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+                >
+                    <X className="h-5 w-5" />
+                </button>
+            </header>
 
-                {/* Header */}
-                <div className="bg-white dark:bg-gray-900 rounded-t-3xl shadow-lg p-6 border-b border-gray-100 dark:border-gray-800">
-                    <button
-                        onClick={onBack}
-                        className={`inline-flex items-center gap-2 font-bold text-xs transition-colors mb-4 ${themeText}`}
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span>{t('carousel_back_dashboard', 'Torna alla Dashboard')}</span>
-                    </button>
+            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+                <div className="flex justify-start">
+                    <p className={botBubble}>{t("assistant_greeting", { name: name || "", city: cityName })}</p>
+                </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <div className="flex items-center gap-2 mb-1">
-                                <h1 className="text-2xl font-black text-gray-900 dark:text-white">{t('dashboard_card3_title', 'Assistente Chatbot')}</h1>
-                                <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border shadow-2xs ${themeBadgeClass}`}>
-                                    {isIt ? "ESN Camerino 🇮🇹" : "ESN Olten 🇨🇭"}
-                                </span>
-                            </div>
-                            <p className="text-gray-500 dark:text-gray-400 text-xs">
-                                {t('chatbot.subtitle', 'Fammi domande su punti d\'interesse, eventi e consigli')} · {selectedCity}
-                            </p>
-                        </div>
-
-                        {!loading && (
-                            <div className="flex flex-wrap items-center gap-2">
-                                <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold ${themeBadgeClass}`}>
-                                    <MapPin className={`w-3.5 h-3.5 ${themeHighlight}`} />
-                                    <span>{selectedCity} ({isIt ? "IT" : "CH"})</span>
-                                </div>
-                                {isTimeAvailabilityReady && (
-                                    <div className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold ${themeBadgeClass}`}>
-                                        <Sparkles className={`w-3.5 h-3.5 ${themeHighlight}`} />
-                                        <span>{t('chatbot_period_set')}</span>
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                {messages.length === 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                        {suggestions.map((s) => (
+                            <button
+                                key={s}
+                                type="button"
+                                onClick={() => send(s)}
+                                className={`rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-200 transition-colors ${theme.hoverBorder}`}
+                            >
+                                {s}
+                            </button>
+                        ))}
                     </div>
-                </div>
+                )}
 
-                {/* Messages Container */}
-                <div className="flex-1 bg-gray-50/70 dark:bg-gray-950/70 overflow-y-auto p-6 space-y-4">
-                    {messages.map((message) => (
-                        <div
-                            key={message.id}
-                            className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                        >
-                            <div className={`flex gap-3 max-w-[85%] ${message.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                                {/* Avatar */}
-                                <div
-                                    className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${
-                                        message.sender === 'user'
-                                            ? themeUserBubble
-                                            : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200'
-                                    }`}
-                                >
-                                    {message.sender === 'user' ? (
-                                        <UserIcon className="w-4 h-4" />
-                                    ) : (
-                                        <Bot className={`w-4 h-4 ${themeHighlight}`} />
-                                    )}
-                                </div>
-
-                                {/* Message Bubble */}
-                                <div>
-                                    <div
-                                        className={`rounded-2xl px-5 py-3.5 text-sm leading-relaxed shadow-sm ${
-                                            message.sender === 'user'
-                                                ? `${themeUserBubble} rounded-tr-none font-medium`
-                                                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-tl-none border border-gray-100 dark:border-gray-700/80 whitespace-pre-wrap'
-                                        }`}
-                                    >
-                                        <p>{message.text}</p>
-                                    </div>
-                                    <p className={`text-[10px] text-gray-400 mt-1 ${message.sender === 'user' ? 'text-right' : 'text-left'}`}>
-                                        {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-
-                    {/* Typing Indicator */}
-                    {isTyping && (
-                        <div className="flex justify-start">
-                            <div className="flex gap-3 max-w-[85%]">
-                                <div className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                                    <Bot className={`w-4 h-4 ${themeHighlight}`} />
-                                </div>
-                                <div className="bg-white dark:bg-gray-800 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 dark:border-gray-700 px-5 py-4">
-                                    <div className="flex gap-1.5 items-center">
-                                        <div className={`w-2 h-2 rounded-full animate-bounce ${isIt ? 'bg-emerald-600' : 'bg-red-700'}`} style={{ animationDelay: '0ms' }} />
-                                        <div className={`w-2 h-2 rounded-full animate-bounce ${isIt ? 'bg-emerald-600' : 'bg-red-700'}`} style={{ animationDelay: '150ms' }} />
-                                        <div className={`w-2 h-2 rounded-full animate-bounce ${isIt ? 'bg-emerald-600' : 'bg-red-700'}`} style={{ animationDelay: '300ms' }} />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
-                    <div ref={messagesEndRef} />
-                </div>
-
-                {/* Input Container */}
-                <div className="bg-white dark:bg-gray-900 rounded-b-3xl shadow-xl p-4 border-t border-gray-100 dark:border-gray-800">
-                    <div className="flex gap-3 items-end">
-                        <div className="flex-1 relative">
-                            <input
-                                ref={inputRef}
-                                type="text"
-                                value={inputText}
-                                onChange={(e) => setInputText(e.target.value)}
-                                onKeyPress={handleKeyPress}
-                                placeholder={t('chatbot.typePlaceholder', 'Scrivi una domanda sulla tua destinazione...')}
-                                disabled={isTyping}
-                                className={`w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl text-sm font-medium ${themeFocusBorder} focus:outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed`}
-                            />
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={sendMessage}
-                            disabled={isTyping || !inputText.trim()}
-                            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${themeBgBtn}`}
-                        >
-                            <Send className="w-5 h-5" />
-                        </button>
+                {messages.map((m) => (
+                    <div key={m.id} className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"}`}>
+                        <p className={m.sender === "user" ? `${bubble} rounded-tr-sm ${theme.solid}` : botBubble}>{withBold(m.text)}</p>
                     </div>
-                </div>
+                ))}
 
+                {isTyping && (
+                    <div className="flex justify-start">
+                        <p className={`${botBubble} text-gray-500`}>{t("assistant_typing")}</p>
+                    </div>
+                )}
+                <div ref={endRef} />
             </div>
-        </div>
+
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    send(inputText);
+                }}
+                className="flex items-end gap-2 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3"
+            >
+                <label htmlFor="assistant-input" className="sr-only">{t("assistant_placeholder")}</label>
+                <input
+                    id="assistant-input"
+                    ref={inputRef}
+                    type="text"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                    placeholder={t("assistant_placeholder")}
+                    disabled={isTyping}
+                    className="min-w-0 flex-1 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gray-400 disabled:opacity-60"
+                />
+                <button
+                    type="submit"
+                    disabled={isTyping || !inputText.trim()}
+                    aria-label={t("assistant_send")}
+                    className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-colors disabled:opacity-50 ${theme.solid}`}
+                >
+                    <Send className="h-5 w-5" />
+                </button>
+            </form>
+        </section>
     );
 }
 

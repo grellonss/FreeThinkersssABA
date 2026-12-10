@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Lock, LogIn, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { Mail, Lock, LogIn, ArrowRight, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CulturalGuideLogo } from "./CulturalGuideLogo";
 
@@ -31,7 +31,7 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
         setIsLoading(true);
 
         try {
-            const response = await fetch("http://localhost:5203/api/auth/login", {
+            const response = await fetch("/api/auth/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -67,21 +67,16 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
     };
 
     return (
-        <div className="min-h-[calc(100vh-68px)] flex items-center justify-center py-8 px-4 sm:px-6">
+        <div className="flex justify-center px-4 py-6 sm:min-h-[calc(100vh-68px-6rem)] sm:items-center sm:px-6 sm:py-10">
             <div className="w-full max-w-md">
 
                 {/* Main Glassmorphic Card */}
-                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-7 sm:p-9 transition-all">
+                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
 
                     {/* Brand & Partner Badge */}
                     <div className="text-center mb-6 flex flex-col items-center">
                         <div className="mb-3">
-                            <CulturalGuideLogo size="md" showText={true} showSubtitle={false} />
-                        </div>
-
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-red-50 via-white to-emerald-50 dark:from-red-950/40 dark:via-gray-800 dark:to-emerald-950/40 border border-gray-200 dark:border-gray-700/80 rounded-full text-[11px] font-bold text-gray-700 dark:text-gray-300 shadow-xs mb-3">
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                            <span>ESN Olten 🇨🇭 & ESN Camerino 🇮🇹</span>
+                            <CulturalGuideLogo size="md" showText={true} showSubtitle={true} />
                         </div>
 
                         <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
