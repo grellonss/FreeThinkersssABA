@@ -22,9 +22,9 @@ const LINKS = {
 
 // Struttura comune a tutte le lingue: ordine, fase, prerequisiti, link. I testi stanno sotto, per lingua.
 const CAMERINO_STEPS = [
+    { id: "codice", phase: "before", needs: [], links: [LINKS.agenzia] },
     { id: "courses", phase: "before", needs: [], links: [LINKS.unicamCourses] },
     { id: "visa", phase: "before", needs: [], links: [LINKS.visaIt] },
-    { id: "codice", phase: "before", needs: [], links: [LINKS.agenzia] },
     { id: "housing", phase: "before", needs: [], links: [LINKS.erdis, LINKS.unicamIntl] },
     { id: "health", phase: "before", needs: [], links: [] },
     { id: "enrol", phase: "first", needs: ["codice"], links: [LINKS.unicamIntl] },
@@ -161,9 +161,19 @@ export function getArrivalGuide(city, lang) {
 // shortcut: avanzamento salvato solo nel browser; spostarlo nel profilo utente sul backend se serve tra dispositivi.
 const key = (city) => `arrival_done_${localStorage.getItem("user_email") || ""}_${(city || "").trim().toLowerCase()}`;
 
+// Passi fatti che hanno ancora tutti i prerequisiti: toglierne uno toglie a catena quelli che ne dipendono.
+// Conta sul fatto che i prerequisiti vengono prima nell'elenco (verificato nei test).
+const validDone = (steps, done) =>
+    steps.reduce((ok, s) => (done.includes(s.id) && s.needs.every((n) => ok.includes(n)) ? [...ok, s.id] : ok), []);
+
+// Spunta o toglie la spunta a un passo; un passo bloccato resta com'è.
+export const toggleStep = (steps, done, id) =>
+    validDone(steps, done.includes(id) ? done.filter((d) => d !== id) : [...done, id]);
+
 export function loadDone(city) {
     try {
-        return JSON.parse(localStorage.getItem(key(city))) || [];
+        const steps = GUIDES[(city || "").trim().toLowerCase()]?.steps || [];
+        return validDone(steps, JSON.parse(localStorage.getItem(key(city))) || []);
     } catch {
         return [];
     }

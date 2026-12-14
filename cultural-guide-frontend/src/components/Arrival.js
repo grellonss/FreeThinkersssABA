@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Info, MessageSquare, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Info, Lock, MessageSquare, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { countryTheme } from "../theme";
-import { getArrivalGuide, loadDone, saveDone } from "../data/arrival";
+import { getArrivalGuide, loadDone, saveDone, toggleStep } from "../data/arrival";
 import { cleanMunicipalityName } from "../services/apiUtils";
 
 const PHASES = ["before", "first", "later"];
@@ -14,11 +14,21 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
     const guide = getArrivalGuide(cityName, i18n.language);
     const [done, setDone] = useState(() => loadDone(cityName));
 
-    const toggle = (id) => {
-        const next = done.includes(id) ? done.filter((d) => d !== id) : [...done, id];
+    // Passo di cui si sta per togliere la spunta, se altri passi fatti ne dipendono
+    const [confirming, setConfirming] = useState(null);
+
+    const alsoUnticked = (id) => {
+        const next = toggleStep(guide.steps, done, id);
+        return done.filter((d) => d !== id && !next.includes(d));
+    };
+    const apply = (id) => {
+        const next = toggleStep(guide.steps, done, id);
         setDone(next);
         saveDone(cityName, next);
+        setConfirming(null);
     };
+    const toggle = (id) => (done.includes(id) && alsoUnticked(id).length > 0 ? setConfirming(id) : apply(id));
+    const startHere = guide?.steps.find((s) => !done.includes(s.id) && s.needs.every((n) => done.includes(n)))?.id;
 
     const titleOf = (id) => guide.steps.find((s) => s.id === id)?.title || id;
     const verified = guide
@@ -49,6 +59,9 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                         {!guide.validated && <> · {t("arrival_not_validated")}</>}
                     </p>
                     <p className="mt-4 text-base text-gray-600 dark:text-gray-300">{t("arrival_intro")}</p>
+                    <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
+                        {t("arrival_progress", { done: done.length, total: guide.steps.length })}
+                    </p>
 
                     {guide.draft && (
                         <p className="mt-4 flex gap-3 rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
@@ -65,19 +78,27 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                                 <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                     {t(`arrival_phase_${phase}`)}
                                 </h2>
-                                <ul className="mt-3 space-y-3">
+                                <ol className="mt-3 space-y-3">
                                     {steps.map((step) => {
                                         const isDone = done.includes(step.id);
                                         const missing = step.needs.filter((n) => !done.includes(n));
+                                        const isLocked = missing.length > 0;
+                                        const isNext = step.id === startHere;
                                         return (
                                             <li
                                                 key={step.id}
-                                                className={`rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 ${isDone ? "opacity-70" : ""}`}
+                                                className={`rounded-2xl border p-5 ${
+                                                    isNext ? theme.current : "border-gray-200 dark:border-gray-800"
+                                                } ${isLocked ? "bg-gray-50 dark:bg-gray-950" : "bg-white dark:bg-gray-900"}`}
                                             >
-                                                <label className="flex cursor-pointer items-start gap-4">
+                                                {isNext && (
+                                                    <p className={`mb-3 inline-block rounded-xl px-3 py-1 text-sm font-semibold ${theme.solid}`}>{t("arrival_start_here")}</p>
+                                                )}
+                                                <label className={`flex items-start gap-4 ${isLocked ? "cursor-not-allowed" : "cursor-pointer"}`}>
                                                     <input
                                                         type="checkbox"
                                                         checked={isDone}
+                                                        disabled={isLocked}
                                                         onChange={() => toggle(step.id)}
                                                         className="peer sr-only"
                                                     />
@@ -88,23 +109,38 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                                                         }`}
                                                     >
                                                         {isDone && <Check className="h-4 w-4" />}
+                                                        {isLocked && <Lock className="h-3.5 w-3.5 text-gray-500 dark:text-gray-400" />}
                                                     </span>
                                                     <span className="flex-1">
-                                                        <span className={`block text-lg font-semibold text-gray-900 dark:text-white ${isDone ? "line-through" : ""}`}>
-                                                            {step.title}
+                                                        <span className={`block text-lg font-semibold ${isLocked || isDone ? "text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-white"} ${isDone ? "line-through" : ""}`}>
+                                                            {guide.steps.indexOf(step) + 1}. {step.title}
                                                         </span>
-                                                        {!isDone && missing.length > 0 && (
-                                                            <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-medium text-amber-900 dark:text-amber-200">
-                                                                <Info className="h-3.5 w-3.5" />
+                                                        {isLocked && (
+                                                            <span className="mt-2 flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
+                                                                <TriangleAlert className="h-4 w-4 flex-shrink-0" />
                                                                 {t("arrival_needs", { steps: missing.map(titleOf).join(", ") })}
                                                             </span>
                                                         )}
                                                     </span>
                                                 </label>
 
+                                                {confirming === step.id && (
+                                                    <div role="alert" className="ml-11 mt-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
+                                                        <p>{t("arrival_untick_warning", { steps: alsoUnticked(step.id).map(titleOf).join(", ") })}</p>
+                                                        <div className="mt-3 flex flex-wrap gap-2">
+                                                            <button type="button" onClick={() => apply(step.id)} className={`rounded-xl px-4 py-2 font-semibold ${theme.solid}`}>
+                                                                {t("arrival_untick_confirm")}
+                                                            </button>
+                                                            <button type="button" onClick={() => setConfirming(null)} className="rounded-xl border border-current px-4 py-2 font-semibold">
+                                                                {t("arrival_untick_cancel")}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                )}
+
                                                 {!isDone && (
                                                     <div className="mt-3 pl-11">
-                                                        <p className="text-base text-gray-600 dark:text-gray-300">{step.text}</p>
+                                                        <p className={`text-base ${isLocked ? "text-gray-500 dark:text-gray-400" : "text-gray-600 dark:text-gray-300"}`}>{step.text}</p>
 
                                                         {step.bring && (
                                                             <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
@@ -143,7 +179,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                                             </li>
                                         );
                                     })}
-                                </ul>
+                                </ol>
                             </section>
                         );
                     })}

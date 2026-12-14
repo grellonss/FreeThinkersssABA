@@ -344,7 +344,7 @@
   "arrival_phase_before": "Vor der Abreise",
   "arrival_phase_first": "Erste Woche",
   "arrival_phase_later": "Bei Bedarf",
-  "arrival_needs": "Zuerst nötig: {{steps}}",
+  "arrival_needs": "Zuerst erledigen: {{steps}}",
   "arrival_bring": "Mitnehmen",
   "arrival_tips": "Gut zu wissen",
   "arrival_saved_here": "Abgehakte Schritte werden nur auf diesem Gerät gespeichert.",
@@ -399,5 +399,10 @@
   "menu_label": "Menü",
   "menu_edit_preferences": "Einstellungen bearbeiten",
   "menu_logout": "Abmelden",
-  "country_coming_soon": "Demnächst verfügbar"
+  "country_coming_soon": "Demnächst verfügbar",
+  "arrival_progress": "{{done}} von {{total}} Schritten erledigt",
+  "arrival_start_here": "Hier anfangen",
+  "arrival_untick_warning": "Damit werden auch diese Schritte wieder offen: {{steps}}.",
+  "arrival_untick_confirm": "Haken entfernen",
+  "arrival_untick_cancel": "Abbrechen"
 }

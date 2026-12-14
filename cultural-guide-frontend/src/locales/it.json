@@ -346,7 +346,7 @@
   "arrival_phase_before": "Prima di partire",
   "arrival_phase_first": "Prima settimana",
   "arrival_phase_later": "Quando ti serve",
-  "arrival_needs": "Prima serve: {{steps}}",
+  "arrival_needs": "Prima fai questo: {{steps}}",
   "arrival_bring": "Porta con te",
   "arrival_tips": "Buono a sapersi",
   "arrival_saved_here": "I passi spuntati sono salvati solo su questo dispositivo.",
@@ -401,5 +401,10 @@
   "menu_label": "Menu",
   "menu_edit_preferences": "Modifica preferenze",
   "menu_logout": "Esci",
-  "country_coming_soon": "In arrivo"
+  "country_coming_soon": "In arrivo",
+  "arrival_progress": "{{done}} di {{total}} passi fatti",
+  "arrival_start_here": "Inizia da qui",
+  "arrival_untick_warning": "Togliendo questa spunta si tolgono anche: {{steps}}.",
+  "arrival_untick_confirm": "Togli la spunta",
+  "arrival_untick_cancel": "Annulla"
 }

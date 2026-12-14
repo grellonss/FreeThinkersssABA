@@ -1,4 +1,4 @@
-import { getArrivalGuide, loadDone, saveDone } from "./arrival";
+import { getArrivalGuide, loadDone, saveDone, toggleStep } from "./arrival";
 
 test("ogni passo ha testo in it, en, de e prerequisiti esistenti che vengono prima", () => {
     for (const city of ["Camerino", "Olten"]) {
@@ -22,4 +22,23 @@ test("città non coperta e salvataggio dei passi fatti", () => {
     saveDone("Camerino", ["codice"]);
     expect(loadDone(" camerino ")).toEqual(["codice"]);
     expect(loadDone("Olten")).toEqual([]);
+});
+
+test("spuntare e togliere la spunta mantiene l'ordine dei passi", () => {
+    const { steps } = getArrivalGuide("Camerino", "it");
+    const toggle = (done, id) => toggleStep(steps, done, id);
+
+    expect(toggle([], "bus")).toEqual([]); // bloccato: mancano codice e iscrizione
+    expect(toggle(["codice"], "enrol")).toEqual(["codice", "enrol"]);
+
+    const all = ["codice", "housing", "enrol", "bus", "canteen"];
+    expect(toggle(all, "codice")).toEqual(["housing"]); // a catena: iscrizione, bus e mensa
+    expect(toggle(all, "enrol")).toEqual(["codice", "housing"]);
+    expect(toggle(["housing"], "codice")).toEqual(["codice", "housing"]); // sblocca, non rispunta
+});
+
+test("i dati salvati senza prerequisiti vengono scartati", () => {
+    saveDone("Camerino", ["bus", "housing", "enrol"]);
+    expect(loadDone("Camerino")).toEqual(["housing"]);
+    expect(loadDone("Urbino")).toEqual([]);
 });

@@ -345,7 +345,7 @@
   "arrival_phase_before": "Before you leave",
   "arrival_phase_first": "First week",
   "arrival_phase_later": "When you need it",
-  "arrival_needs": "You need first: {{steps}}",
+  "arrival_needs": "Do this first: {{steps}}",
   "arrival_bring": "Bring",
   "arrival_tips": "Good to know",
   "arrival_saved_here": "Ticked steps are saved on this device only.",
@@ -400,5 +400,10 @@
   "menu_label": "Menu",
   "menu_edit_preferences": "Edit preferences",
   "menu_logout": "Log out",
-  "country_coming_soon": "Coming soon"
+  "country_coming_soon": "Coming soon",
+  "arrival_progress": "{{done}} of {{total}} steps done",
+  "arrival_start_here": "Start here",
+  "arrival_untick_warning": "Unticking this step also unticks: {{steps}}.",
+  "arrival_untick_confirm": "Untick",
+  "arrival_untick_cancel": "Cancel"
 }
