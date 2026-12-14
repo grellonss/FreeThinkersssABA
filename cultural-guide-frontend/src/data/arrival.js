@@ -159,7 +159,7 @@ export function getArrivalGuide(city, lang) {
 }
 
 // shortcut: avanzamento salvato solo nel browser; spostarlo nel profilo utente sul backend se serve tra dispositivi.
-const key = (city) => `arrival_done_${(city || "").trim().toLowerCase()}`;
+const key = (city) => `arrival_done_${localStorage.getItem("user_email") || ""}_${(city || "").trim().toLowerCase()}`;
 
 export function loadDone(city) {
     try {

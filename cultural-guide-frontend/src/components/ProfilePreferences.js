@@ -124,9 +124,6 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
             console.warn("Profile saved locally only:", err);
             toast.info(t("profile_saved_locally"));
         } finally {
-            localStorage.setItem("cultural_guide_country", activeCountry);
-            localStorage.setItem("cultural_guide_city", selectedCity);
-            localStorage.setItem("cultural_guide_preferences", JSON.stringify(profileVectorData));
             setSaving(false);
         }
         onComplete?.({ country: activeCountry, municipality: selectedCity, profileVector: profileVectorData });

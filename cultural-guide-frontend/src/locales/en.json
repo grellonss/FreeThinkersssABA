@@ -355,7 +355,7 @@
 
   "country_uni_label": "University",
   "country_it_dest": "Camerino, Urbino, Ascoli Piceno, Macerata, Jesi",
-  "profile_intro": "A few details are enough to tailor the guide to your exchange.",
+  "profile_intro": "One-time setup: you can change this anytime from the menu.",
   "profile_stay_title": "Your stay",
   "profile_stay_desc": "Choose your semester: the dates fill in automatically and you can always change them.",
   "stay_autumn": "Autumn semester",
@@ -396,5 +396,8 @@
   "carousel_count_other": "{{count}} suggestions for you",
   "carousel_show_all": "Show all categories",
   "carousel_show_mine": "Only my interests",
-  "carousel_error_server": "Cannot reach the server. Check that the backend and frontend are running (restart them after an update) and try again."
+  "carousel_error_server": "Cannot reach the server. Check that the backend and frontend are running (restart them after an update) and try again.",
+  "menu_label": "Menu",
+  "menu_edit_preferences": "Edit preferences",
+  "menu_logout": "Log out"
 }

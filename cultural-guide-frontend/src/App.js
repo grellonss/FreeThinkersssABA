@@ -12,21 +12,13 @@ import { Arrival } from "./components/Arrival";
 import { useTranslation } from "react-i18next";
 import { MessageCircle } from "lucide-react";
 import { Header } from "./components/Header";
-
-export const AuthView = {
-    LOGIN: "login",
-    REGISTER: "register",
-    RECOVERY: "recovery",
-    COUNTRY_SELECT: "country_select",
-    PROFILE_PREFERENCES: "profile_preferences",
-    DASHBOARD: "dashboard",
-    SWIPECAROUSEL: "swipecarousel",
-    TRANSPORT: "transport",
-    ARRIVAL: "arrival",
-};
+import { AuthView, loadProfile, readProfile, startView, storeProfile } from "./data/profile";
 
 function App() {
-    const [currentView, setCurrentView] = useState(AuthView.LOGIN);
+    // null = sessione salvata, si sta caricando il profilo: evita di mostrare il login per un attimo
+    const [currentView, setCurrentView] = useState(() =>
+        localStorage.getItem("jwt") && localStorage.getItem("user_email") ? null : AuthView.LOGIN
+    );
     // L'assistente vive in un pannello sempre raggiungibile; resta montato per non perdere la conversazione
     const [chatOpen, setChatOpen] = useState(false);
     const [chatStarted, setChatStarted] = useState(false);
@@ -40,16 +32,9 @@ function App() {
         window.scrollTo(0, 0);
     }, [currentView]);
     const [user, setUser] = useState(null);
-    const [activeCountry, setActiveCountry] = useState(() => localStorage.getItem("cultural_guide_country") || "CH");
-    const [selectedCity, setSelectedCity] = useState(() => localStorage.getItem("cultural_guide_city") || "Olten");
-    const [preferences, setPreferences] = useState(() => {
-        try {
-            const raw = localStorage.getItem("cultural_guide_preferences");
-            return raw ? JSON.parse(raw) : null;
-        } catch {
-            return null;
-        }
-    });
+    const [activeCountry, setActiveCountry] = useState(null);
+    const [selectedCity, setSelectedCity] = useState(null);
+    const [preferences, setPreferences] = useState(null);
 
     const [theme, setTheme] = useState(() => {
         const savedTheme = localStorage.getItem("theme");
@@ -90,55 +75,32 @@ function App() {
         }
     }, [i18n, currentLanguage]);
 
-    // Check if user is already logged in via token
+    // Apre la schermata giusta per un profilo: home se è completo, altrimenti il primo passo mancante
+    const openProfile = (profile) => {
+        setActiveCountry(profile.country);
+        setSelectedCity(profile.city);
+        setPreferences(profile.preferences);
+        setCurrentView(startView(profile));
+    };
+    const goToStart = () => openProfile(readProfile());
+
+    const enter = async (nextUser) => {
+        localStorage.setItem("user_email", nextUser.email);
+        const profile = await loadProfile(nextUser.email);
+        setUser(nextUser);
+        openProfile(profile);
+    };
+
+    const handleLogin = (email) => enter({ email, name: email.split("@")[0], emailVerified: true });
+
+    const handleRegister = (email, name) => enter({ email, name: name || email.split("@")[0], emailVerified: false });
+
+    // Già collegato: riprende la sessione salvata
     useEffect(() => {
-        const token = localStorage.getItem("jwt");
         const savedEmail = localStorage.getItem("user_email");
-        if (token && savedEmail) {
-            const restoredUser = {
-                email: savedEmail,
-                name: savedEmail.split("@")[0],
-                emailVerified: true,
-            };
-            setUser(restoredUser);
-
-            // If user already has preferences and country configured, go directly to Dashboard
-            const savedCountry = localStorage.getItem("cultural_guide_country");
-            const savedPrefs = localStorage.getItem("cultural_guide_preferences");
-            if (savedCountry && savedPrefs) {
-                setCurrentView(AuthView.DASHBOARD);
-            } else if (savedCountry) {
-                setCurrentView(AuthView.PROFILE_PREFERENCES);
-            } else {
-                setCurrentView(AuthView.COUNTRY_SELECT);
-            }
-        }
+        if (localStorage.getItem("jwt") && savedEmail) handleLogin(savedEmail);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
-
-    const handleLogin = (email) => {
-        const loggedUser = {
-            email,
-            name: email.split("@")[0],
-            emailVerified: true,
-        };
-        setUser(loggedUser);
-        localStorage.setItem("user_email", email);
-
-        // Always navigate to Country Selection screen upon login as requested by user
-        setCurrentView(AuthView.COUNTRY_SELECT);
-    };
-
-    const handleRegister = (email, name) => {
-        const registeredUser = {
-            email,
-            name: name || email.split("@")[0],
-            emailVerified: false,
-        };
-        setUser(registeredUser);
-        localStorage.setItem("user_email", email);
-        // Start onboarding with country choice
-        setCurrentView(AuthView.COUNTRY_SELECT);
-    };
 
     const handleLogout = () => {
         setUser(null);
@@ -152,29 +114,14 @@ function App() {
     const handleSelectCountry = (countryCode, defaultCity) => {
         setActiveCountry(countryCode);
         setSelectedCity(defaultCity);
-        localStorage.setItem("cultural_guide_country", countryCode);
-        localStorage.setItem("cultural_guide_city", defaultCity);
-
-        // Proceed to complete profile and preferences
+        // Con un profilo già completo la nuova destinazione vale solo dopo il salvataggio delle preferenze
+        if (!preferences) storeProfile({ country: countryCode, city: defaultCity });
         setCurrentView(AuthView.PROFILE_PREFERENCES);
     };
 
     const handlePreferencesComplete = ({ country, municipality, profileVector }) => {
-        if (country) {
-            setActiveCountry(country);
-            localStorage.setItem("cultural_guide_country", country);
-        }
-        if (municipality) {
-            setSelectedCity(municipality);
-            localStorage.setItem("cultural_guide_city", municipality);
-        }
-        if (profileVector) {
-            setPreferences(profileVector);
-            localStorage.setItem("cultural_guide_preferences", JSON.stringify(profileVector));
-        }
-
-        // Proceed directly to the 3-Card Dashboard!
-        setCurrentView(AuthView.DASHBOARD);
+        storeProfile({ country, city: municipality, preferences: profileVector });
+        goToStart();
     };
 
     const goTo = (target) => {
@@ -188,7 +135,7 @@ function App() {
         else if (views[target]) setCurrentView(views[target]);
     };
     const backHome = () => setCurrentView(AuthView.DASHBOARD);
-    const showAssistant = user && ![AuthView.LOGIN, AuthView.REGISTER, AuthView.RECOVERY, AuthView.COUNTRY_SELECT].includes(currentView);
+    const showAssistant = user && currentView && ![AuthView.LOGIN, AuthView.REGISTER, AuthView.RECOVERY, AuthView.COUNTRY_SELECT].includes(currentView);
 
     return (
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-bold text-gray-500">Cultural Guide…</div>}>
@@ -202,15 +149,9 @@ function App() {
                 onLanguageChange={handleLanguageChange}
                 theme={theme}
                 onToggleTheme={toggleTheme}
-                navigateToStart={() => {
-                    if (preferences && activeCountry) {
-                        setCurrentView(AuthView.DASHBOARD);
-                    } else if (activeCountry) {
-                        setCurrentView(AuthView.PROFILE_PREFERENCES);
-                    } else {
-                        setCurrentView(AuthView.COUNTRY_SELECT);
-                    }
-                }}
+                onEditPreferences={() => setCurrentView(AuthView.PROFILE_PREFERENCES)}
+                setupDone={Boolean(preferences)}
+                navigateToStart={goToStart}
                 navigateToLogin={() => setCurrentView(AuthView.LOGIN)}
             />
 
@@ -236,7 +177,7 @@ function App() {
                 )}
 
                 {currentView === AuthView.COUNTRY_SELECT && user && (
-                    <CountrySelection onSelectCountry={handleSelectCountry} />
+                    <CountrySelection onSelectCountry={handleSelectCountry} onBack={preferences ? goToStart : null} />
                 )}
 
                 {currentView === AuthView.PROFILE_PREFERENCES && user && (
@@ -246,7 +187,7 @@ function App() {
                         initialData={preferences}
                         onSwitchCountry={() => setCurrentView(AuthView.COUNTRY_SELECT)}
                         onComplete={handlePreferencesComplete}
-                        onBack={() => setCurrentView(preferences ? AuthView.DASHBOARD : AuthView.COUNTRY_SELECT)}
+                        onBack={preferences ? goToStart : () => setCurrentView(AuthView.COUNTRY_SELECT)}
                     />
                 )}
 

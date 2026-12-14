@@ -354,7 +354,7 @@
 
   "country_uni_label": "Hochschule",
   "country_it_dest": "Camerino, Urbino, Ascoli Piceno, Macerata, Jesi",
-  "profile_intro": "Ein paar Angaben genügen, um den Guide an deinen Austausch anzupassen.",
+  "profile_intro": "Einmalige Einrichtung: Du kannst sie jederzeit im Menü ändern.",
   "profile_stay_title": "Dein Aufenthalt",
   "profile_stay_desc": "Wähle dein Semester: Die Daten werden automatisch ausgefüllt und du kannst sie jederzeit ändern.",
   "stay_autumn": "Herbstsemester",
@@ -395,5 +395,8 @@
   "carousel_count_other": "{{count}} Tipps für dich",
   "carousel_show_all": "Alle Kategorien zeigen",
   "carousel_show_mine": "Nur meine Interessen",
-  "carousel_error_server": "Der Server ist nicht erreichbar. Prüfe, ob Backend und Frontend laufen (nach einem Update neu starten), und versuche es erneut."
+  "carousel_error_server": "Der Server ist nicht erreichbar. Prüfe, ob Backend und Frontend laufen (nach einem Update neu starten), und versuche es erneut.",
+  "menu_label": "Menü",
+  "menu_edit_preferences": "Einstellungen bearbeiten",
+  "menu_logout": "Abmelden"
 }

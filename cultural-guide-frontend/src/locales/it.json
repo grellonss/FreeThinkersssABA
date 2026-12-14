@@ -356,7 +356,7 @@
 
   "country_uni_label": "Università",
   "country_it_dest": "Camerino, Urbino, Ascoli Piceno, Macerata, Jesi",
-  "profile_intro": "Bastano pochi dati per adattare la guida al tuo scambio.",
+  "profile_intro": "Configurazione una tantum: puoi modificarla in qualsiasi momento dal menu.",
   "profile_stay_title": "Il tuo soggiorno",
   "profile_stay_desc": "Scegli il semestre: le date si compilano da sole e puoi sempre modificarle.",
   "stay_autumn": "Semestre autunnale",
@@ -397,5 +397,8 @@
   "carousel_count_other": "{{count}} consigli per te",
   "carousel_show_all": "Mostra tutte le categorie",
   "carousel_show_mine": "Solo i miei interessi",
-  "carousel_error_server": "Non riesco a contattare il server. Controlla che backend e frontend siano avviati (dopo un aggiornamento vanno riavviati) e riprova."
+  "carousel_error_server": "Non riesco a contattare il server. Controlla che backend e frontend siano avviati (dopo un aggiornamento vanno riavviati) e riprova.",
+  "menu_label": "Menu",
+  "menu_edit_preferences": "Modifica preferenze",
+  "menu_logout": "Esci"
 }

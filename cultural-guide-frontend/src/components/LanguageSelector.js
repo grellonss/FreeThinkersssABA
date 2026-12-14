@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-const languages = [
+export const languages = [
     { code: "it", label: "Italiano", flag: "🇮🇹" },
     { code: "de", label: "Deutsch", flag: "🇩🇪" },
     { code: "en", label: "English", flag: "🇬🇧" },

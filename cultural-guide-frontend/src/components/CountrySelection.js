@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { countryTheme } from "../theme";
 
@@ -28,11 +28,17 @@ const DESTINATIONS = [
     },
 ];
 
-export function CountrySelection({ onSelectCountry }) {
+export function CountrySelection({ onSelectCountry, onBack }) {
     const { t } = useTranslation();
 
     return (
         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+            {onBack && (
+                <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                    <ArrowLeft className="h-4 w-4" />
+                    {t("home_back")}
+                </button>
+            )}
             <header className="text-center">
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white [text-wrap:balance]">
                     {t("country_welcome_title")}
