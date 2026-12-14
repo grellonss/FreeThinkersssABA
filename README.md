@@ -85,7 +85,23 @@ Il dev server inoltra tutte le chiamate `/api` al backend (`src/setupProxy.js`),
 
 Il backend resta in ascolto solo sul Mac: è il dev server a inoltrargli le richieste.
 
-### 4. Account di prova (solo in sviluppo)
+### 4. Chiave Gemini per l'assistente (facoltativa)
+
+Senza chiave l'assistente funziona lo stesso, con risposte predefinite. Per usare Gemini la chiave va impostata **solo sul proprio computer**, mai in `appsettings.json`:
+
+```bash
+dotnet user-secrets set "Gemini:ApiKey" "LA-TUA-CHIAVE" --project CulturalGuideBACKEND
+```
+
+In alternativa, come variabile d'ambiente (doppio trattino basso):
+
+```bash
+export Gemini__ApiKey="LA-TUA-CHIAVE"
+```
+
+Entrambe sostituiscono il valore segnaposto `Gemini:ApiKey` di `appsettings.json`. Dopo averla impostata riavvia il backend. Per tornare alle risposte predefinite: `dotnet user-secrets remove "Gemini:ApiKey" --project CulturalGuideBACKEND`.
+
+### 5. Account di prova (solo in sviluppo)
 
 | Account | Email | Password | Cosa può fare |
 | --- | --- | --- | --- |

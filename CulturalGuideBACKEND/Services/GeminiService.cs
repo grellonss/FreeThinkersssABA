@@ -41,7 +41,7 @@ namespace CulturalGuideBACKEND.Services
                     return GenerateSmartFallback(userMessage, municipality, language, context);
                 }
 
-                var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={_apiKey}";
+                var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={_apiKey}";
 
                 var systemPrompt = $@"You are a helpful travel assistant for {municipality}. 
                     You have access to information about points of interest in certain categories.
@@ -91,11 +91,31 @@ namespace CulturalGuideBACKEND.Services
             }
         }
 
+        private static readonly string[] FirstWeekPhrases = { "first week", "prima settimana", "erste woche", "ersten woche" };
+
+        // Stesso ordine della checklist nel frontend (src/data/arrival.js): se cambia lì, aggiornare anche qui.
+        private static string CamerinoFirstWeek(bool isDe, bool isEn)
+        {
+            string T(string it, string en, string de) => isDe ? de : isEn ? en : it;
+            return string.Join("\n", new[]
+            {
+                T("I tuoi primi passi a Camerino, in quest'ordine:", "Your first steps in Camerino, in this order:", "Deine ersten Schritte in Camerino, in dieser Reihenfolge:"),
+                "1. " + T("**Codice fiscale**: ti serve per quasi tutto il resto.", "**Tax code (codice fiscale)**: you need it for almost everything else.", "**Steuernummer (codice fiscale)**: Du brauchst sie für fast alles Weitere.") + " https://www.agenziaentrate.gov.it",
+                "2. " + T("**Iscrizione**: ricevi la matricola e il certificato di iscrizione.", "**Enrolment**: you get your student number and enrolment certificate.", "**Einschreibung**: Du erhältst Matrikelnummer und Immatrikulationsbestätigung.") + " https://international.unicam.it",
+                "3. " + T("**Permesso di soggiorno** (solo fuori UE, oltre 90 giorni): entro 8 giorni lavorativi dall'arrivo.", "**Residence permit** (non-EU only, over 90 days): within 8 working days of arrival.", "**Aufenthaltsbewilligung** (nur Nicht-EU, über 90 Tage): innerhalb von 8 Arbeitstagen nach der Ankunft.") + " https://www.portaleimmigrazione.it",
+                "4. " + T("**Abbonamento bus gratuito**: con codice fiscale e certificato di iscrizione, alla biglietteria Contram.", "**Free bus pass**: bring your tax code and enrolment certificate to the Contram ticket office.", "**Gratis-Busabo**: mit Steuernummer und Immatrikulationsbestätigung am Contram-Schalter.") + " https://www.unicam.it/studente/vivere-unicam/trasporti",
+                "5. " + T("**Mensa**: tariffe studenti con codice fiscale e iscrizione.", "**Canteen**: student prices with your tax code and enrolment.", "**Mensa**: Studierendenpreise mit Steuernummer und Einschreibung.") + " https://erdis.it"
+            });
+        }
+
         private string GenerateSmartFallback(string userMessage, string municipality, string language, string context)
         {
             var isDe = language?.StartsWith("de", StringComparison.OrdinalIgnoreCase) ?? false;
             var isEn = language?.StartsWith("en", StringComparison.OrdinalIgnoreCase) ?? false;
             var msg = userMessage.ToLowerInvariant();
+
+            if (municipality.Contains("Camerino", StringComparison.OrdinalIgnoreCase) && FirstWeekPhrases.Any(msg.Contains))
+                return CamerinoFirstWeek(isDe, isEn);
 
             // Extract titles and descriptions from context
             var poiMatches = new List<(string Title, string Category, string Address, string Description)>();

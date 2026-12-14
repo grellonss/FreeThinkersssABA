@@ -4,9 +4,13 @@ import { useTranslation } from "react-i18next";
 import { countryTheme } from "../theme";
 import { cleanMunicipalityName } from "../services/apiUtils";
 
-// Le risposte usano **grassetto** in stile Markdown: lo rendiamo senza interpretare altro HTML.
-const withBold = (text) =>
-    String(text).split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+// Le risposte usano **grassetto** in stile Markdown e indirizzi web: li rendiamo senza interpretare altro HTML.
+const formatted = (text) =>
+    String(text).split(/(\*\*.+?\*\*|https?:\/\/\S+)/g).map((part, i) => {
+        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (/^https?:/.test(part)) return <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-2">{part}</a>;
+        return part;
+    });
 
 // Pannello dell'assistente: a tutto schermo sul telefono, finestra in basso a destra su desktop.
 export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
@@ -113,7 +117,7 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
 
                 {messages.map((m) => (
                     <div key={m.id} className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"}`}>
-                        <p className={m.sender === "user" ? `${bubble} rounded-tr-sm ${theme.solid}` : botBubble}>{withBold(m.text)}</p>
+                        <p className={m.sender === "user" ? `${bubble} rounded-tr-sm ${theme.solid}` : botBubble}>{formatted(m.text)}</p>
                     </div>
                 ))}
 
