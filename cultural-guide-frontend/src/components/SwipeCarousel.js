@@ -31,6 +31,7 @@ import { fetchSleep } from "../services/SleepService";
 import { fetchTypicalProducts } from "../services/TypicalProductsService";
 import { LoadingSpinner } from "./ui_components/Loading";
 import { countryTheme } from "../theme";
+import { slidesFor } from "../utils/slidesFor";
 import { mapCategoriesToEndpoints } from "../services/PoiToEnpointMapper";
 import { fetchEntertainmentLeisure } from "../services/EntertainmentLeisureService";
 import { fetchOrganizations } from "../services/OrganizationService";
@@ -166,23 +167,25 @@ export function SwipeCarousel({
     // Fetched POIs
     const [fetchedCardList, setFetchedCardList] = useState([]);
 
-    // Multi-card horizontal slider settings with centerMode and overlapping arrows
-    // Quante card mostrare lo decidiamo noi: le impostazioni "responsive" di react-slick non vengono applicate in modo affidabile
-    const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth);
+    // Le card si contano sullo spazio del carosello, non sulla finestra: con monitor esterno, zoom o Teams i due valori divergono
+    const [carousel, setCarousel] = useState(null);
+    const [carouselWidth, setCarouselWidth] = useState(0);
     useEffect(() => {
-        const onResize = () => setViewportWidth(window.innerWidth);
-        window.addEventListener("resize", onResize);
-        return () => window.removeEventListener("resize", onResize);
-    }, []);
-    const isPhone = viewportWidth < 700;
+        if (!carousel) return undefined;
+        const observer = new ResizeObserver(([entry]) => setCarouselWidth(entry.contentRect.width));
+        observer.observe(carousel);
+        return () => observer.disconnect();
+    }, [carousel]);
+    const slidesToShow = slidesFor(carouselWidth);
+    const isSingle = slidesToShow === 1;
     const settings = {
-        dots: !isPhone,
+        dots: !isSingle,
         infinite: fetchedCardList.length > 2,
         speed: 400,
-        slidesToShow: isPhone ? 1 : viewportWidth < 1100 ? 2 : 3,
+        slidesToShow,
         slidesToScroll: 1,
         centerMode: true,
-        centerPadding: isPhone ? "32px" : "0px",
+        centerPadding: isSingle ? "32px" : "0px",
         nextArrow: <NextArrow isItalian={isItalian} />,
         prevArrow: <PrevArrow isItalian={isItalian} />,
         beforeChange: (_current, next) => setCurrentSlide(next),
@@ -486,12 +489,12 @@ export function SwipeCarousel({
                                 @media (prefers-reduced-motion: reduce) { .carousel-full-width .slick-slide { transition: none; } }
                             `}
                         </style>
-                        <div className="carousel-full-width relative w-full sm:px-4 md:px-8">
+                        <div ref={setCarousel} className="carousel-full-width relative mx-auto w-full max-w-7xl sm:px-4 md:px-8">
                             <Slider {...settings}>
                                 {fetchedCardList.map((card) => (
                                     <div key={card.id} className="flex h-full w-full justify-center outline-none">
                                         <article className="flex h-full w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
-                                            <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-gray-800 sm:h-52">
+                                            <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-gray-800">
                                                 <img
                                                     alt=""
                                                     src={card.image}
