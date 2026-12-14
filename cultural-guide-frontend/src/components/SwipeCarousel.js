@@ -277,10 +277,18 @@ export function SwipeCarousel({
                             return { service: serviceName, data: [] };
                         } catch (err) {
                             console.error(`Error in ${serviceName}:`, err);
-                            return { service: serviceName, data: [] };
+                            return { service: serviceName, data: [], failed: true };
                         }
                     })
                 );
+
+                // Se nessuna categoria richiesta ha risposto, il problema è la connessione al server, non l'assenza di luoghi
+                const requested = rawResults.filter((r) => filteredEndpointNames.includes(r.service));
+                if (requested.length > 0 && requested.every((r) => r.failed)) {
+                    setFetchedCardList([]);
+                    setError(t("carousel_error_server"));
+                    return;
+                }
 
                 const normalizeItem = (item, source, index) => ({
                     id: item.id ?? item.entityId ?? item._id ?? `${source}_${index}`,
@@ -412,8 +420,8 @@ export function SwipeCarousel({
                         {t("carousel_title", { city: displayCity })}
                     </h1>
                     <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
-                        {loading ? t("loadingSpinner_loading") : t("carousel_count", { count: fetchedCardList.length })}
-                        {datesSummary && <> · {datesSummary}</>}
+                        {loading ? t("loadingSpinner_loading") : !error && t("carousel_count", { count: fetchedCardList.length })}
+                        {datesSummary && <>{!error && " · "}{datesSummary}</>}
                     </p>
 
                     {categoriesList.length > 0 && (

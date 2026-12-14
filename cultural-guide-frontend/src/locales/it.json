@@ -396,5 +396,6 @@
   "carousel_count_one": "{{count}} consiglio per te",
   "carousel_count_other": "{{count}} consigli per te",
   "carousel_show_all": "Mostra tutte le categorie",
-  "carousel_show_mine": "Solo i miei interessi"
+  "carousel_show_mine": "Solo i miei interessi",
+  "carousel_error_server": "Non riesco a contattare il server. Controlla che backend e frontend siano avviati (dopo un aggiornamento vanno riavviati) e riprova."
 }

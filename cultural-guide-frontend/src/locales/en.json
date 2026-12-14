@@ -395,5 +395,6 @@
   "carousel_count_one": "{{count}} suggestion for you",
   "carousel_count_other": "{{count}} suggestions for you",
   "carousel_show_all": "Show all categories",
-  "carousel_show_mine": "Only my interests"
+  "carousel_show_mine": "Only my interests",
+  "carousel_error_server": "Cannot reach the server. Check that the backend and frontend are running (restart them after an update) and try again."
 }

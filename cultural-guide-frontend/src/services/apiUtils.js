@@ -30,9 +30,9 @@ export const fetchCategoryCards = async (endpoint, municipality, language = "it"
             }
         });
 
-        if (!response.ok) {
-            console.warn(`HTTP ${response.status} fetching ${endpoint} for ${cleanCity}`);
-            return [];
+        // Errore HTTP o HTML al posto dei dati (dev server senza inoltro /api, o backend spento): lo segnaliamo invece di dire "nessun risultato"
+        if (!response.ok || !(response.headers.get("content-type") || "").includes("json")) {
+            throw new Error(`HTTP ${response.status}: no data for ${endpoint}`);
         }
 
         const data = await response.json();
@@ -60,6 +60,6 @@ export const fetchCategoryCards = async (endpoint, municipality, language = "it"
         });
     } catch (err) {
         console.warn(`Error fetching ${endpoint} for ${cleanCity}:`, err);
-        return [];
+        throw err;
     }
 };

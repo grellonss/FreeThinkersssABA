@@ -60,12 +60,12 @@ export function CountrySelection({ onSelectCountry }) {
                             </div>
                             <div className="flex flex-1 flex-col p-5">
                                 <p className="text-[15px] text-gray-600 dark:text-gray-300">{t(d.desc)}</p>
-                                <ul className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                                <ul className="mt-4 mb-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
                                     <li className="flex gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_dest_label")}:</strong> {t(d.dest)}</span></li>
                                     <li className="flex gap-2"><GraduationCap className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_uni_label")}:</strong> {t(d.community)}</span></li>
                                     <li className="flex gap-2"><Sparkles className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_assets_label")}:</strong> {t(d.assets)}</span></li>
                                 </ul>
-                                <span className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}>
+                                <span className={`mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}>
                                     {t(d.country === "IT" ? "country_italy_btn" : "country_switzerland_btn")}
                                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                 </span>
