@@ -192,6 +192,21 @@ using (var scope = app.Services.CreateScope())
         db.Users.Add(referee);
         db.SaveChanges();
     }
+
+    // Solo in sviluppo: un annuncio di esempio per la demo
+    if (app.Environment.IsDevelopment() && !db.Announcements.Any(a => a.City == "camerino"))
+    {
+        db.Announcements.Add(new Announcement
+        {
+            City = "camerino",
+            Title = "Welcome week: meet the International Office",
+            Body = "Mon 10:00, Aula Magna",
+            Link = "https://www.unicam.it",
+            AuthorEmail = "referee@example.com",
+            CreatedAt = DateTime.UtcNow
+        });
+        db.SaveChanges();
+    }
 }
 
 app.Run();
