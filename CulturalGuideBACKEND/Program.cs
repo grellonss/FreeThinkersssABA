@@ -164,8 +164,8 @@ using (var scope = app.Services.CreateScope())
         AuthorEmail TEXT NOT NULL,
         CreatedAt TEXT NOT NULL);");
 
-    // Nessuna affiliazione con ESN: togliamo dalla cache le vecchie card "ESN hub"
-    db.Database.ExecuteSqlRaw("DELETE FROM CardItemDetails WHERE EntityId LIKE 'curated-%-esn-hub';");
+    // Cache delle versioni precedenti: schede senza fonte, in parte inventate o con foto prese a caso
+    db.Database.ExecuteSqlRaw("DELETE FROM CardItemDetails WHERE JsonPayload NOT LIKE '%\"SourceUrl\":\"http%';");
 
     if (!db.Users.Any())
     {

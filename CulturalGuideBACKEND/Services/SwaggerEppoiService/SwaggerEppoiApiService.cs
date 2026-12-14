@@ -68,73 +68,6 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             new("Senigallia", "AN", "IT", 43.7144, 13.2183, "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80")
         };
 
-        // Rich pool of unique, authentic Swiss images (Guaranteed distinct - no repetition!)
-        private static readonly string[] DistinctSwissImages = new[]
-        {
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Old_town_panorama_with_covered_bridge_and_Stadtturm%2C_Olten%2C_Solothurn.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Aarburg_-_Festung_01.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Olten%20-%20Rathaus%202.jpg?width=800",
-            "https://upload.wikimedia.org/wikipedia/commons/a/ad/Picswiss_SO-18-02.jpg",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Solothurn_St_Ursenkathedrale.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Castelgrande_Bellinzona.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Bern_-_Zytglogge_01.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Gandria_-_Lago_di_Lugano.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Luzern_Kapellbr%C3%BCcke_mit_Wasserturm.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Grossm%C3%BCnster_Z%C3%BCrich.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Chillon_Castle_from_Montreux.jpg?width=800",
-            "https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1573155993874-d5d48af862ba?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1573157268794-074f636dd81c?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1573152958734-522207829467?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1491557345352-5929e343eb89?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80"
-        };
-
-        // Rich pool of unique, authentic Italian & Marche images (Guaranteed distinct - no repetition!)
-        private static readonly string[] DistinctItalianImages = new[]
-        {
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino_veduta_04.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_Camerino.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Rocca_Borgesca_Camerino.jpg?width=800",
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Santuario_della_Santa_Casa_di_Loreto.jpg?width=800",
-            "https://images.unsplash.com/photo-1548625361-19597282b0f4?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1543429776-2782fc8e1acd?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1513094735237-8f2714d57c13?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&auto=format&fit=crop&q=80"
-        };
-
         public SwaggerEppoiApiService(
             IHttpClientFactory httpClientFactory,
             IConfiguration config,
@@ -503,10 +436,10 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             return cards.Select(c => new EppoiEatAndDrinksDTO
             {
                 EntityId = c.EntityId ?? Guid.NewGuid().ToString(),
-                EntityName = c.EntityName ?? "Specialità Svizzera",
-                ImagePath = c.ImagePath ?? "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
-                BadgeText = c.BadgeText ?? "Gastronomia Tipica",
-                Address = c.Address ?? $"{CleanMunicipality(municipality)}, Svizzera",
+                EntityName = c.EntityName ?? "",
+                ImagePath = c.ImagePath,
+                BadgeText = c.BadgeText,
+                Address = c.Address,
                 Description = c.Description,
                 Latitude = c.Latitude,
                 Longitude = c.Longitude
@@ -521,154 +454,73 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             var cleanCity = CleanMunicipality(municipality);
             var isItalian = IsItalianDestination(cleanCity, country);
             var cityInfo = ResolveCity(cleanCity, country);
-            var langCode = language?.ToLowerInvariant() switch
-            {
-                var s when s != null && s.StartsWith("de") => "de",
-                var s when s != null && s.StartsWith("en") => "en",
-                var s when s != null && s.StartsWith("fr") => "fr",
-                _ => "it"
-            };
+            var langCode = LangCode(language);
 
             var normalizedCategory = CategoryMapper.Map(category);
-            var results = new List<EppoiUnifiedCardDTO>();
 
-            // 1. Check local DB for cached cards
-            var cachedCards = await _db.CardItemDetails
-                .Where(c => c.Municipality == cleanCity &&
-                            (c.Category == normalizedCategory || c.Category == category) &&
-                            c.Language == langCode)
-                .ToListAsync();
+            // 1. Dati verificati a mano, se ci sono per questa città e categoria
+            var local = LocalPlaces.For(cityInfo.Name, langCode, normalizedCategory);
+            if (local.Any()) return local.Select(x => x.Card).ToList();
 
-            if (cachedCards.Count >= 3)
+            // 2. Cache nel DB
+            var cached = (await _db.CardItemDetails
+                    .Where(c => c.Municipality == cleanCity && c.Category == normalizedCategory && c.Language == langCode)
+                    .ToListAsync())
+                .Select(c => FromPayload(c.JsonPayload)).OfType<EppoiUnifiedCardDTO>().ToList();
+            if (cached.Count >= 3) return cached;
+
+            // 3. Fonti dal vivo. Nessun riempitivo: se non c'è niente, la categoria resta vuota.
+            var results = isItalian
+                ? await FetchFromEppoiMarcheAsync(cleanCity, normalizedCategory, langCode)
+                : await FetchFromGeoAdminAsync(cleanCity, normalizedCategory, langCode);
+            foreach (var w in await FetchFromWikipediaAsync(cityInfo, normalizedCategory, langCode))
             {
-                _logger.LogInformation($"Returning {cachedCards.Count} cached items for {cleanCity}/{category} ({langCode})");
-                var cachedList = cachedCards.Select(c => new EppoiUnifiedCardDTO
+                // Stesso luogo in due fonti: teniamo Wikipedia, che ha il testo, con l'indirizzo dell'altra
+                var twin = results.FirstOrDefault(r => SamePlace(r, w, cityInfo.Name));
+                if (twin != null)
                 {
-                    EntityId = c.EntityId,
-                    EntityName = c.Title,
-                    BadgeText = BadgeFromPayload(c.JsonPayload) ?? c.Category,
-                    Address = c.Address,
-                    ImagePath = c.PrimaryImage,
-                    Description = c.Description,
-                    Latitude = c.Latitude,
-                    Longitude = c.Longitude,
-                    Language = c.Language,
-                    Municipality = c.Municipality
-                }).ToList();
-
-                // Le card curate vivono nel codice: le rigeneriamo così testi e traduzioni non restano fermi in cache.
-                var fresh = isItalian
-                    ? GetCuratedItalianCards(cleanCity, cityInfo, normalizedCategory, langCode)
-                    : GetCuratedSwissCards(cleanCity, cityInfo, normalizedCategory, langCode);
-                cachedList = cachedList.Select(c => fresh.FirstOrDefault(f => f.EntityId == c.EntityId) ?? c).ToList();
-                await SaveCardsToDbAsync(fresh, cleanCity, normalizedCategory, langCode);
-
-                // Guarantee that even cached items don't have repeating images
-                EnsureUniqueImages(cachedList, isItalian);
-                return cachedList;
+                    w.Address ??= twin.Address;
+                    w.Images = w.Images.Concat(twin.Images).Take(6).ToList();
+                    w.ImagePath ??= twin.ImagePath;
+                    results.Remove(twin);
+                }
+                results.Add(w);
             }
 
-            if (isItalian)
-            {
-                // 2a. Fetch from Eppoi Marche API (with 2.5s cancellation timeout)
-                var eppoiCards = await FetchFromEppoiMarcheAsync(cleanCity, normalizedCategory, langCode);
-                results.AddRange(eppoiCards);
-
-                // 2b. Fetch from Wikipedia Geosearch around Italian city coordinates
-                var wikiCards = await FetchFromWikipediaAsync(cityInfo, normalizedCategory, langCode);
-                foreach (var w in wikiCards)
-                {
-                    if (!results.Any(r => r.EntityName?.Equals(w.EntityName, StringComparison.OrdinalIgnoreCase) == true))
-                    {
-                        results.Add(w);
-                    }
-                }
-
-                // 2c. Enrich with authentic Italian/Marche cultural cards (Camerino, Massignano, etc.)
-                var curatedCards = GetCuratedItalianCards(cleanCity, cityInfo, normalizedCategory, langCode);
-                foreach (var c in curatedCards)
-                {
-                    if (!results.Any(r => r.EntityName?.Equals(c.EntityName, StringComparison.OrdinalIgnoreCase) == true))
-                    {
-                        results.Add(c);
-                    }
-                }
-            }
-            else
-            {
-                // 2a. Fetch from Official Swiss Geodata (geo.admin.ch KGS Inventar)
-                var geoCards = await FetchFromGeoAdminAsync(cleanCity, normalizedCategory, langCode);
-                results.AddRange(geoCards);
-
-                // 2b. Fetch from Wikipedia Geosearch around Swiss city coordinates
-                var wikiCards = await FetchFromWikipediaAsync(cityInfo, normalizedCategory, langCode);
-                foreach (var w in wikiCards)
-                {
-                    if (!results.Any(r => r.EntityName?.Equals(w.EntityName, StringComparison.OrdinalIgnoreCase) == true))
-                    {
-                        results.Add(w);
-                    }
-                }
-
-                // 2c. Enrich with authentic Swiss regional sights (Olten, Lugano, etc.)
-                var curatedCards = GetCuratedSwissCards(cleanCity, cityInfo, normalizedCategory, langCode);
-                foreach (var c in curatedCards)
-                {
-                    if (!results.Any(r => r.EntityName?.Equals(c.EntityName, StringComparison.OrdinalIgnoreCase) == true))
-                    {
-                        results.Add(c);
-                    }
-                }
-            }
-
-            // 2d. Guarantee distinct, non-repeating images across all cards!
-            EnsureUniqueImages(results, isItalian);
-
-            // 3. Cache newly fetched cards into DB for fast retrieval and Gemini chatbot context
+            // Prima le schede con foto
+            results = results.OrderByDescending(r => r.ImagePath != null).ToList();
             await SaveCardsToDbAsync(results, cleanCity, normalizedCategory, langCode);
-
             return results;
         }
 
-        private static string? BadgeFromPayload(string? json)
+        public static bool SamePlace(EppoiUnifiedCardDTO a, EppoiUnifiedCardDTO b, string city)
         {
-            if (string.IsNullOrWhiteSpace(json)) return null;
-            try { return JsonSerializer.Deserialize<EppoiUnifiedCardDTO>(json)?.BadgeText; }
-            catch (JsonException) { return null; }
+            if (string.Equals(a.EntityName, b.EntityName, StringComparison.OrdinalIgnoreCase)) return true;
+            // Entro circa 100 metri e con una parola del nome in comune
+            return Math.Abs(a.Latitude - b.Latitude ?? 1) < 0.001 && Math.Abs(a.Longitude - b.Longitude ?? 1) < 0.0013
+                && NameWords(a.EntityName, city).Intersect(NameWords(b.EntityName, city), StringComparer.OrdinalIgnoreCase).Any();
         }
 
-        private static void EnsureUniqueImages(List<EppoiUnifiedCardDTO> cards, bool isItalian)
+        private static List<string> NameWords(string? name, string city) =>
+            Regex.Matches((name ?? "").Replace(city, "", StringComparison.OrdinalIgnoreCase), @"\p{L}{5,}").Select(m => m.Value)
+                .Where(w => !GenericWords.Contains(w)).ToList();
+
+        // Parole che da sole non identificano un luogo
+        private static readonly HashSet<string> GenericWords = new(StringComparer.OrdinalIgnoreCase) { "chiesa", "santa", "palazzo", "castello", "museo", "church", "palace", "castle", "museum", "kirche", "schloss", "parrocchiale" };
+
+        private static string LangCode(string? language) => language?.ToLowerInvariant() switch
         {
-            var pool = isItalian ? DistinctItalianImages : DistinctSwissImages;
-            var usedImages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            int poolIndex = 0;
+            var s when s != null && s.StartsWith("de") => "de",
+            var s when s != null && s.StartsWith("en") => "en",
+            var s when s != null && s.StartsWith("fr") => "fr",
+            _ => "it"
+        };
 
-            foreach (var card in cards)
-            {
-                if (string.IsNullOrWhiteSpace(card.ImagePath) || usedImages.Contains(card.ImagePath) || card.ImagePath.Contains("photo-1568084680786-a84f91d1153c"))
-                {
-                    while (poolIndex < pool.Length && usedImages.Contains(pool[poolIndex]))
-                    {
-                        poolIndex++;
-                    }
-
-                    if (poolIndex < pool.Length)
-                    {
-                        card.ImagePath = pool[poolIndex];
-                        poolIndex++;
-                    }
-                    else
-                    {
-                        var baseImg = pool[(poolIndex++) % pool.Length];
-                        card.ImagePath = $"{baseImg}&sig={Guid.NewGuid().ToString("N")[..6]}";
-                    }
-                }
-
-                if (!string.IsNullOrWhiteSpace(card.ImagePath))
-                {
-                    usedImages.Add(card.ImagePath);
-                }
-            }
+        private static EppoiUnifiedCardDTO? FromPayload(string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return null;
+            try { return JsonSerializer.Deserialize<EppoiUnifiedCardDTO>(json); }
+            catch (JsonException) { return null; }
         }
 
         public Task<IEnumerable<EppoiUnifiedCardDTO>> GetCategoryCardsAsync(string category, string municipality, string language)
@@ -715,19 +567,14 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                             }
                             if (string.IsNullOrWhiteSpace(name)) continue;
 
-                            var badge = el.TryGetProperty("badgeText", out var bProp) ? bProp.GetString() : "Marche Turismo";
-                            var addr = el.TryGetProperty("address", out var aProp) ? aProp.GetString() : $"{cleanCity}, Marche, Italia";
+                            var badge = el.TryGetProperty("badgeText", out var bProp) ? bProp.GetString() : null;
+                            var addr = el.TryGetProperty("address", out var aProp) ? aProp.GetString() : null;
                             var desc = el.TryGetProperty("description", out var dProp) ? dProp.GetString() : badge;
                             var img = el.TryGetProperty("imagePath", out var imgProp) ? imgProp.GetString() : null;
                             if (!string.IsNullOrWhiteSpace(img) && !img.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                             {
                                 img = $"https://eppoi.io{img}";
                             }
-                            if (string.IsNullOrWhiteSpace(img))
-                            {
-                                img = "https://images.unsplash.com/photo-1543429776-2782fc8e1acd?w=800&auto=format&fit=crop&q=80";
-                            }
-
                             list.Add(new EppoiUnifiedCardDTO
                             {
                                 EntityId = id,
@@ -736,6 +583,8 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                                 Address = addr,
                                 ImagePath = img,
                                 Description = desc,
+                                SourceName = "Eppoi",
+                                SourceUrl = "https://eppoi.io",
                                 Language = langCode,
                                 Municipality = cleanCity
                             });
@@ -756,6 +605,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         private async Task<List<EppoiUnifiedCardDTO>> FetchFromGeoAdminAsync(string cleanCity, string category, string langCode)
         {
             var list = new List<EppoiUnifiedCardDTO>();
+            if (category != "art-culture") return list; // l'inventario KGS contiene solo beni culturali
             try
             {
                 var url = $"https://api3.geo.admin.ch/rest/services/ech/MapServer/find?layer=ch.babs.kulturgueter&searchText={Uri.EscapeDataString(cleanCity)}&searchField=gemeinde&returnGeometry=true&sr=4326";
@@ -781,16 +631,13 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     if (item.TryGetProperty("attributes", out var attrs))
                     {
                         var label = attrs.TryGetProperty("label", out var lbl) ? lbl.GetString() ?? "" : "";
-                        var desc = attrs.TryGetProperty("beschreibung", out var bsc) ? bsc.GetString() ?? label : label;
-                        var address = attrs.TryGetProperty("adresse_list", out var adr) ? adr.GetString() ?? "" : "";
-                        var kanton = attrs.TryGetProperty("kanton", out var kt) ? kt.GetString() ?? "" : "";
-                        var bildList = attrs.TryGetProperty("bild_url_list", out var bld) ? bld.GetString() ?? "" : "";
-                        var image = bildList.Split(',').FirstOrDefault(s => !string.IsNullOrWhiteSpace(s))?.Trim();
-
-                        if (string.IsNullOrWhiteSpace(image))
-                        {
-                            image = await TryFindAuthenticWebImageAsync(label, cleanCity, kanton, langCode);
-                        }
+                        var address = Text(attrs, "adresse_list") ?? "";
+                        if (address.Equals("Ohne Adresse", StringComparison.OrdinalIgnoreCase)) address = "";
+                        var kanton = Text(attrs, "kanton") ?? "";
+                        var photos = (Text(attrs, "bild_url_list") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                            .Take(4).Select(url => new CardImage(url, Text(attrs, "fotograf"), Text(attrs, "copyright"))).ToList();
+                        // Scavi archeologici senza indirizzo né foto: non c'è niente da visitare
+                        if (address == "" && !photos.Any()) continue;
 
                         var categoryLabel = langCode switch
                         {
@@ -806,9 +653,13 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                                 EntityId = $"geo-kgs-{featureId}",
                                 EntityName = label,
                                 BadgeText = $"{categoryLabel} ({kanton})",
-                                Address = !string.IsNullOrWhiteSpace(address) ? $"{address}, {cleanCity} ({kanton})" : $"{cleanCity} ({kanton}), {Tr(langCode, "Svizzera", "Switzerland", "Schweiz")}",
-                                ImagePath = image,
-                                Description = desc,
+                                Address = address == "" ? null : $"{address}, {cleanCity} ({kanton})",
+                                ImagePath = photos.FirstOrDefault()?.Url,
+                                Images = photos,
+                                // Tipo di bene secondo l'inventario, che non esiste in inglese
+                                Description = langCode == "en" ? null : Regex.Replace(Text(attrs, $"objektart_{langCode}_list") ?? "", @",\s*", ", "),
+                                SourceName = "geo.admin.ch",
+                                SourceUrl = $"https://map.geo.admin.ch/?layers=ch.babs.kulturgueter&ch.babs.kulturgueter={featureId}",
                                 Latitude = lat,
                                 Longitude = lon,
                                 Language = langCode,
@@ -826,156 +677,123 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             return list;
         }
 
-        private async Task<string> TryFindAuthenticWebImageAsync(string query, string cityName, string kanton, string langCode)
+        // =====================
+        // WIKIPEDIA
+        // =====================
+        private static readonly Regex NotAPlace = new(@"\b(comune|frazione|municipality|hamlet|village|town|city|Gemeinde|Ortsteil|Ortschaft|Stadt|Dorf|station|stazione|Bahnhof|autostrada|Autobahn|motorway)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ArtPlace = new(@"chies|duomo|cattedrale|basilica|abbazia|monaster|convento|santuario|palazzo|castell|rocca|torre|museo|teatro|pinacoteca|ponte|villa|church|cathedral|abbey|monastery|palace|castle|fortress|tower|museum|theatre|bridge|gallery|kirche|\bdom\b|kloster|schloss|\bburg|turm|theater|brücke|palast|kapelle|rathaus|festung|kunsthaus", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex NaturePlace = new(@"\bmonte\b|montagna|\blago\b|fiume|torrente|grott[ae]|\bgola\b|cascat|riserva|\bparco\b|giardin|orto botanico|bosco|mountain|\blake\b|\briver\b|\bcave\b|gorge|waterfall|nature reserve|\bpark\b|garden|forest|\bberg\b|\bsee\b|fluss|höhle|schlucht|wasserfall|naturschutz|wald|garten", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        // Vero se titolo o descrizione breve di Wikipedia dicono che il luogo appartiene alla categoria
+        public static bool FitsCategory(string title, string? shortDescription, string category)
         {
-            try
+            if (NotAPlace.IsMatch(shortDescription ?? "")) return false;
+            var text = $"{title} {shortDescription}";
+            return category switch
             {
-                var cleanQuery = System.Text.RegularExpressions.Regex.Replace(query, @"\s*\(.*?\)\s*", " ").Trim();
-                cleanQuery = cleanQuery.Replace("Dorfstrasse/", "").Replace("Strasse", "").Trim();
-
-                var wikiDomain = langCode == "de" || langCode == "it" ? $"{langCode}.wikipedia.org" : "de.wikipedia.org";
-                var searchUrl = $"https://{wikiDomain}/w/api.php?action=query&generator=search&gsrsearch={Uri.EscapeDataString(cleanQuery + " " + cityName)}&gsrlimit=3&prop=pageimages&pithumbsize=800&format=json";
-
-                using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(2000));
-                var resp = await _httpClient.GetAsync(searchUrl, cts.Token);
-                if (resp.IsSuccessStatusCode)
-                {
-                    var json = await resp.Content.ReadAsStringAsync(cts.Token);
-                    using var doc = JsonDocument.Parse(json);
-                    if (doc.RootElement.TryGetProperty("query", out var qElem) &&
-                        qElem.TryGetProperty("pages", out var pagesElem))
-                    {
-                        foreach (var page in pagesElem.EnumerateObject())
-                        {
-                            if (page.Value.TryGetProperty("thumbnail", out var thumbElem) &&
-                                thumbElem.TryGetProperty("source", out var srcElem))
-                            {
-                                var foundUrl = srcElem.GetString();
-                                if (!string.IsNullOrWhiteSpace(foundUrl))
-                                {
-                                    return foundUrl;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogDebug(ex, "Could not fetch web image for {Query}", query);
-            }
-
-            // Authentic destination photos
-            if (cityName.Equals("Olten", StringComparison.OrdinalIgnoreCase))
-            {
-                return "https://commons.wikimedia.org/wiki/Special:FilePath/Old_town_panorama_with_covered_bridge_and_Stadtturm%2C_Olten%2C_Solothurn.jpg?width=800";
-            }
-            if (cityName.Equals("Camerino", StringComparison.OrdinalIgnoreCase))
-            {
-                return "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_Camerino.jpg?width=800";
-            }
-
-            return "https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=800";
+                "art-culture" => ArtPlace.IsMatch(text),
+                "nature" => NaturePlace.IsMatch(text) && !ArtPlace.IsMatch(text),
+                _ => false
+            };
         }
 
-        // =====================
-        // WIKIPEDIA GEOSEARCH
-        // =====================
+        private async Task<JsonElement?> WikiPagesAsync(string host, string query)
+        {
+            using var response = await _httpClient.GetAsync($"https://{host}/w/api.php?action=query&format=json&formatversion=2&{query}");
+            if (!response.IsSuccessStatusCode) return null;
+            var root = await response.Content.ReadFromJsonAsync<JsonElement>();
+            return root.TryGetProperty("query", out var q) && q.TryGetProperty("pages", out var pages) ? pages : null;
+        }
+
+        private static string? Text(JsonElement element, params string[] path)
+        {
+            foreach (var key in path)
+                if (element.ValueKind != JsonValueKind.Object || !element.TryGetProperty(key, out element)) return null;
+            return element.ValueKind == JsonValueKind.String ? element.GetString() : null;
+        }
+
         private async Task<List<EppoiUnifiedCardDTO>> FetchFromWikipediaAsync(CityLocationInfo cityInfo, string category, string langCode)
         {
             var list = new List<EppoiUnifiedCardDTO>();
+            if (category is not ("art-culture" or "nature")) return list; // Wikipedia non ha ristoranti, alloggi o negozi
             try
             {
-                var wikiDomain = $"{langCode}.wikipedia.org";
-                var geoSearchUrl = $"https://{wikiDomain}/w/api.php?action=query&list=geosearch&gscoord={cityInfo.Latitude}|{cityInfo.Longitude}&gsradius=10000&gslimit=15&format=json";
+                var host = $"{langCode}.wikipedia.org";
+                var at = FormattableString.Invariant($"{cityInfo.Latitude}|{cityInfo.Longitude}");
 
-                var geoResp = await _httpClient.GetAsync(geoSearchUrl);
-                if (!geoResp.IsSuccessStatusCode) return list;
+                // 1. Articoli entro 10 km, dal più vicino, tenendo solo quelli della categoria
+                var nearby = await WikiPagesAsync(host, $"generator=geosearch&ggscoord={at}&ggsradius=10000&ggslimit=50&prop=description");
+                if (nearby == null) return list;
+                var ids = nearby.Value.EnumerateArray()
+                    .Where(p => FitsCategory(Text(p, "title") ?? "", Text(p, "description"), category))
+                    .OrderBy(p => p.TryGetProperty("index", out var i) ? i.GetInt32() : 0)
+                    .Take(12).Select(p => p.GetProperty("pageid").GetInt64()).ToList();
+                if (!ids.Any()) return list;
 
-                var geoContent = await geoResp.Content.ReadAsStringAsync();
-                using var doc = JsonDocument.Parse(geoContent);
-                if (!doc.RootElement.TryGetProperty("query", out var queryElem) ||
-                    !queryElem.TryGetProperty("geosearch", out var gsElem))
+                // 2. Testo introduttivo, coordinate, foto
+                var pages = await WikiPagesAsync(host, $"pageids={string.Join("|", ids)}&prop=description|extracts|coordinates|pageimages|images|info&inprop=url&exintro=1&explaintext=1&exlimit=20&colimit=50&piprop=name&pilimit=50&imlimit=500");
+                if (pages == null) return list;
+
+                var files = new Dictionary<long, List<string>>();
+                foreach (var page in pages.Value.EnumerateArray())
                 {
-                    return list;
+                    // Foto principale, poi quelle che nel nome citano il luogo: le altre (mappe, stemmi, ritratti) non servono
+                    var words = NameWords(Text(page, "title"), cityInfo.Name);
+                    var names = page.TryGetProperty("images", out var images)
+                        ? images.EnumerateArray().Select(i => Regex.Replace(Text(i, "title") ?? "", "^[^:]+:", "")).Where(n => words.Any(w => n.Contains(w, StringComparison.OrdinalIgnoreCase)))
+                        : Enumerable.Empty<string>();
+                    files[page.GetProperty("pageid").GetInt64()] = names.Prepend(Text(page, "pageimage")?.Replace('_', ' ') ?? "")
+                        .Where(n => Regex.IsMatch(n, @"\.jpe?g$", RegexOptions.IgnoreCase)).Distinct().Take(4).ToList();
                 }
 
-                var pageIds = new List<long>();
-                var coordsMap = new Dictionary<long, (double lat, double lon)>();
-
-                foreach (var place in gsElem.EnumerateArray())
+                // 3. Autore e licenza di ogni foto
+                var credits = new Dictionary<string, CardImage>();
+                var wanted = files.Values.SelectMany(f => f).Distinct().ToList();
+                if (wanted.Any())
                 {
-                    if (place.TryGetProperty("pageid", out var pid))
+                    var titles = Uri.EscapeDataString(string.Join("|", wanted.Select(f => "File:" + f)));
+                    var info = await WikiPagesAsync("commons.wikimedia.org", $"titles={titles}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&iiextmetadatafilter=Artist|LicenseShortName");
+                    foreach (var file in info?.EnumerateArray() ?? default)
                     {
-                        var id = pid.GetInt64();
-                        pageIds.Add(id);
-                        double plat = place.TryGetProperty("lat", out var lt) ? lt.GetDouble() : cityInfo.Latitude;
-                        double plon = place.TryGetProperty("lon", out var ln) ? ln.GetDouble() : cityInfo.Longitude;
-                        coordsMap[id] = (plat, plon);
+                        if (!file.TryGetProperty("imageinfo", out var ii)) continue;
+                        var data = ii[0];
+                        var url = Text(data, "thumburl");
+                        if (url == null) continue;
+                        var author = Regex.Replace(Text(data, "extmetadata", "Artist", "value") ?? "", "<.*?>", "").Trim();
+                        credits[(Text(file, "title") ?? "").Replace("File:", "")] = new CardImage(url.Split('?')[0],
+                            System.Net.WebUtility.HtmlDecode(author), Text(data, "extmetadata", "LicenseShortName", "value"), Text(data, "descriptionurl"));
                     }
                 }
 
-                if (!pageIds.Any()) return list;
-
-                var idsParam = string.Join("|", pageIds.Take(12));
-                var detailUrl = $"https://{wikiDomain}/w/api.php?action=query&pageids={idsParam}&prop=pageimages|extracts|info&inprop=url&pithumbsize=800&exintro=1&explaintext=1&format=json";
-
-                var detailResp = await _httpClient.GetAsync(detailUrl);
-                if (!detailResp.IsSuccessStatusCode) return list;
-
-                var detailContent = await detailResp.Content.ReadAsStringAsync();
-                using var detailDoc = JsonDocument.Parse(detailContent);
-                if (detailDoc.RootElement.TryGetProperty("query", out var dqElem) &&
-                    dqElem.TryGetProperty("pages", out var pagesElem))
+                foreach (var page in pages.Value.EnumerateArray().OrderBy(p => ids.IndexOf(p.GetProperty("pageid").GetInt64())))
                 {
-                    var isIt = cityInfo.Country == "IT";
-                    var badgePrefix = Tr(langCode, "Luoghi", "Places", "Orte");
-                    var countryName = isIt ? Tr(langCode, "Italia", "Italy", "Italien") : Tr(langCode, "Svizzera", "Switzerland", "Schweiz");
+                    var extract = Text(page, "extract")?.Trim();
+                    if (string.IsNullOrEmpty(extract)) continue;
+                    var id = page.GetProperty("pageid").GetInt64();
+                    var photos = files[id].Select(f => credits.GetValueOrDefault(f)).OfType<CardImage>().ToList();
+                    var point = page.TryGetProperty("coordinates", out var c) && c.GetArrayLength() > 0 ? c[0] : (JsonElement?)null;
+                    var badge = Text(page, "description");
 
-                    foreach (var prop in pagesElem.EnumerateObject())
+                    list.Add(new EppoiUnifiedCardDTO
                     {
-                        var page = prop.Value;
-                        var title = page.TryGetProperty("title", out var t) ? t.GetString() ?? "" : "";
-                        var extract = page.TryGetProperty("extract", out var ext) ? ext.GetString() ?? "" : "";
-                        var pageId = page.TryGetProperty("pageid", out var pid) ? pid.GetInt64() : 0;
-
-                        string? image = null;
-                        if (page.TryGetProperty("thumbnail", out var thumb) &&
-                            thumb.TryGetProperty("source", out var src))
-                        {
-                            image = src.GetString();
-                        }
-
-                        if (string.IsNullOrWhiteSpace(image) && page.TryGetProperty("pageimage", out var piProp))
-                        {
-                            var piStr = piProp.GetString();
-                            if (!string.IsNullOrWhiteSpace(piStr))
-                            {
-                                image = $"https://commons.wikimedia.org/wiki/Special:FilePath/{Uri.EscapeDataString(piStr)}?width=800";
-                            }
-                        }
-
-                        var coords = coordsMap.TryGetValue(pageId, out var c) ? c : (cityInfo.Latitude, cityInfo.Longitude);
-
-                        list.Add(new EppoiUnifiedCardDTO
-                        {
-                            EntityId = $"wiki-{pageId}",
-                            EntityName = title,
-                            BadgeText = $"{badgePrefix} - {cityInfo.ProvinceOrCanton}",
-                            Address = $"{cityInfo.Name} ({cityInfo.ProvinceOrCanton}), {countryName}",
-                            ImagePath = image,
-                            Description = extract.Length > 300 ? extract.Substring(0, 300) + "..." : extract,
-                            Latitude = coords.Item1,
-                            Longitude = coords.Item2,
-                            Language = langCode,
-                            Municipality = cityInfo.Name
-                        });
-                    }
+                        EntityId = $"wiki-{langCode}-{id}",
+                        EntityName = Regex.Replace(Text(page, "title") ?? "", @"\s*\([^)]*\)$", ""), // "Duomo (Urbino)" → "Duomo"
+                        BadgeText = string.IsNullOrWhiteSpace(badge) ? null : char.ToUpper(badge[0]) + badge[1..],
+                        ImagePath = photos.FirstOrDefault()?.Url,
+                        Images = photos,
+                        Description = extract,
+                        SourceName = "Wikipedia",
+                        SourceUrl = Text(page, "fullurl"),
+                        Latitude = point?.GetProperty("lat").GetDouble(),
+                        Longitude = point?.GetProperty("lon").GetDouble(),
+                        Language = langCode,
+                        Municipality = cityInfo.Name
+                    });
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Wikipedia geosearch failed for {City}", cityInfo.Name);
+                _logger.LogWarning(ex, "Wikipedia search failed for {City}", cityInfo.Name);
             }
 
             return list;
@@ -984,205 +802,6 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         // Sceglie il testo nella lingua richiesta; lingue non previste ricadono sull'inglese.
         private static string Tr(string langCode, string it, string en, string de) =>
             langCode switch { "it" => it, "de" => de, _ => en };
-
-        // =====================
-        // CURATED SWISS SIGHTS PER CATEGORY
-        // =====================
-        private List<EppoiUnifiedCardDTO> GetCuratedSwissCards(string cleanCity, CityLocationInfo city, string category, string langCode)
-        {
-            string T(string it, string en, string de) => Tr(langCode, it, en, de);
-            var ch = T("Svizzera", "Switzerland", "Schweiz");
-            var slug = cleanCity.ToLowerInvariant();
-            var list = new List<EppoiUnifiedCardDTO>();
-
-            EppoiUnifiedCardDTO Card(string id, string name, string badge, string address, string image, string description, double lat, double lon) => new()
-            {
-                EntityId = id, EntityName = name, BadgeText = badge, Address = address, ImagePath = image,
-                Description = description, Latitude = lat, Longitude = lon, Language = langCode, Municipality = cleanCity
-            };
-
-            // Olten specific highlights
-            if (cleanCity.Equals("Olten", StringComparison.OrdinalIgnoreCase))
-            {
-                list.Add(Card("curated-olten-holzbruecke",
-                    T("Alte Holzbrücke (ponte storico in legno)", "Alte Holzbrücke (old wooden bridge)", "Alte Holzbrücke Olten"),
-                    T("Simbolo di Olten", "Olten landmark", "Wahrzeichen von Olten"),
-                    $"Brückengasse, 4600 Olten (SO), {ch}",
-                    "https://commons.wikimedia.org/wiki/Special:FilePath/Alte%20Br%C3%BCcke%20in%20Olten-20140514.jpg?width=800",
-                    T("Lo storico ponte in legno coperto sull'Aare, del 1803, che collega il centro storico alla riva destra del fiume.",
-                      "The historic covered wooden bridge over the Aare, built in 1803, linking the old town to the right bank of the river.",
-                      "Die historische gedeckte Holzbrücke über die Aare von 1803 verbindet die Altstadt mit dem rechten Flussufer."),
-                    47.3512, 7.9048));
-            }
-
-            if (category.Contains("eat") || category.Contains("drink"))
-            {
-                list.Add(Card($"curated-grotto-{slug}",
-                    T($"Grotto & Tradizione {cleanCity}", $"Traditional Swiss Dining {cleanCity}", $"Traditionelles Stübli {cleanCity}"),
-                    T("Cucina tipica svizzera", "Traditional Swiss cuisine", "Schweizer Spezialitäten"),
-                    $"Marktgasse, {cleanCity} ({city.ProvinceOrCanton}), {ch}",
-                    "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80",
-                    T("Cucina svizzera tradizionale: rösti dorato, formaggi d'alpeggio e vini del territorio.",
-                      "Traditional Swiss cooking: golden rösti, alpine cheeses and regional wines.",
-                      "Traditionelle Schweizer Küche: goldene Rösti, Alpkäse und Weine aus der Region."),
-                    city.Latitude + 0.002, city.Longitude + 0.003));
-
-                list.Add(Card($"curated-fondue-{slug}",
-                    T("Chalet del Formaggio & Fondue", "Swiss Fondue & Raclette Chalet", "Chalet Fondue Stübli"),
-                    T("Fondue e raclette", "Fondue and raclette", "Fondue und Raclette"),
-                    $"Bahnhofstrasse, {cleanCity} ({city.ProvinceOrCanton}), {ch}",
-                    "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=800&auto=format&fit=crop&q=80",
-                    T("La fondue moitié-moitié con Gruyère AOP e Vacherin Fribourgeois, servita con patate novelle.",
-                      "Moitié-moitié fondue with Gruyère AOP and Vacherin Fribourgeois, served with new potatoes.",
-                      "Fondue moitié-moitié mit Gruyère AOP und Vacherin Fribourgeois, serviert mit neuen Kartoffeln."),
-                    city.Latitude - 0.002, city.Longitude - 0.001));
-            }
-            else if (category.Contains("nature"))
-            {
-                list.Add(Card($"curated-nature-{slug}",
-                    T($"Belvedere e sentieri di {cleanCity}", $"Viewpoint and trails of {cleanCity}", $"Aussichtspunkt und Wege von {cleanCity}"),
-                    T("Natura e panorama", "Nature and views", "Natur und Aussicht"),
-                    $"{cleanCity} ({city.ProvinceOrCanton}), {ch}",
-                    "https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=800&auto=format&fit=crop&q=80",
-                    T("Punto panoramico con vista sui rilievi svizzeri e sentieri nella natura.",
-                      "Viewpoint over the Swiss hills with nature trails.",
-                      "Aussichtspunkt mit Blick auf die Schweizer Hügel und Naturwege."),
-                    city.Latitude + 0.008, city.Longitude + 0.006));
-            }
-            else if (category.Contains("typical") || category.Contains("product"))
-            {
-                list.Add(Card($"curated-chocolate-{slug}",
-                    T("Boutique del cioccolato svizzero artigianale", "Artisanal Swiss Chocolate Atelier", "Atelier für Schweizer Schokolade"),
-                    T("Cioccolato svizzero", "Swiss chocolate", "Schweizer Schokolade"),
-                    $"Hauptgasse, {cleanCity} ({city.ProvinceOrCanton}), {ch}",
-                    "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=800&auto=format&fit=crop&q=80",
-                    T("Degustazione di praline artigianali e tavolette monorigine di cioccolato svizzero.",
-                      "Tasting of handmade pralines and single-origin Swiss chocolate bars.",
-                      "Degustation von handgemachten Pralinen und Schweizer Single-Origin-Schokolade."),
-                    city.Latitude + 0.001, city.Longitude + 0.001));
-            }
-            else if (category.Contains("route"))
-            {
-                list.Add(Card($"curated-route-{slug}",
-                    T($"Sentiero panoramico di {cleanCity}", $"Scenic trail of {cleanCity}", $"Panoramaweg {cleanCity}"),
-                    T("Escursioni", "Hiking trail", "Wanderweg"),
-                    $"{cleanCity} ({city.ProvinceOrCanton}), {ch}",
-                    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop&q=80",
-                    T("Itinerario a piedi segnalato con i cartelli gialli ufficiali dei sentieri svizzeri.",
-                      "Walking route marked with the official yellow Swiss hiking signs.",
-                      "Wanderroute mit den offiziellen gelben Schweizer Wanderwegweisern."),
-                    city.Latitude + 0.004, city.Longitude - 0.003));
-            }
-
-            return list;
-        }
-
-        // =====================
-        // CURATED ITALIAN SIGHTS PER CATEGORY
-        // =====================
-        private List<EppoiUnifiedCardDTO> GetCuratedItalianCards(string cleanCity, CityLocationInfo city, string category, string langCode)
-        {
-            string T(string it, string en, string de) => Tr(langCode, it, en, de);
-            var italy = T("Italia", "Italy", "Italien");
-            var slug = cleanCity.ToLowerInvariant();
-            var list = new List<EppoiUnifiedCardDTO>();
-
-            EppoiUnifiedCardDTO Card(string id, string name, string badge, string address, string image, string description, double lat, double lon) => new()
-            {
-                EntityId = id, EntityName = name, BadgeText = badge, Address = address, ImagePath = image,
-                Description = description, Latitude = lat, Longitude = lon, Language = langCode, Municipality = cleanCity
-            };
-
-            // Camerino specific highlights
-            if (cleanCity.Equals("Camerino", StringComparison.OrdinalIgnoreCase))
-            {
-                list.Add(Card("curated-camerino-rocca-borgesca",
-                    T("Rocca Borgesca di Camerino", "Rocca Borgesca (Borgia Fortress)", "Rocca Borgesca (Borgia-Festung)"),
-                    T("Monumento rinascimentale", "Renaissance monument", "Renaissance-Denkmal"),
-                    $"Piazzale della Rocca, 62032 Camerino (MC), {italy}",
-                    "https://commons.wikimedia.org/wiki/Special:FilePath/Rocca%20del%20Borgia%20Camerino%20%28MC%29.jpg?width=800",
-                    T("Fortezza rinascimentale del 1503 voluta da Cesare Borgia, con giardini pubblici e un belvedere sui Monti Sibillini.",
-                      "Renaissance fortress built in 1503 for Cesare Borgia, with public gardens and views of the Sibillini Mountains.",
-                      "Renaissance-Festung von 1503, erbaut für Cesare Borgia, mit öffentlichem Park und Blick auf die Sibillinischen Berge."),
-                    43.1345, 13.0645));
-
-                list.Add(Card("curated-camerino-palazzo-ducale",
-                    T("Palazzo Ducale dei Da Varano", "Ducal Palace of the Da Varano", "Herzogspalast der Da Varano"),
-                    T("Patrimonio storico", "Historic heritage", "Historisches Erbe"),
-                    $"Piazza Cavour, 62032 Camerino (MC), {italy}",
-                    "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo%20Ducale%20%28Camerino%29%2003.jpg?width=800",
-                    T("Sede della signoria dei Da Varano e dell'Università di Camerino (UNICAM), fondata nel 1336, con cortile rinascimentale porticato.",
-                      "Seat of the Da Varano dukes and of the University of Camerino (UNICAM), founded in 1336, with a Renaissance arcaded courtyard.",
-                      "Sitz der Herzöge Da Varano und der 1336 gegründeten Universität Camerino (UNICAM), mit Renaissance-Arkadenhof."),
-                    43.1358, 13.0679));
-
-                list.Add(Card("curated-camerino-orto-botanico",
-                    T("Orto Botanico Carmela Cortini (UNICAM)", "UNICAM Botanical Garden", "Botanischer Garten der UNICAM"),
-                    T("Natura e scienza", "Nature and science", "Natur und Wissenschaft"),
-                    $"Viale Pieragostini 1, 62032 Camerino (MC), {italy}",
-                    "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino%20-%20da%20sotto%20l%27orto%20botanico.jpg?width=800",
-                    T("Fondato nel 1828 sotto le mura ducali, conserva oltre 1000 specie dell'Appennino centrale ed è gestito dall'Università di Camerino.",
-                      "Founded in 1828 below the ducal walls, it holds over 1,000 species from the central Apennines and is run by the University of Camerino.",
-                      "1828 unterhalb der Herzogsmauern gegründet, mit über 1000 Arten aus dem zentralen Apennin, betrieben von der Universität Camerino."),
-                    43.1372, 13.0695));
-            }
-
-            // Massignano specific highlights (original Eppoi Marche partner)
-            if (cleanCity.Equals("Massignano", StringComparison.OrdinalIgnoreCase))
-            {
-                list.Add(Card("curated-massignano-fischietti",
-                    T("Museo dei Fischietti di Terracotta", "Terracotta Whistle Museum", "Museum der Terrakotta-Pfeifen"),
-                    T("Artigianato marchigiano", "Marche craftsmanship", "Handwerk der Marken"),
-                    $"Piazza Garibaldi, 63061 Massignano (AP), {italy}",
-                    "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&auto=format&fit=crop&q=80",
-                    T("Museo dedicato all'antica arte dei fischietti di terracotta di Massignano, con collezioni storiche.",
-                      "Museum dedicated to Massignano's old craft of terracotta whistles, with historic collections.",
-                      "Museum zum alten Handwerk der Terrakotta-Pfeifen von Massignano, mit historischen Sammlungen."),
-                    43.0520, 13.7975));
-            }
-
-            // General Italian / Marche categories
-            if (category.Contains("eat") || category.Contains("drink"))
-            {
-                list.Add(Card($"curated-osteria-{slug}",
-                    T($"Osteria tipica marchigiana {cleanCity}", $"Traditional Marche Osteria {cleanCity}", $"Traditionelle Osteria {cleanCity}"),
-                    T("Cucina marchigiana", "Marche regional food", "Küche der Marken"),
-                    $"Centro Storico, {cleanCity} ({city.ProvinceOrCanton}), {italy}",
-                    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80",
-                    T("I sapori delle Marche: vincisgrassi al forno, ciauscolo IGP, tagliatelle al tartufo e Vernaccia di Serrapetrona DOCG.",
-                      "Flavours of the Marche: baked vincisgrassi, ciauscolo salami, truffle tagliatelle and Vernaccia di Serrapetrona DOCG wine.",
-                      "Aromen der Marken: Vincisgrassi aus dem Ofen, Ciauscolo-Salami, Trüffel-Tagliatelle und Vernaccia di Serrapetrona DOCG."),
-                    city.Latitude + 0.001, city.Longitude + 0.002));
-            }
-            else if (category.Contains("typical") || category.Contains("product"))
-            {
-                list.Add(Card($"curated-ciauscolo-{slug}",
-                    T("Bottega delle eccellenze marchigiane", "Marche speciality food shop", "Spezialitätenladen der Marken"),
-                    T("Prodotti tipici", "Local specialities", "Lokale Spezialitäten"),
-                    $"Corso Vittorio Emanuele, {cleanCity} ({city.ProvinceOrCanton}), {italy}",
-                    "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80",
-                    T("Specialità marchigiane: ciauscolo IGP, formaggio di fossa, olive all'ascolana e miele dell'Appennino.",
-                      "Marche specialities: ciauscolo salami, pit-aged cheese, stuffed Ascoli olives and Apennine honey.",
-                      "Spezialitäten der Marken: Ciauscolo-Salami, Grubenkäse, gefüllte Oliven aus Ascoli und Honig aus dem Apennin."),
-                    city.Latitude - 0.001, city.Longitude - 0.001));
-            }
-            else if (category.Contains("nature"))
-            {
-                list.Add(Card($"curated-nature-it-{slug}",
-                    T($"Sentieri dei Monti Sibillini vicino a {cleanCity}", $"Sibillini nature trails near {cleanCity}", $"Wanderwege der Sibillinischen Berge bei {cleanCity}"),
-                    T("Natura e colline", "Nature and hills", "Natur und Hügel"),
-                    $"{cleanCity} ({city.ProvinceOrCanton}), {italy}",
-                    cleanCity.Equals("Camerino", StringComparison.OrdinalIgnoreCase)
-                        ? "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo%20Ducale%20%28Camerino%29%2005%20%28panorama%29.jpg?width=800"
-                        : "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80",
-                    T("Percorsi nella natura tra le colline marchigiane e le vette dell'Appennino.",
-                      "Nature trails through the rolling Marche hills with views of the Apennine peaks.",
-                      "Naturwege durch die Hügel der Marken mit Blick auf die Gipfel des Apennins."),
-                    city.Latitude + 0.005, city.Longitude + 0.005));
-            }
-
-            return list;
-        }
 
         // =====================
         // SAVE CARDS TO LOCAL SQLITE DB
@@ -1222,10 +841,10 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                             Category = category,
                             Language = langCode,
                             Municipality = cleanCity,
-                            Title = c.EntityName ?? "Attrazione Svizzera",
+                            Title = c.EntityName,
                             Description = c.Description ?? c.BadgeText,
-                            Address = c.Address ?? $"{cleanCity}, Svizzera",
-                            PrimaryImage = c.ImagePath ?? "https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800",
+                            Address = c.Address,
+                            PrimaryImage = c.ImagePath,
                             Latitude = c.Latitude,
                             Longitude = c.Longitude,
                             JsonPayload = JsonSerializer.Serialize(c),
@@ -1283,40 +902,23 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         // =====================
         public async Task<object?> GetMapAsync(string municipality, string language = "it")
         {
-            var langCode = language?.ToLowerInvariant() is { Length: >= 2 } l ? l[..2] : "it";
+            var langCode = LangCode(language);
             var cleanCity = CleanMunicipality(municipality);
             var cityInfo = ResolveCity(cleanCity);
 
             try
             {
-                var cards = await _db.CardItemDetails
-                    .Where(c => c.Municipality == cleanCity)
-                    .ToListAsync();
-
-                if (!cards.Any())
+                var cached = await _db.CardItemDetails.Where(c => c.Municipality == cleanCity).ToListAsync();
+                if (!cached.Any())
                 {
-                    // Fetch categories on the fly
-                    await GetCategoryCardsAsync("artculture", cleanCity, "it");
-                    cards = await _db.CardItemDetails.Where(c => c.Municipality == cleanCity).ToListAsync();
+                    await GetCategoryCardsAsync("artculture", cleanCity, langCode);
+                    cached = await _db.CardItemDetails.Where(c => c.Municipality == cleanCity).ToListAsync();
                 }
 
-                // Una riga per luogo: prima la lingua richiesta, poi quello che c'è in cache.
-                var markers = cards
+                var markers = LocalPlaces.For(cityInfo.Name, langCode).Select(x => x.Card)
+                    .Concat(cached.Where(c => c.Language == langCode).Select(c => FromPayload(c.JsonPayload)).OfType<EppoiUnifiedCardDTO>())
                     .Where(c => c.Latitude.HasValue && c.Longitude.HasValue)
-                    .GroupBy(c => c.EntityId)
-                    .Select(g => g.OrderByDescending(c => c.Language == langCode).First())
-                    .Select(c => new
-                    {
-                        id = c.EntityId,
-                        title = c.Title,
-                        type = BadgeFromPayload(c.JsonPayload) ?? c.Category,
-                        latitude = c.Latitude,
-                        longitude = c.Longitude,
-                        location = c.Address,
-                        description = c.Description,
-                        image = c.PrimaryImage,
-                        openingHours = (string?)null
-                    })
+                    .DistinctBy(c => c.EntityId)
                     .ToList();
 
                 return new
@@ -1348,38 +950,13 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
         public async Task<object?> GetCardDetailAsync(string id, string language)
         {
             var cleanId = id?.Trim() ?? "";
-            var langCode = language?.ToLowerInvariant() switch
-            {
-                var s when s != null && s.StartsWith("de") => "de",
-                var s when s != null && s.StartsWith("en") => "en",
-                var s when s != null && s.StartsWith("fr") => "fr",
-                _ => "it"
-            };
+            var langCode = LangCode(language);
 
-            var dbDetail = await _db.CardItemDetails
-                .FirstOrDefaultAsync(x => x.EntityId == cleanId && x.Language == langCode)
+            if (LocalPlaces.Find(cleanId, langCode) is { } local) return local;
+
+            var row = await _db.CardItemDetails.FirstOrDefaultAsync(x => x.EntityId == cleanId && x.Language == langCode)
                 ?? await _db.CardItemDetails.FirstOrDefaultAsync(x => x.EntityId == cleanId);
-
-            if (dbDetail != null)
-            {
-                return new EppoiCardItemDetailDTO
-                {
-                    EntityId = dbDetail.EntityId,
-                    EntityName = dbDetail.Title,
-                    Title = dbDetail.Title,
-                    Description = dbDetail.Description,
-                    ShortDescription = dbDetail.Description,
-                    Address = dbDetail.Address,
-                    ImagePath = dbDetail.PrimaryImage,
-                    PrimaryImage = dbDetail.PrimaryImage,
-                    Latitude = dbDetail.Latitude,
-                    Longitude = dbDetail.Longitude,
-                    OpeningHours = null,
-                    Prices = null
-                };
-            }
-
-            return null;
+            return FromPayload(row?.JsonPayload);
         }
 
         public async Task<object> GetEatAndDrinkDetailAsync(string id, string language)

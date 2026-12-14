@@ -1,0 +1,3871 @@
+{
+  "checkedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "camerino-rocca-borgesca",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Rocca Borgesca",
+        "en": "Rocca Borgesca (Borgia Fortress)",
+        "de": "Rocca Borgesca (Borgia-Festung)"
+      },
+      "badge": {
+        "it": "Fortezza e giardino",
+        "en": "Fortress and garden",
+        "de": "Festung und Garten"
+      },
+      "description": {
+        "it": "Fortezza fatta costruire da Cesare Borgia dal 1503 per controllare la città, con torrioni cilindrici e mastio. Nel 1924 è diventata un belvedere con giardino: da qui si vedono i Monti Sibillini. Nel giardino ci sono i busti di Filippo Marchetti e Ugo Betti.",
+        "en": "Fortress built from 1503 for Cesare Borgia to control the town, with round towers and a keep. In 1924 it became a viewpoint with a garden, looking out to the Sibillini Mountains. The garden has busts of Filippo Marchetti and Ugo Betti.",
+        "de": "Ab 1503 für Cesare Borgia gebaute Festung zur Kontrolle der Stadt, mit runden Türmen und Bergfried. Seit 1924 ist sie ein Aussichtspunkt mit Garten und Blick auf die Sibillinischen Berge. Im Garten stehen Büsten von Filippo Marchetti und Ugo Betti."
+      },
+      "notice": {
+        "it": "Lavori di restauro previsti dai primi mesi del 2027: chiedi al Comune cosa è aperto.",
+        "en": "Restoration work is planned from early 2027: ask the town hall what is open.",
+        "de": "Ab Anfang 2027 sind Restaurierungsarbeiten geplant: Frag bei der Gemeinde, was offen ist."
+      },
+      "address": "Piazzale della Vittoria, 62032 Camerino (MC)",
+      "latitude": 43.130396,
+      "longitude": 13.063634,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Rocca_del_Borgia_-_Camerino_2.jpg/960px-Rocca_del_Borgia_-_Camerino_2.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Rocca_del_Borgia_-_Camerino_2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Rocca_del_Borgia.jpg/960px-Rocca_del_Borgia.jpg",
+          "author": "Tuvok89",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Rocca_del_Borgia.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rocca_del_Borgia_-_Camerino_5.jpg/960px-Rocca_del_Borgia_-_Camerino_5.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Rocca_del_Borgia_-_Camerino_5.jpg"
+        }
+      ],
+      "phone": "+39 0737 431401",
+      "email": "info@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/rocca-borgesca/"
+    },
+    {
+      "id": "camerino-san-venanzio",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Basilica di San Venanzio",
+        "en": "Basilica of San Venanzio",
+        "de": "Basilika San Venanzio"
+      },
+      "badge": {
+        "it": "Chiesa",
+        "en": "Church",
+        "de": "Kirche"
+      },
+      "description": {
+        "it": "Dedicata al patrono di Camerino. Fu ricostruita nel Quattrocento e prese l'aspetto neoclassico dopo il terremoto del 1799, su progetto di Luigi Poletti. Conserva il portale romanico e il rosone gotico. Danneggiata nel 2016, è stata restaurata e riaperta.",
+        "en": "Dedicated to Camerino's patron saint. It was rebuilt in the 15th century and got its neoclassical look after the 1799 earthquake, designed by Luigi Poletti. It keeps a Romanesque portal and a Gothic rose window. Damaged in 2016, it has been restored and reopened.",
+        "de": "Dem Schutzpatron von Camerino geweiht. Im 15. Jahrhundert neu gebaut, erhielt sie nach dem Erdbeben von 1799 ihr klassizistisches Aussehen nach Plänen von Luigi Poletti. Romanisches Portal und gotische Fensterrose sind erhalten. 2016 beschädigt, wurde sie restauriert und wieder geöffnet."
+      },
+      "address": "Piazza San Venanzio 10, 62032 Camerino (MC)",
+      "latitude": 43.13772,
+      "longitude": 13.07354,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sanvenanzio.basilica.JPG/960px-Sanvenanzio.basilica.JPG",
+          "author": "Tuvok89",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Sanvenanzio.basilica.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Camerino_-_Basilica_di_S._Venanzio_-_005.JPG/960px-Camerino_-_Basilica_di_S._Venanzio_-_005.JPG",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Basilica_di_S._Venanzio_-_005.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Camerino_-_Basilica_di_S._Venanzio_-_006.JPG/960px-Camerino_-_Basilica_di_S._Venanzio_-_006.JPG",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Basilica_di_S._Venanzio_-_006.JPG"
+        }
+      ],
+      "phone": "+39 0737 431401",
+      "email": "info@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/basilica-di-san-venanzio/"
+    },
+    {
+      "id": "camerino-rocca-varano",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Rocca Varano",
+        "en": "Rocca Varano",
+        "de": "Rocca Varano"
+      },
+      "badge": {
+        "it": "Castello",
+        "en": "Castle",
+        "de": "Burg"
+      },
+      "description": {
+        "it": "Fortezza dei Da Varano su uno sperone di roccia, lungo l'antica strada tra Roma e l'Adriatico: i pedaggi erano una fonte di guadagno per la signoria. Nel 1384 fu aggiunta una seconda cinta di mura. La torre principale è alta 19 metri.",
+        "en": "Fortress of the Da Varano family on a rocky spur, along the old road between Rome and the Adriatic: its tolls were a source of income for the lords. A second ring of walls was added in 1384. The main tower is 19 metres high.",
+        "de": "Festung der Familie Da Varano auf einem Felssporn an der alten Strasse zwischen Rom und der Adria: Die Wegzölle waren eine Einnahmequelle der Herren. 1384 kam ein zweiter Mauerring dazu. Der Hauptturm ist 19 Meter hoch."
+      },
+      "notice": {
+        "it": "Apre a fasce orarie, di solito nel fine settimana: chiedi gli orari alla Pro Loco.",
+        "en": "Opens in time slots, usually at weekends: ask the Pro Loco for the times.",
+        "de": "Öffnet zu festen Zeiten, meist am Wochenende: Frag die Pro Loco nach den Zeiten."
+      },
+      "address": "Località Rocca Varano, 62032 Camerino (MC)",
+      "latitude": 43.111456,
+      "longitude": 13.124907,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Ingresso_Rocca_Varano.jpg/960px-Ingresso_Rocca_Varano.jpg",
+          "author": "Willobb",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ingresso_Rocca_Varano.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Camerino_-_dalla_Rocca_Varano.jpg/960px-Camerino_-_dalla_Rocca_Varano.jpg",
+          "author": "Paulacastelli",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_dalla_Rocca_Varano.jpg"
+        }
+      ],
+      "phone": "+39 0737 632534",
+      "email": "info@roccavarano.it",
+      "website": "https://www.roccavarano.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/rocca-varano-3/"
+    },
+    {
+      "id": "camerino-santa-chiara",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Monastero di Santa Chiara",
+        "en": "Monastery of Santa Chiara",
+        "de": "Kloster Santa Chiara"
+      },
+      "badge": {
+        "it": "Monastero e museo",
+        "en": "Monastery and museum",
+        "de": "Kloster und Museum"
+      },
+      "description": {
+        "it": "Fondato da Giovanni da Varano nel 1384, dal 1484 è il monastero delle clarisse di Camilla Battista da Varano, santa dal 2010. Nel 1489 Domenico Indivini realizzò il coro di legno intarsiato. All'interno c'è un museo.",
+        "en": "Founded by Giovanni da Varano in 1384, since 1484 it has been home to the Poor Clares of Camilla Battista da Varano, made a saint in 2010. Domenico Indivini made the inlaid wooden choir in 1489. There is a museum inside.",
+        "de": "1384 von Giovanni da Varano gegründet, seit 1484 das Kloster der Klarissen um Camilla Battista da Varano, 2010 heiliggesprochen. Domenico Indivini schuf 1489 das Chorgestühl mit Intarsien. Im Kloster gibt es ein Museum."
+      },
+      "address": "Via Ansovino Medici 20, 62032 Camerino (MC)",
+      "latitude": 43.139133,
+      "longitude": 13.073023,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Chiostrosantachiara.jpg/960px-Chiostrosantachiara.jpg",
+          "author": "Monastero santa Chiara di Camerino",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Chiostrosantachiara.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Coro_santachiara_camerino.jpg/960px-Coro_santachiara_camerino.jpg",
+          "author": "Antonio Iachini",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Coro_santachiara_camerino.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Esterno_chiesa_nuova.jpg/960px-Esterno_chiesa_nuova.jpg",
+          "author": "P feliciati",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Esterno_chiesa_nuova.jpg"
+        }
+      ],
+      "phone": "+39 0737 690195",
+      "email": "info@clarissecamerino.it",
+      "website": "https://www.sorellepoveredisantachiara.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/monastero-di-santa-chiara/"
+    },
+    {
+      "id": "camerino-museo-diocesano",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Museo Diocesano \"G. Boccanera\"",
+        "en": "Diocesan Museum \"G. Boccanera\"",
+        "de": "Diözesanmuseum \"G. Boccanera\""
+      },
+      "badge": {
+        "it": "Museo",
+        "en": "Museum",
+        "de": "Museum"
+      },
+      "description": {
+        "it": "Riaperto nell'ottobre 2025 nel Palazzo Arcivescovile, ha quattro sezioni: affreschi e tavole, sculture, dipinti su tela, oreficerie. L'ingresso è gratuito. Sul sito l'orario del pomeriggio è indicato in due modi (15–18 e 16–19): telefona prima di andare.",
+        "en": "Reopened in October 2025 in the Archbishop's Palace, with four sections: frescoes and panels, sculpture, paintings on canvas, goldsmith work. Entry is free. The website gives two different afternoon times (15–18 and 16–19): call before you go.",
+        "de": "Im Oktober 2025 im Erzbischöflichen Palast wiedereröffnet, mit vier Abteilungen: Fresken und Tafelbilder, Skulpturen, Gemälde, Goldschmiedekunst. Der Eintritt ist frei. Die Website nennt zwei Nachmittagszeiten (15–18 und 16–19): Ruf vorher an."
+      },
+      "address": "Piazza Cavour 12, 62032 Camerino (MC)",
+      "latitude": 43.13597,
+      "longitude": 13.06794,
+      "openingHours": "Tu-Su 10:00-13:00,15:00-18:00; Mo off",
+      "phone": "+39 0737 620005",
+      "email": "direzione@museodiocesanocamerino.it",
+      "website": "https://museodiocesanocamerino.it/",
+      "sourceName": "Museo Diocesano",
+      "sourceUrl": "https://museodiocesanocamerino.it/"
+    },
+    {
+      "id": "camerino-palazzo-ducale",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Palazzo Ducale",
+        "en": "Ducal Palace",
+        "de": "Herzogspalast"
+      },
+      "badge": {
+        "it": "Palazzo rinascimentale",
+        "en": "Renaissance palace",
+        "de": "Renaissance-Palast"
+      },
+      "description": {
+        "it": "Residenza dei Da Varano, completata da Giulio Cesare da Varano nella seconda metà del Quattrocento. Il centro del palazzo è il cortile a quattro portici. Nella Sala degli Sposi ci sono affreschi del Quattrocento. È una sede dell'Università di Camerino.",
+        "en": "Residence of the Da Varano family, completed by Giulio Cesare da Varano in the second half of the 15th century. At its heart is a courtyard with four porticoes. The Sala degli Sposi has 15th-century frescoes. The building belongs to the University of Camerino's sites.",
+        "de": "Residenz der Familie Da Varano, in der zweiten Hälfte des 15. Jahrhunderts von Giulio Cesare da Varano vollendet. Im Zentrum liegt ein Hof mit vier Arkadengängen. In der Sala degli Sposi gibt es Fresken aus dem 15. Jahrhundert. Das Gebäude gehört zu den Standorten der Universität Camerino."
+      },
+      "notice": {
+        "it": "Chiuso dal terremoto del 2016: si vede solo da fuori.",
+        "en": "Closed since the 2016 earthquake: you can only see it from outside.",
+        "de": "Seit dem Erdbeben 2016 geschlossen: nur von aussen zu sehen."
+      },
+      "address": "Piazza Cavour, 62032 Camerino (MC)",
+      "latitude": 43.13557,
+      "longitude": 13.0685,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Palazzo_Ducale_%28Camerino%29_04.jpg/960px-Palazzo_Ducale_%28Camerino%29_04.jpg",
+          "author": "Elisa.rolle",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_(Camerino)_04.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Palazzo_Ducale_%28Camerino%29_06.jpg/960px-Palazzo_Ducale_%28Camerino%29_06.jpg",
+          "author": "Elisa.rolle",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_(Camerino)_06.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Balcone_sulle_mura.JPG/960px-Balcone_sulle_mura.JPG",
+          "author": "Tuvok89",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Balcone_sulle_mura.JPG"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Ducale_%28Camerino%29"
+    },
+    {
+      "id": "camerino-duomo",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Duomo di Camerino",
+        "en": "Camerino Cathedral",
+        "de": "Dom von Camerino"
+      },
+      "badge": {
+        "it": "Chiesa",
+        "en": "Church",
+        "de": "Kirche"
+      },
+      "description": {
+        "it": "Ricostruito nel primo Ottocento da Andrea Vici e Clemente Folchi, dove sorgeva la cattedrale medievale distrutta dal terremoto del 1799. Nella cripta c'è l'arca in marmo di sant'Ansovino, con due leoni in pietra di Armanno da Pioraco.",
+        "en": "Rebuilt in the early 19th century by Andrea Vici and Clemente Folchi, on the site of the medieval cathedral destroyed by the 1799 earthquake. The crypt holds the marble tomb of Saint Ansovinus and two stone lions by Armanno da Pioraco.",
+        "de": "Anfang des 19. Jahrhunderts von Andrea Vici und Clemente Folchi neu gebaut, an der Stelle der 1799 durch ein Erdbeben zerstörten mittelalterlichen Kathedrale. In der Krypta stehen das Marmorgrab des heiligen Ansovinus und zwei Steinlöwen von Armanno da Pioraco."
+      },
+      "notice": {
+        "it": "Chiuso per lavori dopo il terremoto del 2016: riapertura prevista entro il 2027.",
+        "en": "Closed for repairs after the 2016 earthquake: due to reopen by the end of 2027.",
+        "de": "Wegen Arbeiten nach dem Erdbeben 2016 geschlossen: Wiedereröffnung bis Ende 2027 geplant."
+      },
+      "address": "Piazza Cavour, 62032 Camerino (MC)",
+      "latitude": 43.1359,
+      "longitude": 13.0684,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camerino_-_Duomo_di_Camerino_-_0034.JPG/960px-Camerino_-_Duomo_di_Camerino_-_0034.JPG",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Duomo_di_Camerino_-_0034.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Camerino_-_Duomo_di_Camerino_-_004.jpg/960px-Camerino_-_Duomo_di_Camerino_-_004.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Duomo_di_Camerino_-_004.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Camerino_-_Duomo_di_Camerino_-_006.JPG/960px-Camerino_-_Duomo_di_Camerino_-_006.JPG",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Duomo_di_Camerino_-_006.JPG"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Camerino"
+    },
+    {
+      "id": "camerino-annunziata",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Tempio dell'Annunziata",
+        "en": "Temple of the Annunziata",
+        "de": "Tempel der Annunziata"
+      },
+      "badge": {
+        "it": "Ex chiesa",
+        "en": "Former church",
+        "de": "Ehemalige Kirche"
+      },
+      "description": {
+        "it": "Opera di Rocco da Vicenza, costruita tra il 1493 e il 1508 per volere di Giulio Cesare da Varano. L'interno ha tre navate divise da colonne di arenaria in un unico blocco e lo stemma dei Varano intarsiato nel pavimento. Un affresco con il Battesimo di Cristo è del 1508.",
+        "en": "Designed by Rocco da Vicenza and built between 1493 and 1508 for Giulio Cesare da Varano. Inside are three aisles divided by single-block sandstone columns, and the Varano coat of arms inlaid in the floor. A fresco of the Baptism of Christ dates from 1508.",
+        "de": "Von Rocco da Vicenza entworfen und 1493 bis 1508 für Giulio Cesare da Varano gebaut. Innen teilen Sandsteinsäulen aus einem Block den Raum in drei Schiffe, im Boden ist das Wappen der Varano eingelegt. Ein Fresko mit der Taufe Christi stammt von 1508."
+      },
+      "notice": {
+        "it": "Chiuso dal terremoto del 2016: si vede solo da fuori.",
+        "en": "Closed since the 2016 earthquake: you can only see it from outside.",
+        "de": "Seit dem Erdbeben 2016 geschlossen: nur von aussen zu sehen."
+      },
+      "address": "Via Pontoni 8, 62032 Camerino (MC)",
+      "latitude": 43.13737,
+      "longitude": 13.07229,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Tempio_dell%27Annunziata_-_Camerino_10.jpg/960px-Tempio_dell%27Annunziata_-_Camerino_10.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Tempio_dell%27Annunziata_-_Camerino_10.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tempio_dell%27Annunziata_-_Camerino_4.jpg/960px-Tempio_dell%27Annunziata_-_Camerino_4.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Tempio_dell%27Annunziata_-_Camerino_4.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tempio_dell%27Annunziata_-_Camerino_12.jpg/960px-Tempio_dell%27Annunziata_-_Camerino_12.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Tempio_dell%27Annunziata_-_Camerino_12.jpg"
+        }
+      ],
+      "phone": "+39 0737 431401",
+      "email": "info@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/tempio-ducale-dellannunziata/"
+    },
+    {
+      "id": "camerino-santa-maria-in-via",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Santuario di Santa Maria in Via",
+        "en": "Sanctuary of Santa Maria in Via",
+        "de": "Wallfahrtskirche Santa Maria in Via"
+      },
+      "badge": {
+        "it": "Chiesa",
+        "en": "Church",
+        "de": "Kirche"
+      },
+      "description": {
+        "it": "Chiesa barocca a pianta ellittica, voluta dal cardinale Angelo Giori e consacrata nel 1654. Custodiva l'icona della Madonna attribuita al Maestro di Camerino. Il soffitto fu affrescato da Giuseppe Rinaldi con la Vita e i Misteri di Maria.",
+        "en": "Baroque church with an oval plan, commissioned by Cardinal Angelo Giori and consecrated in 1654. It was home to the icon of the Virgin attributed to the Master of Camerino. Giuseppe Rinaldi painted the ceiling with the Life and Mysteries of Mary.",
+        "de": "Barockkirche mit ovalem Grundriss, im Auftrag von Kardinal Angelo Giori gebaut und 1654 geweiht. Hier befand sich die Marienikone, die dem Meister von Camerino zugeschrieben wird. Giuseppe Rinaldi bemalte die Decke mit dem Leben und den Geheimnissen Marias."
+      },
+      "notice": {
+        "it": "Chiuso dal terremoto del 2016: si vede solo da fuori.",
+        "en": "Closed since the 2016 earthquake: you can only see it from outside.",
+        "de": "Seit dem Erdbeben 2016 geschlossen: nur von aussen zu sehen."
+      },
+      "address": "Via Pieragostini 36, 62032 Camerino (MC)",
+      "latitude": 43.13187,
+      "longitude": 13.06361,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Camerino_2012_%2823%29.jpg/960px-Camerino_2012_%2823%29.jpg",
+          "author": "Dirillo",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_2012_(23).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Camerino_-_Chiesa_di_Santa_Maria_in_Via_-_007.JPG/960px-Camerino_-_Chiesa_di_Santa_Maria_in_Via_-_007.JPG",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Chiesa_di_Santa_Maria_in_Via_-_007.JPG"
+        }
+      ],
+      "phone": "+39 0737 630400",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/santuario-di-santa-maria-in-via/"
+    },
+    {
+      "id": "camerino-rocca-ajello",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Rocca d'Ajello",
+        "en": "Rocca d'Ajello",
+        "de": "Rocca d'Ajello"
+      },
+      "badge": {
+        "it": "Castello",
+        "en": "Castle",
+        "de": "Burg"
+      },
+      "description": {
+        "it": "Castello dei Da Varano su una collina tra Camerino e Castelraimondo. Le due torri merlate furono costruite da Gentile I da Varano intorno al 1260; il corpo centrale è del Quattrocento. Oggi ospita matrimoni ed eventi.",
+        "en": "Da Varano castle on a hill between Camerino and Castelraimondo. Gentile I da Varano built the two battlemented towers around 1260; the central part is from the 15th century. Today it hosts weddings and events.",
+        "de": "Burg der Da Varano auf einem Hügel zwischen Camerino und Castelraimondo. Gentile I. da Varano baute um 1260 die zwei Zinnentürme; der Mittelteil stammt aus dem 15. Jahrhundert. Heute finden hier Hochzeiten und Anlässe statt."
+      },
+      "notice": {
+        "it": "Struttura privata: contatta la Rocca prima di andare.",
+        "en": "Private property: contact the Rocca before you go.",
+        "de": "Privatbesitz: Melde dich vor dem Besuch bei der Rocca."
+      },
+      "latitude": 43.188688,
+      "longitude": 13.06386,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Camerino_-_Rocca_d%27Ajello_esterno_003.jpg/960px-Camerino_-_Rocca_d%27Ajello_esterno_003.jpg",
+          "author": "Cristina Morettini 95",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Rocca_d%27Ajello_esterno_003.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Camerino_-_Rocca_d%27Ajello_esterno.jpg/960px-Camerino_-_Rocca_d%27Ajello_esterno.jpg",
+          "author": "Cristina Morettini 95",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Rocca_d%27Ajello_esterno.jpg"
+        }
+      ],
+      "website": "https://www.roccadajello.com/",
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Rocca_d%27Ajello"
+    },
+    {
+      "id": "camerino-lanciano",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Castello di Lanciano",
+        "en": "Lanciano Castle",
+        "de": "Schloss Lanciano"
+      },
+      "badge": {
+        "it": "Castello",
+        "en": "Castle",
+        "de": "Burg"
+      },
+      "description": {
+        "it": "Castello vicino al fiume Potenza, nel comune di Castelraimondo. Lo fece costruire Giovanni da Varano intorno al 1381; un secolo dopo Giovanna Malatesta lo trasformò in residenza rinascimentale. L'aspetto attuale è opera dell'architetto Giovanni Antinori per i marchesi Bandini.",
+        "en": "Castle by the Potenza river, in the municipality of Castelraimondo. Giovanni da Varano had it built around 1381; a century later Giovanna Malatesta turned it into a Renaissance residence. Its present look is the work of architect Giovanni Antinori for the Bandini marquesses.",
+        "de": "Schloss am Fluss Potenza in der Gemeinde Castelraimondo. Giovanni da Varano liess es um 1381 bauen; ein Jahrhundert später machte Giovanna Malatesta daraus eine Renaissance-Residenz. Das heutige Aussehen schuf der Architekt Giovanni Antinori für die Markgrafen Bandini."
+      },
+      "address": "Castelraimondo (MC)",
+      "latitude": 43.19007,
+      "longitude": 13.036989,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Castello_lanciano_de_Castelraimondo.jpg/960px-Castello_lanciano_de_Castelraimondo.jpg",
+          "author": "Helvio ricina",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Castello_lanciano_de_Castelraimondo.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Castelraimondo_-_Castello_di_Lanciano.jpg/960px-Castelraimondo_-_Castello_di_Lanciano.jpg",
+          "author": "Paulacastelli",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Castelraimondo_-_Castello_di_Lanciano.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_Lanciano"
+    },
+    {
+      "id": "camerino-beldiletto",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Castello di Beldiletto",
+        "en": "Beldiletto Castle",
+        "de": "Burg Beldiletto"
+      },
+      "badge": {
+        "it": "Castello",
+        "en": "Castle",
+        "de": "Burg"
+      },
+      "description": {
+        "it": "Castello dei Da Varano a Pievebovigliana, nel comune di Valfornace. Giovanni da Varano lo ampliò tra il 1370 e il 1380; Giulio Cesare da Varano lo trasformò in villa rinascimentale e vi portò la corte. Nel 1510 ci soggiornò papa Giulio II.",
+        "en": "Da Varano castle in Pievebovigliana, in the municipality of Valfornace. Giovanni da Varano enlarged it between 1370 and 1380; Giulio Cesare da Varano turned it into a Renaissance villa and moved his court here. Pope Julius II stayed here in 1510.",
+        "de": "Burg der Da Varano in Pievebovigliana, Gemeinde Valfornace. Giovanni da Varano baute sie 1370 bis 1380 aus; Giulio Cesare da Varano machte daraus eine Renaissance-Villa und verlegte seinen Hof hierher. 1510 wohnte Papst Julius II. hier."
+      },
+      "notice": {
+        "it": "Le fonti non dicono se è visitabile: informati prima di andare.",
+        "en": "The sources do not say if you can visit: check before you go.",
+        "de": "Die Quellen sagen nicht, ob ein Besuch möglich ist: Informiere dich vorher."
+      },
+      "address": "Pievebovigliana, Valfornace (MC)",
+      "latitude": 43.077883,
+      "longitude": 13.085943,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Pievebovigliana%2C_Castello_di_Beldiletto_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Pievebovigliana%2C_Castello_di_Beldiletto_01.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Pievebovigliana,_Castello_di_Beldiletto_01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Pievebovigliana%2C_Castello_di_Beldiletto_03.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Pievebovigliana%2C_Castello_di_Beldiletto_03.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Pievebovigliana,_Castello_di_Beldiletto_03.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_Beldiletto"
+    },
+    {
+      "id": "camerino-museo-carta",
+      "city": "Camerino",
+      "category": "artculture",
+      "name": {
+        "it": "Museo della Carta e della Filigrana, Pioraco",
+        "en": "Paper and Watermark Museum, Pioraco",
+        "de": "Papier- und Wasserzeichenmuseum, Pioraco"
+      },
+      "badge": {
+        "it": "Museo",
+        "en": "Museum",
+        "de": "Museum"
+      },
+      "description": {
+        "it": "A Pioraco la carta si produce almeno dal 1364 e la cartiera è ancora attiva. Nel Polo museale del paese ci sono il museo della carta e della filigrana, la gualchiera, il museo dei fossili e quello dei funghi.",
+        "en": "Paper has been made in Pioraco since at least 1364, and the mill still works. The village museum centre has the paper and watermark museum, the fulling mill, the fossil museum and the mushroom museum.",
+        "de": "In Pioraco wird seit mindestens 1364 Papier hergestellt, die Fabrik ist bis heute in Betrieb. Im Museumszentrum des Dorfes gibt es das Papier- und Wasserzeichenmuseum, die Walkmühle, das Fossilien- und das Pilzmuseum."
+      },
+      "address": "Pioraco (MC)",
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pioraco_-_Museo_della_carta_e_della_filigrana_-_2024-09-29_14-25-35_001.jpg/960px-Pioraco_-_Museo_della_carta_e_della_filigrana_-_2024-09-29_14-25-35_001.jpg",
+          "author": "Carla Barboni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Museo_della_carta_e_della_filigrana_-_2024-09-29_14-25-35_001.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Pioraco_-_Museo_dei_funghi_e_dei_fossili_-_2024-09-29_14-42-46_001.jpg/960px-Pioraco_-_Museo_dei_funghi_e_dei_fossili_-_2024-09-29_14-42-46_001.jpg",
+          "author": "Carla Barboni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Museo_dei_funghi_e_dei_fossili_-_2024-09-29_14-42-46_001.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Pioraco"
+    },
+    {
+      "id": "camerino-lago-polverina",
+      "city": "Camerino",
+      "category": "nature",
+      "name": {
+        "it": "Lago di Polverina",
+        "en": "Lake Polverina",
+        "de": "Polverina-See"
+      },
+      "badge": {
+        "it": "Lago",
+        "en": "Lake",
+        "de": "See"
+      },
+      "description": {
+        "it": "Lago nella valle del Chienti, a circa 6 km in linea d'aria da Camerino, circondato da colline. Ci passa il Cammino Francescano della Marca.",
+        "en": "Lake in the Chienti valley, about 6 km from Camerino as the crow flies, surrounded by hills. The Cammino Francescano della Marca walking route passes here.",
+        "de": "See im Chienti-Tal, rund 6 km Luftlinie von Camerino, umgeben von Hügeln. Hier führt der Wanderweg Cammino Francescano della Marca vorbei."
+      },
+      "latitude": 43.08422,
+      "longitude": 13.10208,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_01.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Lago_di_Polverina_01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_02.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_02.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Lago_di_Polverina_02.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_03.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_03.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Lago_di_Polverina_03.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_04.jpg/960px-Cammino_Francescano_della_Marca%2C_Valfornace%2C_Lago_di_Polverina_04.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Valfornace,_Lago_di_Polverina_04.jpg"
+        }
+      ],
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Lake_Polverina"
+    },
+    {
+      "id": "camerino-orto-botanico",
+      "city": "Camerino",
+      "category": "nature",
+      "name": {
+        "it": "Orto Botanico \"Carmela Cortini\"",
+        "en": "\"Carmela Cortini\" Botanical Garden",
+        "de": "Botanischer Garten \"Carmela Cortini\""
+      },
+      "badge": {
+        "it": "Orto botanico",
+        "en": "Botanical garden",
+        "de": "Botanischer Garten"
+      },
+      "description": {
+        "it": "Giardino dell'Università di Camerino, circa un ettaro ai piedi del Palazzo Ducale. Lo fondò Vincenzo Ottaviani nel 1828: alcuni alberi risalgono a quegli anni. L'ingresso è libero. Gli orari cambiano con la stagione: controlla il sito o telefona.",
+        "en": "Garden of the University of Camerino, about one hectare at the foot of the Ducal Palace. Vincenzo Ottaviani founded it in 1828, and some trees date from those years. Entry is free. Opening times change with the season: check the website or call.",
+        "de": "Garten der Universität Camerino, rund eine Hektare am Fuss des Herzogspalasts. Vincenzo Ottaviani gründete ihn 1828, einige Bäume stammen aus dieser Zeit. Der Eintritt ist frei. Die Öffnungszeiten wechseln je nach Saison: Schau auf die Website oder ruf an."
+      },
+      "address": "Viale Oberdan, 62032 Camerino (MC)",
+      "latitude": 43.13538,
+      "longitude": 13.06934,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Camerino_-_da_sotto_l%27orto_botanico.jpg/960px-Camerino_-_da_sotto_l%27orto_botanico.jpg",
+          "author": "Paulacastelli",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_da_sotto_l%27orto_botanico.jpg"
+        }
+      ],
+      "phone": "+39 0737 403084",
+      "email": "ortobotanico@unicam.it",
+      "website": "https://sma.unicam.it/it/orto-botanico",
+      "sourceName": "UNICAM",
+      "sourceUrl": "https://sma.unicam.it/it/orto-botanico"
+    },
+    {
+      "id": "camerino-torricchio",
+      "city": "Camerino",
+      "category": "nature",
+      "name": {
+        "it": "Riserva naturale Montagna di Torricchio",
+        "en": "Montagna di Torricchio nature reserve",
+        "de": "Naturreservat Montagna di Torricchio"
+      },
+      "badge": {
+        "it": "Riserva naturale",
+        "en": "Nature reserve",
+        "de": "Naturreservat"
+      },
+      "description": {
+        "it": "Riserva statale di 317 ettari tra 820 e 1491 metri, nei comuni di Monte Cavallo e Pieve Torina, gestita dall'Università di Camerino. Pascoli e boschi ospitano 789 specie e sottospecie di piante.",
+        "en": "State reserve of 317 hectares between 820 and 1,491 metres, in the municipalities of Monte Cavallo and Pieve Torina, run by the University of Camerino. Its pastures and woods are home to 789 kinds of plants.",
+        "de": "Staatliches Reservat mit 317 Hektaren zwischen 820 und 1491 Metern in den Gemeinden Monte Cavallo und Pieve Torina, verwaltet von der Universität Camerino. Auf Weiden und in Wäldern wachsen 789 Pflanzenarten und -unterarten."
+      },
+      "notice": {
+        "it": "Si entra solo con autorizzazione, per studio, ricerca o didattica.",
+        "en": "Entry only with a permit, for study, research or teaching.",
+        "de": "Zutritt nur mit Bewilligung, für Studium, Forschung oder Unterricht."
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/La_vallata.JPG/960px-La_vallata.JPG",
+          "author": "Franco1246",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:La_vallata.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Monte_Cetrognola.JPG/960px-Monte_Cetrognola.JPG",
+          "author": "Franco1246",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Monte_Cetrognola.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Salendo_verso_monte_Fema.jpg/960px-Salendo_verso_monte_Fema.jpg",
+          "author": "Luca Terence",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Salendo_verso_monte_Fema.jpg"
+        }
+      ],
+      "website": "https://riservatorricchio.unicam.it/",
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Riserva_naturale_Montagna_di_Torricchio"
+    },
+    {
+      "id": "camerino-monte-igno",
+      "city": "Camerino",
+      "category": "nature",
+      "name": {
+        "it": "Monte Igno",
+        "en": "Monte Igno",
+        "de": "Monte Igno"
+      },
+      "badge": {
+        "it": "Montagna",
+        "en": "Mountain",
+        "de": "Berg"
+      },
+      "description": {
+        "it": "Cima di 1492 metri tra Camerino e Serravalle di Chienti. Si raggiunge solo a piedi, da Gelagna Alta o dai piani di Montelago, in circa un'ora e mezza. Nelle giornate limpide si vedono i Sibillini, il Monte Subasio e l'Adriatico.",
+        "en": "Peak of 1,492 metres between Camerino and Serravalle di Chienti. You can only get there on foot, from Gelagna Alta or the Montelago plains, in about an hour and a half. On clear days you can see the Sibillini, Monte Subasio and the Adriatic.",
+        "de": "1492 Meter hoher Gipfel zwischen Camerino und Serravalle di Chienti. Nur zu Fuss erreichbar, von Gelagna Alta oder der Ebene von Montelago, in rund eineinhalb Stunden. Bei klarem Wetter sieht man die Sibillinischen Berge, den Monte Subasio und die Adria."
+      },
+      "latitude": 43.093,
+      "longitude": 12.989,
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Monte_Igno"
+    },
+    {
+      "id": "camerino-arboretum",
+      "city": "Camerino",
+      "category": "nature",
+      "name": {
+        "it": "Arboretum Apenninicum",
+        "en": "Arboretum Apenninicum",
+        "de": "Arboretum Apenninicum"
+      },
+      "badge": {
+        "it": "Parco botanico",
+        "en": "Arboretum",
+        "de": "Arboretum"
+      },
+      "description": {
+        "it": "Parco di 9 ettari dell'Università di Camerino in località Tuseggia, creato nel 1990. Raccoglie soprattutto alberi e arbusti dell'Italia centrale, tra cui abete bianco, acero campestre, castagno e roverella.",
+        "en": "Nine-hectare park of the University of Camerino in Tuseggia, created in 1990. It mainly collects trees and shrubs of central Italy, including silver fir, field maple, chestnut and downy oak.",
+        "de": "Neun Hektaren grosser Park der Universität Camerino in Tuseggia, 1990 angelegt. Er sammelt vor allem Bäume und Sträucher Mittelitaliens, darunter Weisstanne, Feldahorn, Kastanie und Flaumeiche."
+      },
+      "address": "Tuseggia, 62032 Camerino (MC)",
+      "latitude": 43.16924,
+      "longitude": 13.08059,
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Arboretum_Apenninicum"
+    },
+    {
+      "id": "camerino-li-vurgacci",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Sentiero Li Vurgacci, Pioraco",
+        "en": "Li Vurgacci path, Pioraco",
+        "de": "Weg Li Vurgacci, Pioraco"
+      },
+      "badge": {
+        "it": "Passeggiata",
+        "en": "Walk",
+        "de": "Spaziergang"
+      },
+      "description": {
+        "it": "Passeggiata attrezzata di poche centinaia di metri lungo il fiume Potenza, tra cascate e rocce. È piuttosto facile e adatta anche ai bambini.",
+        "en": "Equipped walk of a few hundred metres along the Potenza river, past waterfalls and rocks. It is fairly easy and also suitable for children.",
+        "de": "Gut ausgebauter Spazierweg von einigen hundert Metern entlang der Potenza, vorbei an Wasserfällen und Felsen. Er ist recht einfach und auch für Kinder geeignet."
+      },
+      "address": "Pioraco (MC)",
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Pioraco_-_Cascata_nella_gola.jpg/960px-Pioraco_-_Cascata_nella_gola.jpg",
+          "author": "Viaggiamocela",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Cascata_nella_gola.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pioraco_-_Forra_del_Sentiero_Li_Vurgacci.jpg/960px-Pioraco_-_Forra_del_Sentiero_Li_Vurgacci.jpg",
+          "author": "Viaggiamocela",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Forra_del_Sentiero_Li_Vurgacci.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Pioraco_-_Cascata_tra_il_verde.jpg/960px-Pioraco_-_Cascata_tra_il_verde.jpg",
+          "author": "Viaggiamocela",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Cascata_tra_il_verde.jpg"
+        }
+      ],
+      "sourceName": "Amarche",
+      "sourceUrl": "https://amarche.it/prov/macerata/pioraco/"
+    },
+    {
+      "id": "camerino-cammino-francescano",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Cammino Francescano della Marca",
+        "en": "Cammino Francescano della Marca",
+        "de": "Cammino Francescano della Marca"
+      },
+      "badge": {
+        "it": "Cammino a tappe",
+        "en": "Long-distance walk",
+        "de": "Fernwanderweg"
+      },
+      "description": {
+        "it": "Percorso di 167 km da Assisi ad Ascoli Piceno, attraverso 17 comuni di Umbria e Marche. Camerino è una delle tappe: secondo la tradizione san Francesco ci arrivò intorno al 1215.",
+        "en": "A 167 km route from Assisi to Ascoli Piceno, through 17 municipalities in Umbria and the Marche. Camerino is one of them: tradition says Saint Francis came here around 1215.",
+        "de": "167 km langer Weg von Assisi nach Ascoli Piceno durch 17 Gemeinden in Umbrien und den Marken. Camerino ist eine davon: Der Überlieferung nach kam der heilige Franziskus um 1215 hierher."
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_02.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_02.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_02.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_03.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_03.jpg",
+          "author": "Mongolo1984",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_03.jpg"
+        }
+      ],
+      "email": "camminofrancescano@gmail.com",
+      "website": "https://www.camminofrancescanodellamarca.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/cammino-francescano/"
+    },
+    {
+      "id": "camerino-via-della-carta",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "La via della carta",
+        "en": "The Paper Road",
+        "de": "Die Papierstrasse"
+      },
+      "badge": {
+        "it": "Passeggiata",
+        "en": "Walk",
+        "de": "Spaziergang"
+      },
+      "description": {
+        "it": "Da Camerino a Pioraco sulla vecchia strada di cartai e mercanti: dal centro si scende al santuario della Madonna delle Carceri, poi Le Calvie, Seppio e strade secondarie tranquille fino a Pioraco.",
+        "en": "From Camerino to Pioraco along the old road of papermakers and merchants: down from the centre to the Madonna delle Carceri sanctuary, then Le Calvie, Seppio and quiet side roads to Pioraco.",
+        "de": "Von Camerino nach Pioraco auf der alten Strasse der Papiermacher und Händler: vom Zentrum hinunter zur Wallfahrtskirche Madonna delle Carceri, dann über Le Calvie, Seppio und ruhige Nebenstrassen nach Pioraco."
+      },
+      "address": "Viale Dante Alighieri, 62032 Camerino (MC)",
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Pioraco_-_Croce_panoramica_su_Pioraco.jpg/960px-Pioraco_-_Croce_panoramica_su_Pioraco.jpg",
+          "author": "Viaggiamocela",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pioraco_-_Croce_panoramica_su_Pioraco.jpg"
+        }
+      ],
+      "phone": "+39 0737 431401",
+      "email": "info@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/la-via-della-carta/"
+    },
+    {
+      "id": "camerino-fonte-figareto",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Alla scoperta della Fonte di Figareto",
+        "en": "Figareto spring walk",
+        "de": "Weg zur Quelle von Figareto"
+      },
+      "badge": {
+        "it": "Passeggiata",
+        "en": "Walk",
+        "de": "Spaziergang"
+      },
+      "description": {
+        "it": "Itinerario nella natura in quattro tappe: chiesa del Santissimo Crocifisso di Palente, Mistrano, Fonte di Figareto e Selvazzano. Il fosso di Figareto, a 8 km da Camerino, ha cascate e grotte. A ogni tappa c'è un codice QR con le informazioni.",
+        "en": "Nature walk in four stops: the church of the Santissimo Crocifisso in Palente, Mistrano, the Figareto spring and Selvazzano. The Figareto gully, 8 km from Camerino, has waterfalls and caves. Each stop has a QR code with information.",
+        "de": "Naturweg mit vier Stationen: Kirche Santissimo Crocifisso in Palente, Mistrano, Quelle von Figareto und Selvazzano. Der Graben von Figareto, 8 km von Camerino, hat Wasserfälle und Höhlen. An jeder Station gibt es einen QR-Code mit Informationen."
+      },
+      "latitude": 43.17884,
+      "longitude": 12.9935,
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/itinerari/alla-scoperta-della-fonte-di-figareto/"
+    },
+    {
+      "id": "camerino-cammino-cappuccini",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Cammino dei Cappuccini",
+        "en": "Cammino dei Cappuccini",
+        "de": "Cammino dei Cappuccini"
+      },
+      "badge": {
+        "it": "Cammino a tappe",
+        "en": "Long-distance walk",
+        "de": "Fernwanderweg"
+      },
+      "description": {
+        "it": "Circa 400 km nell'interno delle Marche, sui luoghi dove nacque l'ordine dei Cappuccini. La decima tappa va da San Severino Marche a Camerino: circa 17 km, difficoltà media, 650 metri di salita e 300 di discesa.",
+        "en": "About 400 km through inland Marche, where the Capuchin order began. Stage ten runs from San Severino Marche to Camerino: about 17 km, medium difficulty, 650 metres up and 300 down.",
+        "de": "Rund 400 km durch das Hinterland der Marken, wo der Kapuzinerorden entstand. Die zehnte Etappe führt von San Severino Marche nach Camerino: rund 17 km, mittlere Schwierigkeit, 650 Meter Aufstieg und 300 Abstieg."
+      },
+      "address": "Località Renacavata, 62032 Camerino (MC)",
+      "phone": "+39 334 3845138",
+      "email": "camminodeicappuccini@gmail.com",
+      "website": "https://www.camminodeicappuccini.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/cammino-dei-cappuccini/"
+    },
+    {
+      "id": "camerino-terre-mutate",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Cammino nelle Terre Mutate",
+        "en": "Cammino nelle Terre Mutate",
+        "de": "Cammino nelle Terre Mutate"
+      },
+      "badge": {
+        "it": "Cammino a tappe",
+        "en": "Long-distance walk",
+        "de": "Fernwanderweg"
+      },
+      "description": {
+        "it": "Circa 250 km tra Marche, Umbria, Lazio e Abruzzo, nei luoghi colpiti dai terremoti del 2009 e del 2016. Da Camerino passano due tappe: Matelica–Camerino e Camerino–Fiastra.",
+        "en": "About 250 km through Marche, Umbria, Lazio and Abruzzo, across the areas hit by the 2009 and 2016 earthquakes. Two stages pass through Camerino: Matelica–Camerino and Camerino–Fiastra.",
+        "de": "Rund 250 km durch die Marken, Umbrien, Latium und die Abruzzen, durch die Erdbebengebiete von 2009 und 2016. Zwei Etappen führen über Camerino: Matelica–Camerino und Camerino–Fiastra."
+      },
+      "email": "info@camminoterremutate.org",
+      "website": "https://camminoterremutate.org/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/cammino-terre-mutate/"
+    },
+    {
+      "id": "camerino-ciclovia-chienti",
+      "city": "Camerino",
+      "category": "routes",
+      "name": {
+        "it": "Ciclovia del Chienti",
+        "en": "Ciclovia del Chienti",
+        "de": "Ciclovia del Chienti"
+      },
+      "badge": {
+        "it": "Percorso in bici",
+        "en": "Cycle route",
+        "de": "Veloroute"
+      },
+      "description": {
+        "it": "Percorso in bici di circa 340 km su strade secondarie recuperate, attraverso 16 comuni, tra cui Camerino. Lungo il tracciato ci sono parcheggi, stazioni per le bici e punti di riparazione.",
+        "en": "Cycle route of about 340 km on restored secondary roads, through 16 municipalities including Camerino. Along the way there are car parks, bike stations and repair points.",
+        "de": "Rund 340 km lange Veloroute auf wiederhergestellten Nebenstrassen durch 16 Gemeinden, darunter Camerino. Unterwegs gibt es Parkplätze, Velostationen und Reparaturpunkte."
+      },
+      "address": "Località Sfercia, 62032 Camerino (MC)",
+      "phone": "+39 0737 431401",
+      "email": "info@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/ciclovia-del-chienti/"
+    },
+    {
+      "id": "camerino-corsa-alla-spada",
+      "city": "Camerino",
+      "category": "events",
+      "name": {
+        "it": "Corsa alla Spada e Palio",
+        "en": "Corsa alla Spada e Palio",
+        "de": "Corsa alla Spada e Palio"
+      },
+      "badge": {
+        "it": "Maggio",
+        "en": "May",
+        "de": "Mai"
+      },
+      "description": {
+        "it": "Festa per il patrono san Venanzio (18 maggio), ripresa nel 1982 da una tradizione medievale. Trenta corridori in costume, dieci per ciascun terziero (Mezzo, Muralto e Sossanta), fanno circa 1300 metri quasi tutti in salita per prendere la spada. Ci sono anche corteo storico e taverne.",
+        "en": "Festival for the patron saint Venantius (18 May), revived in 1982 from a medieval tradition. Thirty runners in costume, ten from each district (Mezzo, Muralto and Sossanta), race about 1,300 metres, mostly uphill, to take the sword. There is also a historical parade and taverns.",
+        "de": "Fest für den Schutzpatron Venantius (18. Mai), 1982 nach mittelalterlicher Tradition wieder eingeführt. Dreissig Läufer in Kostümen, zehn pro Stadtteil (Mezzo, Muralto und Sossanta), laufen rund 1300 Meter, meist bergauf, um das Schwert zu holen. Dazu gibt es einen historischen Umzug und Tavernen."
+      },
+      "notice": {
+        "it": "Le date cambiano ogni anno: controlla il programma.",
+        "en": "Dates change every year: check the programme.",
+        "de": "Die Daten ändern sich jedes Jahr: Schau ins Programm."
+      },
+      "address": "62032 Camerino (MC)",
+      "website": "https://www.corsaallaspada.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/manifestazione/corsa-alla-spada-e-palio/"
+    },
+    {
+      "id": "camerino-festa-torrone",
+      "city": "Camerino",
+      "category": "events",
+      "name": {
+        "it": "Festa del Torrone",
+        "en": "Nougat Festival",
+        "de": "Torrone-Fest"
+      },
+      "badge": {
+        "it": "Gennaio",
+        "en": "January",
+        "de": "Januar"
+      },
+      "description": {
+        "it": "Per l'Epifania gli artigiani di Casa Francucci preparano a mano in centro un torrone lunghissimo, che viene misurato, tagliato e offerto a tutti. Nel 2014 superò i 700 metri ed entrò nel Guinness dei primati.",
+        "en": "At Epiphany, the Casa Francucci makers prepare a very long nougat by hand in the old town; it is measured, cut and offered to everyone. In 2014 it passed 700 metres and entered the Guinness World Records.",
+        "de": "Zu Epiphanie stellen die Handwerker von Casa Francucci in der Altstadt von Hand einen sehr langen Torrone her, der gemessen, geschnitten und an alle verteilt wird. 2014 war er über 700 Meter lang und kam ins Guinness-Buch der Rekorde."
+      },
+      "notice": {
+        "it": "Le date cambiano ogni anno: controlla il programma.",
+        "en": "Dates change every year: check the programme.",
+        "de": "Die Daten ändern sich jedes Jahr: Schau ins Programm."
+      },
+      "address": "62032 Camerino (MC)",
+      "phone": "+39 0737 632534",
+      "email": "proloco@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/manifestazione/festa-del-torrone/"
+    },
+    {
+      "id": "camerino-teatro-marchetti",
+      "city": "Camerino",
+      "category": "entertainmentleisure",
+      "name": {
+        "it": "Teatro Filippo Marchetti",
+        "en": "Filippo Marchetti Theatre",
+        "de": "Teatro Filippo Marchetti"
+      },
+      "badge": {
+        "it": "Teatro",
+        "en": "Theatre",
+        "de": "Theater"
+      },
+      "description": {
+        "it": "Teatro storico progettato da Vincenzo Ghinelli nel 1845, con tre ordini di palchi e un loggione. Dal 1881 porta il nome del compositore Filippo Marchetti, nato nel 1831. Sul sito del Comune c'è una visita virtuale.",
+        "en": "Historic theatre designed by Vincenzo Ghinelli in 1845, with three tiers of boxes and a gallery. Since 1881 it has been named after the composer Filippo Marchetti, born in 1831. The town's website has a virtual tour.",
+        "de": "Historisches Theater, 1845 von Vincenzo Ghinelli entworfen, mit drei Logenrängen und einer Galerie. Seit 1881 trägt es den Namen des Komponisten Filippo Marchetti, geboren 1831. Auf der Website der Gemeinde gibt es einen virtuellen Rundgang."
+      },
+      "notice": {
+        "it": "Chiuso dal terremoto del 2016.",
+        "en": "Closed since the 2016 earthquake.",
+        "de": "Seit dem Erdbeben 2016 geschlossen."
+      },
+      "address": "Corso Vittorio Emanuele II 17, 62032 Camerino (MC)",
+      "latitude": 43.135227,
+      "longitude": 13.067984,
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/036_camerino_teatro_marchetti.JPG/960px-036_camerino_teatro_marchetti.JPG",
+          "author": "Ffiamin",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:036_camerino_teatro_marchetti.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Soffitto_del_Teatro_Filippo_Marchetti%2C_Camerino_%28MC%29.jpg/960px-Soffitto_del_Teatro_Filippo_Marchetti%2C_Camerino_%28MC%29.jpg",
+          "author": "Riccardo Cannella",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Soffitto_del_Teatro_Filippo_Marchetti,_Camerino_(MC).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Teatro_Marchetti_-_Camerino_1.jpg/960px-Teatro_Marchetti_-_Camerino_1.jpg",
+          "author": "Diego Baglieri",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Teatro_Marchetti_-_Camerino_1.jpg"
+        }
+      ],
+      "phone": "+39 0737 431406",
+      "email": "cultura@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/teatro-filippo-marchetti/"
+    },
+    {
+      "id": "camerino-cus",
+      "city": "Camerino",
+      "category": "entertainmentleisure",
+      "name": {
+        "it": "CUS Camerino, sport universitario",
+        "en": "CUS Camerino, university sports",
+        "de": "CUS Camerino, Unisport"
+      },
+      "badge": {
+        "it": "Sport",
+        "en": "Sport",
+        "de": "Sport"
+      },
+      "description": {
+        "it": "Centro sportivo universitario con impianti in località Le Calvie. Tra gli sport: pallavolo, pallacanestro, atletica, tennis, padel, judo e fitness. Serve la tessera: costi e iscrizione sono da chiedere al CUS.",
+        "en": "University sports centre with facilities in Le Calvie. Sports include volleyball, basketball, athletics, tennis, padel, judo and fitness. You need a membership card: ask the CUS about prices and how to join.",
+        "de": "Unisportzentrum mit Anlagen in Le Calvie. Zum Angebot gehören Volleyball, Basketball, Leichtathletik, Tennis, Padel, Judo und Fitness. Du brauchst eine Mitgliederkarte: Frag beim CUS nach Preisen und Anmeldung."
+      },
+      "address": "Località Le Calvie, 62032 Camerino (MC)",
+      "latitude": 43.15409,
+      "longitude": 13.05178,
+      "email": "cuscamerino@unicam.it",
+      "website": "https://www.cuscamerino.it/",
+      "sourceName": "CUS Camerino",
+      "sourceUrl": "https://www.cuscamerino.it/"
+    },
+    {
+      "id": "camerino-pro-camerino",
+      "city": "Camerino",
+      "category": "services",
+      "name": {
+        "it": "Pro Camerino, informazioni turistiche",
+        "en": "Pro Camerino, tourist information",
+        "de": "Pro Camerino, Touristeninformation"
+      },
+      "badge": {
+        "it": "Informazioni",
+        "en": "Information",
+        "de": "Information"
+      },
+      "description": {
+        "it": "L'associazione dà informazioni e assistenza a chi visita la città e organizza il Phoenix Festival ad agosto, gli eventi di Natale e la Festa del Torrone a gennaio.",
+        "en": "The association gives information and help to visitors, and organises the Phoenix Festival in August, the Christmas events and the Nougat Festival in January.",
+        "de": "Der Verein informiert und hilft Besucherinnen und Besuchern und organisiert das Phoenix Festival im August, die Weihnachtsanlässe und das Torrone-Fest im Januar."
+      },
+      "address": "Sottocorte Village, Via Ottaviani, 62032 Camerino (MC)",
+      "latitude": 43.14669,
+      "longitude": 13.06428,
+      "phone": "+39 0737 632534",
+      "email": "proloco@comune.camerino.mc.it",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/associazione-turistica-pro-camerino/"
+    },
+    {
+      "id": "osm-node-3958604972",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Le arcate di Sant'Angelo",
+        "en": "Le arcate di Sant'Angelo",
+        "de": "Le arcate di Sant'Angelo"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: regionale.",
+        "en": "Restaurant in Camerino. Food: regional.",
+        "de": "Restaurant in Camerino. Küche: regional."
+      },
+      "address": "Morrone 4, 62032 Camerino (MC)",
+      "latitude": 43.107482,
+      "longitude": 13.06994,
+      "phone": "+39 0737 630326",
+      "email": "learcatedisantangelo@libero.it",
+      "website": "http://www.arcatedisantangelo.it",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3958604972"
+    },
+    {
+      "id": "osm-node-9079149413",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Pop Cafè",
+        "en": "Pop Cafè",
+        "de": "Pop Cafè"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Camerino. Accessibile in sedia a rotelle.",
+        "en": "Café in Camerino. Wheelchair accessible.",
+        "de": "Café in Camerino. Rollstuhlgängig."
+      },
+      "address": "Via Le Mosse 22d, 62032 Camerino (MC)",
+      "latitude": 43.142837,
+      "longitude": 13.07822,
+      "openingHours": "Mo 06:30-14:30; Tu-Su 06:30-24:00",
+      "phone": "+39 333 431 0883",
+      "website": "https://www.popcafecamerino.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/9079149413"
+    },
+    {
+      "id": "osm-node-9079149414",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Dada Zen",
+        "en": "Dada Zen",
+        "de": "Dada Zen"
+      },
+      "badge": {
+        "it": "Bar",
+        "en": "Bar",
+        "de": "Bar"
+      },
+      "description": {
+        "it": "Bar a Camerino. Cucina: hamburger.",
+        "en": "Bar in Camerino. Food: burgers.",
+        "de": "Bar in Camerino. Küche: Burger."
+      },
+      "address": "Via Le Mosse 26g, 62032 Camerino (MC)",
+      "latitude": 43.14318,
+      "longitude": 13.079283,
+      "openingHours": "Mo,Fr,Su 18:00-24:00; We-Th,Sa 18:00-03:00",
+      "phone": "+39 345 3936650",
+      "website": "https://www.dadazen.it/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/9079149414"
+    },
+    {
+      "id": "osm-node-10930117518",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Enjoy",
+        "en": "Enjoy",
+        "de": "Enjoy"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: pizza, hamburger.",
+        "en": "Restaurant in Camerino. Food: pizza, burgers.",
+        "de": "Restaurant in Camerino. Küche: Pizza, Burger."
+      },
+      "address": "Via Le Mosse 24, 62032 Camerino (MC)",
+      "latitude": 43.143275,
+      "longitude": 13.078629,
+      "openingHours": "Jul-Feb 18:00-01:00; Mar-Jun 12:00-14:30, 18:00-01:00",
+      "phone": "+39 0737 633374",
+      "website": "https://enjoycamerino.it",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10930117518"
+    },
+    {
+      "id": "osm-node-3396476130",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Bar Civico 28",
+        "en": "Bar Civico 28",
+        "de": "Bar Civico 28"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Camerino.",
+        "en": "Café in Camerino.",
+        "de": "Café in Camerino."
+      },
+      "address": "Via Milziade Santoni 28, 62032 Camerino (MC)",
+      "latitude": 43.144839,
+      "longitude": 13.071465,
+      "openingHours": "Mo-Sa 06:30-24:00; Su off",
+      "phone": "+39 0737 439541",
+      "website": "https://www.barcivico28.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3396476130"
+    },
+    {
+      "id": "osm-node-4658932494",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Pizzero",
+        "en": "Pizzero",
+        "de": "Pizzero"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Camerino. Cucina: pizza.",
+        "en": "Takeaway in Camerino. Food: pizza.",
+        "de": "Take-away in Camerino. Küche: Pizza."
+      },
+      "address": "Via Ridolfini 36, 62032 Camerino (MC)",
+      "latitude": 43.137567,
+      "longitude": 13.071025,
+      "openingHours": "Mo-Sa 10:30-14:30,16:30-21:30; Su 14:30-21:30",
+      "phone": "+39 331 443 5030",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4658932494"
+    },
+    {
+      "id": "osm-node-5044692122",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Relais Villa Fornari",
+        "en": "Relais Villa Fornari",
+        "de": "Relais Villa Fornari"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino.",
+        "en": "Restaurant in Camerino.",
+        "de": "Restaurant in Camerino."
+      },
+      "address": "Le Calvie 2, 62032 Camerino (MC)",
+      "latitude": 43.152291,
+      "longitude": 13.04042,
+      "phone": "+39 0737 637646",
+      "email": "info@villafornari.it",
+      "website": "https://www.villafornari.it/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5044692122"
+    },
+    {
+      "id": "osm-node-11035688093",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Noè Errante",
+        "en": "Noè Errante",
+        "de": "Noè Errante"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: regionale.",
+        "en": "Restaurant in Camerino. Food: regional.",
+        "de": "Restaurant in Camerino. Küche: regional."
+      },
+      "address": "Largo Giovanni Boccati 6, 62032 Camerino (MC)",
+      "latitude": 43.1352,
+      "longitude": 13.066846,
+      "openingHours": "Mo-Th,Sa-Su 12:30-14:00,19:30-22:00",
+      "phone": "+39 339 262 3902",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11035688093"
+    },
+    {
+      "id": "osm-node-2391071659",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Free Masons Tavern 1970",
+        "en": "Free Masons Tavern 1970",
+        "de": "Free Masons Tavern 1970"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Camerino.",
+        "en": "Café in Camerino.",
+        "de": "Café in Camerino."
+      },
+      "address": "Via Ottavio Farnese 60, 62032 Camerino (MC)",
+      "latitude": 43.139069,
+      "longitude": 13.073481,
+      "openingHours": "Sa-Th 06:00-23:00",
+      "phone": "+39 0737 630837",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2391071659"
+    },
+    {
+      "id": "osm-node-3096280586",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Da Luciano",
+        "en": "Da Luciano",
+        "de": "Da Luciano"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Camerino.",
+        "en": "Café in Camerino.",
+        "de": "Café in Camerino."
+      },
+      "address": "Località Caselle 11, 62032 Camerino (MC)",
+      "latitude": 43.129263,
+      "longitude": 13.053335,
+      "openingHours": "06:00-20:00",
+      "phone": "+39 0737 632842",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3096280586"
+    },
+    {
+      "id": "osm-node-10634263022",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Etoile",
+        "en": "Etoile",
+        "de": "Etoile"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino.",
+        "en": "Restaurant in Camerino.",
+        "de": "Restaurant in Camerino."
+      },
+      "address": "Via Le Mosse 68, 62032 Camerino (MC)",
+      "latitude": 43.143842,
+      "longitude": 13.081596,
+      "openingHours": "Tu-Su 12:00-15:00,19:00-23:00",
+      "phone": "+39 0737 630238",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10634263022"
+    },
+    {
+      "id": "osm-node-10929814307",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Spartacus",
+        "en": "Spartacus",
+        "de": "Spartacus"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: italiana.",
+        "en": "Restaurant in Camerino. Food: Italian.",
+        "de": "Restaurant in Camerino. Küche: italienisch."
+      },
+      "address": "Via Girolamo di Giovanni 41, 62032 Camerino (MC)",
+      "latitude": 43.147331,
+      "longitude": 13.073282,
+      "phone": "+39 371 563 8591",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10929814307"
+    },
+    {
+      "id": "osm-node-11524573535",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "La Saporita",
+        "en": "La Saporita",
+        "de": "La Saporita"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: italiana.",
+        "en": "Restaurant in Camerino. Food: Italian.",
+        "de": "Restaurant in Camerino. Küche: italienisch."
+      },
+      "latitude": 43.144625,
+      "longitude": 13.06621,
+      "openingHours": "Mo 12:00-15:00; Tu-Sa 12:00-15:00,19:30-22:00",
+      "phone": "+39 0737 636174",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11524573535"
+    },
+    {
+      "id": "osm-node-11524573536",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "DQuadro",
+        "en": "DQuadro",
+        "de": "DQuadro"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: italiana, pizza, sushi.",
+        "en": "Restaurant in Camerino. Food: Italian, pizza, sushi.",
+        "de": "Restaurant in Camerino. Küche: italienisch, Pizza, Sushi."
+      },
+      "address": "Via Madonna delle Carceri 12, 62032 Camerino (MC)",
+      "latitude": 43.144789,
+      "longitude": 13.066118,
+      "phone": "+39 0737 632331",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11524573536"
+    },
+    {
+      "id": "osm-node-2390804453",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Caffè da Stefano",
+        "en": "Caffè da Stefano",
+        "de": "Caffè da Stefano"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Camerino.",
+        "en": "Café in Camerino.",
+        "de": "Café in Camerino."
+      },
+      "address": "Via Madonna delle Carceri 45, 62032 Camerino (MC)",
+      "latitude": 43.143074,
+      "longitude": 13.066833,
+      "openingHours": "Mo-Fr,Su 07:00-21:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2390804453"
+    },
+    {
+      "id": "osm-node-10911706102",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Da Pasquale",
+        "en": "Da Pasquale",
+        "de": "Da Pasquale"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Camerino. Cucina: pizza.",
+        "en": "Takeaway in Camerino. Food: pizza.",
+        "de": "Take-away in Camerino. Küche: Pizza."
+      },
+      "latitude": 43.146338,
+      "longitude": 13.06435,
+      "phone": "+39 333 2653845",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10911706102"
+    },
+    {
+      "id": "osm-node-10964424827",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Da Safi",
+        "en": "Da Safi",
+        "de": "Da Safi"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Camerino. Cucina: kebab. Accessibile in sedia a rotelle.",
+        "en": "Takeaway in Camerino. Food: kebab. Wheelchair accessible.",
+        "de": "Take-away in Camerino. Küche: Kebab. Rollstuhlgängig."
+      },
+      "latitude": 43.146737,
+      "longitude": 13.064519,
+      "openingHours": "Mo,We,Fr-Sa 11:00-24:00; Tu,Th 11:00-03:00; Su 17:00-24:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10964424827"
+    },
+    {
+      "id": "osm-node-10994519726",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Uova e Farina",
+        "en": "Uova e Farina",
+        "de": "Uova e Farina"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino. Cucina: italiana.",
+        "en": "Restaurant in Camerino. Food: Italian.",
+        "de": "Restaurant in Camerino. Küche: italienisch."
+      },
+      "latitude": 43.128009,
+      "longitude": 13.068981,
+      "phone": "+39 331 805 0131",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10994519726"
+    },
+    {
+      "id": "osm-node-13972906635",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Etoile Bistrot",
+        "en": "Etoile Bistrot",
+        "de": "Etoile Bistrot"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Camerino.",
+        "en": "Restaurant in Camerino.",
+        "de": "Restaurant in Camerino."
+      },
+      "latitude": 43.143666,
+      "longitude": 13.081495,
+      "website": "https://etoilebistrot.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13972906635"
+    },
+    {
+      "id": "osm-node-14007976081",
+      "city": "Camerino",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Asterix",
+        "en": "Asterix",
+        "de": "Asterix"
+      },
+      "badge": {
+        "it": "Pub",
+        "en": "Pub",
+        "de": "Pub"
+      },
+      "description": {
+        "it": "Pub a Camerino.",
+        "en": "Pub in Camerino.",
+        "de": "Pub in Camerino."
+      },
+      "latitude": 43.146917,
+      "longitude": 13.064249,
+      "openingHours": "Mo,Su 18:30-24:00; We-Sa 18:00-03:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/14007976081"
+    },
+    {
+      "id": "osm-way-1286175568-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Foresteria Monastero di Santa Chiara",
+        "en": "Foresteria Monastero di Santa Chiara",
+        "de": "Foresteria Monastero di Santa Chiara"
+      },
+      "badge": {
+        "it": "Ospitalità religiosa",
+        "en": "Religious guest house",
+        "de": "Kirchliche Unterkunft"
+      },
+      "description": {
+        "it": "Ospitalità religiosa a Camerino.",
+        "en": "Religious guest house in Camerino.",
+        "de": "Kirchliche Unterkunft in Camerino."
+      },
+      "address": "Via Ansovino Medici 20, 62032 Camerino (MC)",
+      "latitude": 43.139921,
+      "longitude": 13.073505,
+      "phone": "+39 0737 690195",
+      "email": "accoglienza@clarissecamerino.it",
+      "website": "http://www.sorellepoveredisantachiara.it/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1286175568"
+    },
+    {
+      "id": "osm-node-5044692122-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Relais Villa Fornari",
+        "en": "Relais Villa Fornari",
+        "de": "Relais Villa Fornari"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Camerino.",
+        "en": "Hotel in Camerino.",
+        "de": "Hotel in Camerino."
+      },
+      "address": "Le Calvie 2, 62032 Camerino (MC)",
+      "latitude": 43.152291,
+      "longitude": 13.04042,
+      "phone": "+39 0737 637646",
+      "email": "info@villafornari.it",
+      "website": "https://www.villafornari.it/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5044692122"
+    },
+    {
+      "id": "osm-node-10571494794-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Suore Carmelitane",
+        "en": "Suore Carmelitane",
+        "de": "Suore Carmelitane"
+      },
+      "badge": {
+        "it": "Ospitalità religiosa",
+        "en": "Religious guest house",
+        "de": "Kirchliche Unterkunft"
+      },
+      "description": {
+        "it": "Ospitalità religiosa a Camerino.",
+        "en": "Religious guest house in Camerino.",
+        "de": "Kirchliche Unterkunft in Camerino."
+      },
+      "latitude": 43.140499,
+      "longitude": 13.07416,
+      "website": "https://www.carmelitanecamerino.it/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10571494794"
+    },
+    {
+      "id": "osm-node-12691450602-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Hotel ristorante Il Cavaliere",
+        "en": "Hotel ristorante Il Cavaliere",
+        "de": "Hotel ristorante Il Cavaliere"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Camerino.",
+        "en": "Hotel near Camerino.",
+        "de": "Hotel bei Camerino."
+      },
+      "address": "Mariani 33, 62032 Camerino (MC)",
+      "latitude": 43.091561,
+      "longitude": 13.117326,
+      "website": "https://www.hotelilcavaliere.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12691450602"
+    },
+    {
+      "id": "osm-way-230592904-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Foresteria Unicam",
+        "en": "Foresteria Unicam",
+        "de": "Foresteria Unicam"
+      },
+      "badge": {
+        "it": "Camere e B&B",
+        "en": "Guest house",
+        "de": "Pension"
+      },
+      "description": {
+        "it": "Camere e B&B a Camerino.",
+        "en": "Guest house in Camerino.",
+        "de": "Pension in Camerino."
+      },
+      "address": "Vicolo Fiorenzuola 10-16, 62032 Camerino (MC)",
+      "latitude": 43.137797,
+      "longitude": 13.070597,
+      "website": "https://www.unicam.it/international/mobility/foresteria_eng.asp",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/230592904"
+    },
+    {
+      "id": "osm-way-263008025-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Il Cardellino",
+        "en": "Il Cardellino",
+        "de": "Il Cardellino"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Camerino. Cucina: italiana.",
+        "en": "Hotel near Camerino. Food: Italian.",
+        "de": "Hotel bei Camerino. Küche: italienisch."
+      },
+      "latitude": 43.097741,
+      "longitude": 13.127115,
+      "phone": "+39 0737 46120",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/263008025"
+    },
+    {
+      "id": "osm-way-1231380160-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Eremo del Beato Rizzerio",
+        "en": "Eremo del Beato Rizzerio",
+        "de": "Eremo del Beato Rizzerio"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Camerino.",
+        "en": "Hotel near Camerino.",
+        "de": "Hotel bei Camerino."
+      },
+      "latitude": 43.092692,
+      "longitude": 13.034893,
+      "phone": "+39 333 9487994",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1231380160"
+    },
+    {
+      "id": "osm-way-1296346692-sleep",
+      "city": "Camerino",
+      "category": "sleep",
+      "name": {
+        "it": "Hotel Ristorante Panorama Crispiero",
+        "en": "Hotel Ristorante Panorama Crispiero",
+        "de": "Hotel Ristorante Panorama Crispiero"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Camerino.",
+        "en": "Hotel near Camerino.",
+        "de": "Hotel bei Camerino."
+      },
+      "latitude": 43.194842,
+      "longitude": 13.098727,
+      "website": "https://www.hotelristorantepanorama.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1296346692"
+    },
+    {
+      "id": "osm-node-10929814310",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Sì con te",
+        "en": "Sì con te",
+        "de": "Sì con te"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Camerino.",
+        "en": "Supermarket in Camerino.",
+        "de": "Supermarkt in Camerino."
+      },
+      "address": "Via Giustiniani Bandini 6a, 62032 Camerino (MC)",
+      "latitude": 43.144352,
+      "longitude": 13.073666,
+      "openingHours": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
+      "phone": "+39 0737 632524",
+      "email": "panierecamerino@cedimarche.it",
+      "website": "https://www.siconte.it/it/punti-vendita/si-supermercati/camerino-via-bandini",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10929814310"
+    },
+    {
+      "id": "osm-node-10940182450",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Nero su Bianco",
+        "en": "Nero su Bianco",
+        "de": "Nero su Bianco"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Camerino. Accessibile in sedia a rotelle.",
+        "en": "Copy shop in Camerino. Wheelchair accessible.",
+        "de": "Copyshop in Camerino. Rollstuhlgängig."
+      },
+      "address": "Via Madonna delle Carceri 16, 62032 Camerino (MC)",
+      "latitude": 43.144434,
+      "longitude": 13.066463,
+      "openingHours": "Mo-Fr 09:00-13:00,15:30-19:30; Sa 09:00-14:00",
+      "phone": "+39 0737 637741",
+      "website": "https://www.nero-su-bianco.it",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10940182450"
+    },
+    {
+      "id": "osm-node-4358044189",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Superconti",
+        "en": "Superconti",
+        "de": "Superconti"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Camerino. Accessibile in sedia a rotelle.",
+        "en": "Supermarket in Camerino. Wheelchair accessible.",
+        "de": "Supermarkt in Camerino. Rollstuhlgängig."
+      },
+      "latitude": 43.143587,
+      "longitude": 13.069706,
+      "openingHours": "Mo-Sa 08:30-20:00; Su 09:00-20:00",
+      "phone": "+39 0737 630124",
+      "website": "https://www.superconti.eu/punti-vendita/camerino/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4358044189"
+    },
+    {
+      "id": "osm-node-10946695581",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Braghetti",
+        "en": "Braghetti",
+        "de": "Braghetti"
+      },
+      "badge": {
+        "it": "Pasticceria",
+        "en": "Pastry shop",
+        "de": "Konditorei"
+      },
+      "description": {
+        "it": "Pasticceria a Camerino.",
+        "en": "Pastry shop in Camerino.",
+        "de": "Konditorei in Camerino."
+      },
+      "address": "Via Andrea D'Accorso 6a, 62032 Camerino (MC)",
+      "latitude": 43.143663,
+      "longitude": 13.069252,
+      "openingHours": "Tu-Su 07:00-14:00",
+      "phone": "+39 0737 633158",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10946695581"
+    },
+    {
+      "id": "osm-node-2391072267",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Acqua & Sapone",
+        "en": "Acqua & Sapone",
+        "de": "Acqua & Sapone"
+      },
+      "badge": {
+        "it": "Casa e igiene",
+        "en": "Household and toiletries",
+        "de": "Drogerie"
+      },
+      "description": {
+        "it": "Casa e igiene a Camerino.",
+        "en": "Household and toiletries in Camerino.",
+        "de": "Drogerie in Camerino."
+      },
+      "address": "Via Le Mosse 24d, 62032 Camerino (MC)",
+      "latitude": 43.142959,
+      "longitude": 13.078732,
+      "openingHours": "Mo-Sa 08:30-13:00,15:30-20:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2391072267"
+    },
+    {
+      "id": "osm-node-4358044090",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Acqua e Sole",
+        "en": "Acqua e Sole",
+        "de": "Acqua e Sole"
+      },
+      "badge": {
+        "it": "Lavanderia",
+        "en": "Laundry",
+        "de": "Waschsalon"
+      },
+      "description": {
+        "it": "Lavanderia a Camerino.",
+        "en": "Laundry in Camerino.",
+        "de": "Waschsalon in Camerino."
+      },
+      "address": "Via Giustiniani Bandini 2, 62032 Camerino (MC)",
+      "latitude": 43.144506,
+      "longitude": 13.073788,
+      "openingHours": "08:30-20:30",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4358044090"
+    },
+    {
+      "id": "osm-node-10908191201",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "New inPrinting",
+        "en": "New inPrinting",
+        "de": "New inPrinting"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Camerino.",
+        "en": "Copy shop in Camerino.",
+        "de": "Copyshop in Camerino."
+      },
+      "latitude": 43.143204,
+      "longitude": 13.079002,
+      "openingHours": "Mo-Fr 09:00-12:30,15:30-19:00",
+      "phone": "+39 0737 633487",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10908191201"
+    },
+    {
+      "id": "osm-node-10924930381",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Ortofrutta",
+        "en": "Ortofrutta",
+        "de": "Ortofrutta"
+      },
+      "badge": {
+        "it": "Frutta e verdura",
+        "en": "Greengrocer",
+        "de": "Obst und Gemüse"
+      },
+      "description": {
+        "it": "Frutta e verdura a Camerino.",
+        "en": "Greengrocer in Camerino.",
+        "de": "Obst und Gemüse in Camerino."
+      },
+      "address": "Via Le Mosse 22f, 62032 Camerino (MC)",
+      "latitude": 43.14287,
+      "longitude": 13.078383,
+      "phone": "+39 0737 616834",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10924930381"
+    },
+    {
+      "id": "osm-node-11329273367",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Narducci",
+        "en": "Narducci",
+        "de": "Narducci"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Camerino.",
+        "en": "Clothes shop in Camerino.",
+        "de": "Kleidergeschäft in Camerino."
+      },
+      "latitude": 43.144732,
+      "longitude": 13.071051,
+      "openingHours": "Mo 16:30-20:00; Tu-Sa 09:00-13:00,16:30-20:00; Su off",
+      "phone": "+39 0737 632710",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11329273367"
+    },
+    {
+      "id": "osm-node-13283517696",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Vapoforni Associati Camerino",
+        "en": "Vapoforni Associati Camerino",
+        "de": "Vapoforni Associati Camerino"
+      },
+      "badge": {
+        "it": "Panificio",
+        "en": "Bakery",
+        "de": "Bäckerei"
+      },
+      "description": {
+        "it": "Panificio a Camerino.",
+        "en": "Bakery in Camerino.",
+        "de": "Bäckerei in Camerino."
+      },
+      "address": "Sottocorte Village 33, 62032 Camerino (MC)",
+      "latitude": 43.146432,
+      "longitude": 13.064174,
+      "phone": "+39 0737 633320",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13283517696"
+    },
+    {
+      "id": "osm-node-13362412683",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Alimentari Savino",
+        "en": "Alimentari Savino",
+        "de": "Alimentari Savino"
+      },
+      "badge": {
+        "it": "Alimentari",
+        "en": "Grocery shop",
+        "de": "Lebensmittelladen"
+      },
+      "description": {
+        "it": "Alimentari a Camerino.",
+        "en": "Grocery shop in Camerino.",
+        "de": "Lebensmittelladen in Camerino."
+      },
+      "latitude": 43.146338,
+      "longitude": 13.064232,
+      "openingHours": "Mo-Sa 07:30-13:45,16:30-20:00; Su,PH off",
+      "phone": "+39 339 471 6846",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13362412683"
+    },
+    {
+      "id": "osm-node-2503327601",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "EuroSpin",
+        "en": "EuroSpin",
+        "de": "EuroSpin"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Camerino.",
+        "en": "Supermarket in Camerino.",
+        "de": "Supermarkt in Camerino."
+      },
+      "latitude": 43.144809,
+      "longitude": 13.066973,
+      "openingHours": "Mo-Sa 08:30-20:00; Su 08:30-13:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2503327601"
+    },
+    {
+      "id": "osm-node-10911706099",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Taddei",
+        "en": "Taddei",
+        "de": "Taddei"
+      },
+      "badge": {
+        "it": "Alimentari",
+        "en": "Grocery shop",
+        "de": "Lebensmittelladen"
+      },
+      "description": {
+        "it": "Alimentari a Camerino.",
+        "en": "Grocery shop in Camerino.",
+        "de": "Lebensmittelladen in Camerino."
+      },
+      "latitude": 43.146153,
+      "longitude": 13.064713,
+      "openingHours": "Mo-Sa 07:30-13:00,15:30-19:30",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10911706099"
+    },
+    {
+      "id": "osm-node-10922898538",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Paperlandia",
+        "en": "Paperlandia",
+        "de": "Paperlandia"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Camerino.",
+        "en": "Copy shop in Camerino.",
+        "de": "Copyshop in Camerino."
+      },
+      "latitude": 43.137604,
+      "longitude": 13.071365,
+      "openingHours": "Mo-Fr 08:45-13:00,15:00-20:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10922898538"
+    },
+    {
+      "id": "osm-node-10967783604",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Bellesi",
+        "en": "Bellesi",
+        "de": "Bellesi"
+      },
+      "badge": {
+        "it": "Macelleria",
+        "en": "Butcher",
+        "de": "Metzgerei"
+      },
+      "description": {
+        "it": "Macelleria a Camerino.",
+        "en": "Butcher in Camerino.",
+        "de": "Metzgerei in Camerino."
+      },
+      "latitude": 43.143022,
+      "longitude": 13.066664,
+      "openingHours": "Mo-We,Fr-Sa 07:30-13:30,16:30-19:45; Th 07:30-13:30",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10967783604"
+    },
+    {
+      "id": "osm-node-10967790105",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "H2",
+        "en": "H2",
+        "de": "H2"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Camerino.",
+        "en": "Copy shop in Camerino.",
+        "de": "Copyshop in Camerino."
+      },
+      "latitude": 43.143053,
+      "longitude": 13.066757,
+      "openingHours": "Mo-Fr 08:30-13:00,15:00-19:30",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10967790105"
+    },
+    {
+      "id": "osm-node-11333461098",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Calbucci",
+        "en": "Calbucci",
+        "de": "Calbucci"
+      },
+      "badge": {
+        "it": "Cartoleria",
+        "en": "Stationery shop",
+        "de": "Papeterie"
+      },
+      "description": {
+        "it": "Cartoleria a Camerino.",
+        "en": "Stationery shop in Camerino.",
+        "de": "Papeterie in Camerino."
+      },
+      "latitude": 43.145995,
+      "longitude": 13.06555,
+      "openingHours": "Mo-Sa 07:30-13:15,16:30-19:45",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11333461098"
+    },
+    {
+      "id": "osm-node-13362412686",
+      "city": "Camerino",
+      "category": "shopping",
+      "name": {
+        "it": "Ignatius",
+        "en": "Ignatius",
+        "de": "Ignatius"
+      },
+      "badge": {
+        "it": "Libreria",
+        "en": "Bookshop",
+        "de": "Buchhandlung"
+      },
+      "description": {
+        "it": "Libreria a Camerino.",
+        "en": "Bookshop in Camerino.",
+        "de": "Buchhandlung in Camerino."
+      },
+      "latitude": 43.146687,
+      "longitude": 13.063779,
+      "openingHours": "Mo 16:30-20:00; Tu-Sa 09:30-13:00,16:30-20:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13362412686"
+    },
+    {
+      "id": "osm-node-300915640",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Arcafé",
+        "en": "Arcafé",
+        "de": "Arcafé"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Olten. Cucina: pasta. Accessibile in sedia a rotelle.",
+        "en": "Café in Olten. Food: pasta. Wheelchair accessible.",
+        "de": "Café in Olten. Küche: Pasta. Rollstuhlgängig."
+      },
+      "address": "Aarauerstrasse 10, 4600 Olten (SO)",
+      "latitude": 47.348601,
+      "longitude": 7.908461,
+      "openingHours": "Mo-Fr 08:30-17:00",
+      "phone": "+41 62 287 00 29",
+      "email": "bar@ilgustolino.ch",
+      "website": "https://www.arkadis.ch/de/arcafe.html",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/300915640"
+    },
+    {
+      "id": "osm-node-878597498",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Ristorante Pinseria Incanto",
+        "en": "Ristorante Pinseria Incanto",
+        "de": "Ristorante Pinseria Incanto"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: italiana, pizza. Accessibile in sedia a rotelle.",
+        "en": "Restaurant in Olten. Food: Italian, pizza. Wheelchair accessible.",
+        "de": "Restaurant in Olten. Küche: italienisch, Pizza. Rollstuhlgängig."
+      },
+      "address": "Marktgasse 32, 4600 Olten (SO)",
+      "latitude": 47.349561,
+      "longitude": 7.903522,
+      "openingHours": "Tu-Su 10:30-14:00,17:30-22:00",
+      "phone": "+41 62 534 07 72",
+      "email": "incanto.olten@gmx.ch",
+      "website": "https://incanto-olten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/878597498"
+    },
+    {
+      "id": "osm-node-14103788683",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Kaffeebar Von Roll",
+        "en": "Kaffeebar Von Roll",
+        "de": "Kaffeebar Von Roll"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Olten. Accessibile in sedia a rotelle.",
+        "en": "Café in Olten. Wheelchair accessible.",
+        "de": "Café in Olten. Rollstuhlgängig."
+      },
+      "address": "Von-Roll-Strasse 10, 4600 Olten (SO)",
+      "latitude": 47.347825,
+      "longitude": 7.907813,
+      "openingHours": "Mo-Fr 07:15-16:30; Sa 08:00-13:00",
+      "phone": "+41 62 957 25 82",
+      "email": "cafeteria.olten@fhnw.ch",
+      "website": "https://www.fhnw.ch/de/die-fhnw/standorte/olten/gastronomie",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/14103788683"
+    },
+    {
+      "id": "osm-node-14103788684",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Mensa FHNW",
+        "en": "Mensa FHNW",
+        "de": "Mensa FHNW"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Accessibile in sedia a rotelle.",
+        "en": "Restaurant in Olten. Wheelchair accessible.",
+        "de": "Restaurant in Olten. Rollstuhlgängig."
+      },
+      "address": "Von-Roll-Strasse 10, 4600 Olten (SO)",
+      "latitude": 47.347535,
+      "longitude": 7.907901,
+      "openingHours": "Mo-Fr 11:30-13:30",
+      "phone": "+41 62 957 25 82",
+      "email": "cafeteria.olten@fhnw.ch",
+      "website": "https://www.fhnw.ch/de/die-fhnw/standorte/olten/gastronomie",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/14103788684"
+    },
+    {
+      "id": "osm-way-58067449",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Wilerhof",
+        "en": "Wilerhof",
+        "de": "Wilerhof"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante vicino a Olten. Cucina: regionale.",
+        "en": "Restaurant near Olten. Food: regional.",
+        "de": "Restaurant bei Olten. Küche: regional."
+      },
+      "address": "Dullikerstrasse 1, 4656 Starrkirch-Wil",
+      "latitude": 47.34647,
+      "longitude": 7.922855,
+      "openingHours": "Th-Sa 11:00-23:00; Su,PH 11:00-21:00; Mo-We off",
+      "phone": "+41 62 295 43 44",
+      "email": "info@wilerhof.ch",
+      "website": "https://www.wilerhof.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/58067449"
+    },
+    {
+      "id": "osm-way-58068405",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Restaurant Rütli",
+        "en": "Restaurant Rütli",
+        "de": "Restaurant Rütli"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante vicino a Olten. Cucina: regionale, carne.",
+        "en": "Restaurant near Olten. Food: regional, steaks.",
+        "de": "Restaurant bei Olten. Küche: regional, Steaks."
+      },
+      "address": "Dorfstrasse 3, 4656 Starrkirch-Wil",
+      "latitude": 47.35224,
+      "longitude": 7.927168,
+      "openingHours": "Mo-Fr 11:00-14:00,17:00-23:00, Sa-Su 11:30-14:00,17:00-23:00",
+      "phone": "+41 62 295 47 52",
+      "email": "info@restaurantruetli.ch",
+      "website": "http://www.restaurantruetli.ch/ruetli_content/home.php",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/58068405"
+    },
+    {
+      "id": "osm-node-300915502",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "No Name Pizza",
+        "en": "No Name Pizza",
+        "de": "No Name Pizza"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Olten. Cucina: pizza.",
+        "en": "Takeaway in Olten. Food: pizza.",
+        "de": "Take-away in Olten. Küche: Pizza."
+      },
+      "address": "Aarauerstrasse 10, 4600 Olten (SO)",
+      "latitude": 47.348583,
+      "longitude": 7.908716,
+      "openingHours": "Mo-Th, Su 10:30-22:00; Fr, Sa 10:30-00:00",
+      "phone": "+41 62 296 13 14",
+      "website": "https://rotanagrill.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/300915502"
+    },
+    {
+      "id": "osm-node-672166069",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "La Carbonara",
+        "en": "La Carbonara",
+        "de": "La Carbonara"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: italiana. Accessibile in sedia a rotelle.",
+        "en": "Restaurant in Olten. Food: Italian. Wheelchair accessible.",
+        "de": "Restaurant in Olten. Küche: italienisch. Rollstuhlgängig."
+      },
+      "latitude": 47.351109,
+      "longitude": 7.908377,
+      "openingHours": "Mo-Fr 10:30-14:30,17:00-23:30; Sa 17:00-23:30",
+      "phone": "+41 62 296 35 00",
+      "email": "anfrage@lacarbonara-olten.ch",
+      "website": "http://www.lacarbonara-olten.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/672166069"
+    },
+    {
+      "id": "osm-node-878597733",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "National",
+        "en": "National",
+        "de": "National"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: italiana.",
+        "en": "Restaurant in Olten. Food: Italian.",
+        "de": "Restaurant in Olten. Küche: italienisch."
+      },
+      "address": "Klosterplatz 17, 4600 Olten (SO)",
+      "latitude": 47.350294,
+      "longitude": 7.903686,
+      "openingHours": "We-Th 11:30-14:30,17:30-23:00; Fr-Sa 11:30-14:30,17:30-23:30, Su-Tu off",
+      "phone": "+41 62 296 22 77",
+      "website": "https://nationalolten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/878597733"
+    },
+    {
+      "id": "osm-node-3042241838",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Tütüs Pizza Express",
+        "en": "Tütüs Pizza Express",
+        "de": "Tütüs Pizza Express"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Olten. Cucina: pizza.",
+        "en": "Takeaway in Olten. Food: pizza.",
+        "de": "Take-away in Olten. Küche: Pizza."
+      },
+      "latitude": 47.348489,
+      "longitude": 7.909849,
+      "openingHours": "Mo-Th 10:00-14:00, 17:00-22:30; Fr 10:00-14:00, 17:00-23:00; Sa 16:00-23:00",
+      "phone": "+41 62 296 0900",
+      "email": "info@tuetuespizza.ch",
+      "website": "http://www.tuetues.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3042241838"
+    },
+    {
+      "id": "osm-node-4360047311",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Chez SBB",
+        "en": "Chez SBB",
+        "de": "Chez SBB"
+      },
+      "badge": {
+        "it": "Bar e caffè",
+        "en": "Café",
+        "de": "Café"
+      },
+      "description": {
+        "it": "Bar e caffè a Olten. Accessibile in sedia a rotelle.",
+        "en": "Café in Olten. Wheelchair accessible.",
+        "de": "Café in Olten. Rollstuhlgängig."
+      },
+      "latitude": 47.352706,
+      "longitude": 7.907729,
+      "openingHours": "Mo-Sa 06:00-21:00",
+      "phone": "+41 62 296 59 40",
+      "email": "pendolino@sv-group.ch",
+      "website": "http://pendolino.sv-group.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4360047311"
+    },
+    {
+      "id": "osm-node-5029537521",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Pizzeria mor",
+        "en": "Pizzeria mor",
+        "de": "Pizzeria mor"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante vicino a Olten. Cucina: hamburger, panini, caffetteria, pasta, pizza, kebab, turca.",
+        "en": "Restaurant near Olten. Food: burgers, sandwiches, coffee, pasta, pizza, kebab, Turkish.",
+        "de": "Restaurant bei Olten. Küche: Burger, Sandwiches, Kaffee, Pasta, Pizza, Kebab, türkisch."
+      },
+      "latitude": 47.363658,
+      "longitude": 7.904082,
+      "openingHours": "Tu-Su 10:00-23:00",
+      "phone": "+41 622932030",
+      "email": "info@pizzeria-mor.ch",
+      "website": "https://www.pizzeria-mor.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5029537521"
+    },
+    {
+      "id": "osm-node-11819599203",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Los Jalapeños",
+        "en": "Los Jalapeños",
+        "de": "Los Jalapeños"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: messicana.",
+        "en": "Restaurant in Olten. Food: Mexican.",
+        "de": "Restaurant in Olten. Küche: mexikanisch."
+      },
+      "address": "Hausmattrain 2, 4600 Olten (SO)",
+      "latitude": 47.347916,
+      "longitude": 7.90174,
+      "openingHours": "Mo,We,Th 11:00-14:00,17:00-22:00; Fr 11:00-14:00,17:00-23:00; Sa 11:00-23:00; Su 11:00-22:00; Tu off",
+      "phone": "+41 622120780",
+      "website": "https://losjalapenos.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11819599203"
+    },
+    {
+      "id": "osm-node-12062042619",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Für Margrit",
+        "en": "Für Margrit",
+        "de": "Für Margrit"
+      },
+      "badge": {
+        "it": "Bar",
+        "en": "Bar",
+        "de": "Bar"
+      },
+      "description": {
+        "it": "Bar a Olten.",
+        "en": "Bar in Olten.",
+        "de": "Bar in Olten."
+      },
+      "address": "Kirchgasse 11, 4600 Olten (SO)",
+      "latitude": 47.34976,
+      "longitude": 7.901706,
+      "openingHours": "Tu-Sa 09:00-21:00",
+      "phone": "+41 62 213 06 06",
+      "email": "info@fuermargrit.ch",
+      "website": "https://fuermargrit.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12062042619"
+    },
+    {
+      "id": "osm-node-12900249320",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Wokami",
+        "en": "Wokami",
+        "de": "Wokami"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: asiatica.",
+        "en": "Restaurant in Olten. Food: Asian.",
+        "de": "Restaurant in Olten. Küche: asiatisch."
+      },
+      "address": "Aarauerstrasse 51, 4600 Olten (SO)",
+      "latitude": 47.348741,
+      "longitude": 7.910533,
+      "openingHours": "Mo-Fr 11:00-14:00,17:00-21:30; Sa,Su 11:00-21:30",
+      "phone": "+41 62 748 5055",
+      "website": "https://www.wokami.ch/#",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12900249320"
+    },
+    {
+      "id": "osm-node-13114507831",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Bifang Corner",
+        "en": "Bifang Corner",
+        "de": "Bifang Corner"
+      },
+      "badge": {
+        "it": "Asporto",
+        "en": "Takeaway",
+        "de": "Take-away"
+      },
+      "description": {
+        "it": "Asporto a Olten. Cucina: pizza, hamburger, pasta.",
+        "en": "Takeaway in Olten. Food: pizza, burgers, pasta.",
+        "de": "Take-away in Olten. Küche: Pizza, Burger, Pasta."
+      },
+      "address": "Aarauerstrasse 81, 4600 Olten (SO)",
+      "latitude": 47.348966,
+      "longitude": 7.912368,
+      "openingHours": "Mo-Th 10:30-13:45,17:00-22:30; Fr-Sa 10:30-13:45,17:00-04:00",
+      "phone": "+41 62 555 20 90",
+      "website": "https://favorigrill.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13114507831"
+    },
+    {
+      "id": "osm-way-53642717",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Chez SBB Tannwald",
+        "en": "Chez SBB Tannwald",
+        "de": "Chez SBB Tannwald"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten.",
+        "en": "Restaurant in Olten.",
+        "de": "Restaurant in Olten."
+      },
+      "address": "Industriestrasse 55, 4600 Olten (SO)",
+      "latitude": 47.361785,
+      "longitude": 7.913245,
+      "openingHours": "Mo-Fr 07:00-14:00",
+      "phone": "+41 62 296 80 24",
+      "email": "tannwald@zfv.ch",
+      "website": "https://zfv.ch/de/microsites/sbb-restaurant-tannwald/kontakt",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/53642717"
+    },
+    {
+      "id": "osm-node-602689067",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Migros Restaurant",
+        "en": "Migros Restaurant",
+        "de": "Migros Restaurant"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Accessibile in sedia a rotelle.",
+        "en": "Restaurant in Olten. Wheelchair accessible.",
+        "de": "Restaurant in Olten. Rollstuhlgängig."
+      },
+      "address": "Louis-Giroud-Strasse 20, 4600 Olten (SO)",
+      "latitude": 47.346895,
+      "longitude": 7.90962,
+      "openingHours": "Mo-We,Fr 08:00-18:30; Th 08:00-20:00; Sa 08:00-18:00",
+      "website": "https://filialen.migros.ch/de/migros-restaurant-olten-saelipark",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/602689067"
+    },
+    {
+      "id": "osm-node-878597586",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Waadtländerhalle",
+        "en": "Waadtländerhalle",
+        "de": "Waadtländerhalle"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten.",
+        "en": "Restaurant in Olten.",
+        "de": "Restaurant in Olten."
+      },
+      "address": "Marktgasse 23, 4600 Olten (SO)",
+      "latitude": 47.349389,
+      "longitude": 7.903669,
+      "openingHours": "Tu-Fr 11:30-14:00,18:00-22:00; Sa 18:00-23:00; Su,Mo off",
+      "phone": "+41 62 212 23 40",
+      "website": "https://www.waadtlaenderhalle.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/878597586"
+    },
+    {
+      "id": "osm-node-878597740",
+      "city": "Olten",
+      "category": "eatanddrink",
+      "name": {
+        "it": "Bodega El Pato",
+        "en": "Bodega El Pato",
+        "de": "Bodega El Pato"
+      },
+      "badge": {
+        "it": "Ristorante",
+        "en": "Restaurant",
+        "de": "Restaurant"
+      },
+      "description": {
+        "it": "Ristorante a Olten. Cucina: spagnola.",
+        "en": "Restaurant in Olten. Food: Spanish.",
+        "de": "Restaurant in Olten. Küche: spanisch."
+      },
+      "address": "Marktgasse 36, 4600 Olten (SO)",
+      "latitude": 47.349725,
+      "longitude": 7.903452,
+      "phone": "+41 62 212 24 14",
+      "website": "http://www.bodega-olten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/878597740"
+    },
+    {
+      "id": "osm-node-10739145931-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Bed Bike and Breakfast Olten",
+        "en": "Bed Bike and Breakfast Olten",
+        "de": "Bed Bike and Breakfast Olten"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "address": "Felsenstrasse 50, 4600 Olten (SO)",
+      "latitude": 47.351123,
+      "longitude": 7.914678,
+      "openingHours": "Mo-Su 07:00-21:00",
+      "phone": "+41 62 2971077",
+      "email": "bnb@bnb-olten.ch",
+      "website": "https://www.bnb-olten.ch/de/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10739145931"
+    },
+    {
+      "id": "osm-node-300917170-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Hotel Amaris",
+        "en": "Hotel Amaris",
+        "de": "Hotel Amaris"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "address": "Tannwaldstrasse 34, 4600 Olten (SO)",
+      "latitude": 47.350742,
+      "longitude": 7.908287,
+      "phone": "+41 62 287 56 56",
+      "email": "info@hotelamaris.ch",
+      "website": "https://www.hotelamaris.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/300917170"
+    },
+    {
+      "id": "osm-node-300917051-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Arte",
+        "en": "Arte",
+        "de": "Arte"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "latitude": 47.347063,
+      "longitude": 7.909472,
+      "phone": "+41 62 286 68 00",
+      "email": "info@konferenzhotel.ch",
+      "website": "http://www.konferenzhotel.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/300917051"
+    },
+    {
+      "id": "osm-node-878597478-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Kreuz",
+        "en": "Kreuz",
+        "de": "Kreuz"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "latitude": 47.350027,
+      "longitude": 7.90387,
+      "openingHours": "Tu-Th 09:00-23:30; Fr,Sa 09:00-00:30; Su,Mo off",
+      "phone": "+41 62 212 78 18",
+      "website": "https://www.kreuzolten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/878597478"
+    },
+    {
+      "id": "osm-node-3054491418-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Hotel Olten",
+        "en": "Hotel Olten",
+        "de": "Hotel Olten"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "latitude": 47.349129,
+      "longitude": 7.906984,
+      "phone": "+41 62 287 32 32",
+      "email": "sleep@hotelolten.ch",
+      "website": "https://hotelolten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3054491418"
+    },
+    {
+      "id": "osm-node-3054491419-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Oltnerhof",
+        "en": "Oltnerhof",
+        "de": "Oltnerhof"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten.",
+        "en": "Hotel in Olten.",
+        "de": "Hotel in Olten."
+      },
+      "latitude": 47.34952,
+      "longitude": 7.909678,
+      "phone": "+41 62 296 55 66",
+      "email": "info@hotel-oltnerhof.ch",
+      "website": "http://hotel-oltnerhof.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3054491419"
+    },
+    {
+      "id": "osm-node-11472524104-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Bären",
+        "en": "Bären",
+        "de": "Bären"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Olten.",
+        "en": "Hotel near Olten.",
+        "de": "Hotel bei Olten."
+      },
+      "latitude": 47.321442,
+      "longitude": 7.899291,
+      "phone": "+41 62 791 68 40",
+      "website": "https://www.baerenaarburg.ch/81/uebernachtungen",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11472524104"
+    },
+    {
+      "id": "osm-node-12103066649-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Astoria",
+        "en": "Astoria",
+        "de": "Astoria"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel a Olten. Cucina: italiana. Accessibile in sedia a rotelle.",
+        "en": "Hotel in Olten. Food: Italian. Wheelchair accessible.",
+        "de": "Hotel in Olten. Küche: italienisch. Rollstuhlgängig."
+      },
+      "latitude": 47.350668,
+      "longitude": 7.900429,
+      "website": "https://www.astoria-olten.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12103066649"
+    },
+    {
+      "id": "osm-node-14210157189-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Hotel Froborg",
+        "en": "Hotel Froborg",
+        "de": "Hotel Froborg"
+      },
+      "badge": {
+        "it": "Hotel",
+        "en": "Hotel",
+        "de": "Hotel"
+      },
+      "description": {
+        "it": "Hotel vicino a Olten.",
+        "en": "Hotel near Olten.",
+        "de": "Hotel bei Olten."
+      },
+      "latitude": 47.382657,
+      "longitude": 7.891653,
+      "phone": "+41 62 293 50 16",
+      "website": "https://froburg-restaurant.ch/hotel.html",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/14210157189"
+    },
+    {
+      "id": "osm-node-6844114689-sleep",
+      "city": "Olten",
+      "category": "sleep",
+      "name": {
+        "it": "Villa Jugend",
+        "en": "Villa Jugend",
+        "de": "Villa Jugend"
+      },
+      "badge": {
+        "it": "Camere e B&B",
+        "en": "Guest house",
+        "de": "Pension"
+      },
+      "description": {
+        "it": "Camere e B&B vicino a Olten.",
+        "en": "Guest house near Olten.",
+        "de": "Pension bei Olten."
+      },
+      "latitude": 47.321578,
+      "longitude": 7.905717,
+      "website": "https://www.kathaargau.ch/villa-jugend/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6844114689"
+    },
+    {
+      "id": "osm-node-5565301459",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Copy Recher",
+        "en": "Copy Recher",
+        "de": "Copy Recher"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Olten.",
+        "en": "Copy shop in Olten.",
+        "de": "Copyshop in Olten."
+      },
+      "address": "Zielempgasse 14, 4600 Olten (SO)",
+      "latitude": 47.350128,
+      "longitude": 7.904681,
+      "openingHours": "Mo,We,Fr 08:30-12:00,13:30-18:00;Tu,Th,Sa,Su,PH off",
+      "phone": "+41 62 212 62 33",
+      "email": "olten@copyrecher.ch",
+      "website": "https://www.copyrecher.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5565301459"
+    },
+    {
+      "id": "osm-node-602689049",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Dörfli Beck",
+        "en": "Dörfli Beck",
+        "de": "Dörfli Beck"
+      },
+      "badge": {
+        "it": "Panificio",
+        "en": "Bakery",
+        "de": "Bäckerei"
+      },
+      "description": {
+        "it": "Panificio a Olten.",
+        "en": "Bakery in Olten.",
+        "de": "Bäckerei in Olten."
+      },
+      "address": "Martin-Disteli-Strasse 49, 4600 Olten (SO)",
+      "latitude": 47.351196,
+      "longitude": 7.912201,
+      "openingHours": "Tu 05:30-12:15,15:30-18:30; We 05:30-12:15; Th,Fr 05:30-12:15,15:30-18:30; Sa 06:00-12:15; Su,Mo off",
+      "phone": "+41 62 296 59 13",
+      "website": "https://www.doerfli-beck.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/602689049"
+    },
+    {
+      "id": "osm-node-610445750",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Schreiber",
+        "en": "Schreiber",
+        "de": "Schreiber"
+      },
+      "badge": {
+        "it": "Libreria",
+        "en": "Bookshop",
+        "de": "Buchhandlung"
+      },
+      "description": {
+        "it": "Libreria a Olten.",
+        "en": "Bookshop in Olten.",
+        "de": "Buchhandlung in Olten."
+      },
+      "latitude": 47.349799,
+      "longitude": 7.901979,
+      "openingHours": "Mo-We 08:00-18:30; Th 08:00-20:00; Fr 08:00-18:30; Sa 08:00-18:00",
+      "phone": "+41 62 205 00 00",
+      "email": "info@schreibers.ch",
+      "website": "https://www.schreibers.ch",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/610445750"
+    },
+    {
+      "id": "osm-node-898174751",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Migros",
+        "en": "Migros",
+        "de": "Migros"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Olten. Accessibile in sedia a rotelle.",
+        "en": "Supermarket in Olten. Wheelchair accessible.",
+        "de": "Supermarkt in Olten. Rollstuhlgängig."
+      },
+      "address": "Louis-Giroud-Strasse 20, 4600 Olten (SO)",
+      "latitude": 47.346669,
+      "longitude": 7.909449,
+      "openingHours": "Mo-We,Fr 07:30-18:30; Th 07:30-20:00; Sa 07:30-18:00",
+      "website": "https://filialen.migros.ch/de/migros-supermarkt-olten-saelipark",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/898174751"
+    },
+    {
+      "id": "osm-node-1982799911",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Coop",
+        "en": "Coop",
+        "de": "Coop"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato vicino a Olten. Accessibile in sedia a rotelle.",
+        "en": "Supermarket near Olten. Wheelchair accessible.",
+        "de": "Supermarkt bei Olten. Rollstuhlgängig."
+      },
+      "address": "Winznauerstrasse 5, 4632 Trimbach",
+      "latitude": 47.361527,
+      "longitude": 7.900279,
+      "openingHours": "Mo-Fr 07:30-18:30; Sa 07:30-18:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/1982799911"
+    },
+    {
+      "id": "osm-node-2242708684",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Copy Quick",
+        "en": "Copy Quick",
+        "de": "Copy Quick"
+      },
+      "badge": {
+        "it": "Copisteria",
+        "en": "Copy shop",
+        "de": "Copyshop"
+      },
+      "description": {
+        "it": "Copisteria a Olten.",
+        "en": "Copy shop in Olten.",
+        "de": "Copyshop in Olten."
+      },
+      "address": "Mühlegasse 5, 4600 Olten (SO)",
+      "latitude": 47.349338,
+      "longitude": 7.902895,
+      "openingHours": "Mo-Fr 09:00-12:00,13:30-18:00",
+      "website": "https://copyquick.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2242708684"
+    },
+    {
+      "id": "osm-node-2419727596",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Müller",
+        "en": "Müller",
+        "de": "Müller"
+      },
+      "badge": {
+        "it": "Casa e igiene",
+        "en": "Household and toiletries",
+        "de": "Drogerie"
+      },
+      "description": {
+        "it": "Casa e igiene a Olten.",
+        "en": "Household and toiletries in Olten.",
+        "de": "Drogerie in Olten."
+      },
+      "address": "Baslerstrasse 30, 4600 Olten (SO)",
+      "latitude": 47.350817,
+      "longitude": 7.902802,
+      "openingHours": "Mo-We,Fr 08:30-18:30; Th 08:30-20:00; Sa 08:30-18:00",
+      "website": "https://www.mueller.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2419727596"
+    },
+    {
+      "id": "osm-node-4360047309",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Brezelkönig",
+        "en": "Brezelkönig",
+        "de": "Brezelkönig"
+      },
+      "badge": {
+        "it": "Panificio",
+        "en": "Bakery",
+        "de": "Bäckerei"
+      },
+      "description": {
+        "it": "Panificio a Olten. Accessibile in sedia a rotelle.",
+        "en": "Bakery in Olten. Wheelchair accessible.",
+        "de": "Bäckerei in Olten. Rollstuhlgängig."
+      },
+      "latitude": 47.351574,
+      "longitude": 7.907035,
+      "openingHours": "Mo-Su 05:00-21:00",
+      "website": "https://brezelkoenig.ch/de/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4360047309"
+    },
+    {
+      "id": "osm-node-4402568192",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Drogerie Wyss",
+        "en": "Drogerie Wyss",
+        "de": "Drogerie Wyss"
+      },
+      "badge": {
+        "it": "Casa e igiene",
+        "en": "Household and toiletries",
+        "de": "Drogerie"
+      },
+      "description": {
+        "it": "Casa e igiene a Olten.",
+        "en": "Household and toiletries in Olten.",
+        "de": "Drogerie in Olten."
+      },
+      "address": "Solothurnerstrasse 3, 4600 Olten (SO)",
+      "latitude": 47.3498,
+      "longitude": 7.900432,
+      "openingHours": "Mo-Fr 08:30-18:30, Sa 08:30-17:00",
+      "website": "https://dropa.ch/standorte/dropa-drogerie-wyss",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4402568192"
+    },
+    {
+      "id": "osm-node-7433938850",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "C&A",
+        "en": "C&A",
+        "de": "C&A"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "address": "Louis-Giroud-Strasse 26, 4600 Olten (SO)",
+      "latitude": 47.346214,
+      "longitude": 7.909635,
+      "openingHours": "Mo-We,Fr 08:30-18:30; Th 08:30-20:00; Sa 08:30-18:00",
+      "website": "https://www.c-and-a.com/ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/7433938850"
+    },
+    {
+      "id": "osm-node-7433938856",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Orell Füssli Outlet",
+        "en": "Orell Füssli Outlet",
+        "de": "Orell Füssli Outlet"
+      },
+      "badge": {
+        "it": "Libreria",
+        "en": "Bookshop",
+        "de": "Buchhandlung"
+      },
+      "description": {
+        "it": "Libreria a Olten.",
+        "en": "Bookshop in Olten.",
+        "de": "Buchhandlung in Olten."
+      },
+      "address": "Louis-Giroud-Strasse 26, 4600 Olten (SO)",
+      "latitude": 47.346255,
+      "longitude": 7.909239,
+      "openingHours": "Mo-We,Fr 08:30-18:30; Th 08:30-20:00; Sa 08:30-18:00",
+      "website": "https://www.orellfuessli.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/7433938856"
+    },
+    {
+      "id": "osm-node-7541687617",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Beldona",
+        "en": "Beldona",
+        "de": "Beldona"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "address": "Hauptgasse 33, 4600 Olten (SO)",
+      "latitude": 47.349865,
+      "longitude": 7.902784,
+      "openingHours": "Tu-Fr 09:00-12:30,13:30-18:30; Sa 09:00-17:00",
+      "website": "https://www.beldona.com/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/7541687617"
+    },
+    {
+      "id": "osm-node-614473265",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Alima",
+        "en": "Alima",
+        "de": "Alima"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Olten.",
+        "en": "Supermarket in Olten.",
+        "de": "Supermarkt in Olten."
+      },
+      "address": "Unterführungsstrasse 42, 4600 Olten (SO)",
+      "latitude": 47.349106,
+      "longitude": 7.911159,
+      "openingHours": "Mo-Fr 07:00-18:30, Th 07:00-20:00, Sa 07:00-18:00; Su off",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/614473265"
+    },
+    {
+      "id": "osm-node-2152052608",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Atelier Secondhand",
+        "en": "Atelier Secondhand",
+        "de": "Atelier Secondhand"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "address": "Aarauerstrasse 72, 4600 Olten (SO)",
+      "latitude": 47.348466,
+      "longitude": 7.911963,
+      "openingHours": "Tu-Fr 16:30-18:00; Sa 10:00-17:00; Mo off",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2152052608"
+    },
+    {
+      "id": "osm-node-2401985281",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "WE",
+        "en": "WE",
+        "de": "WE"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "address": "Baslerstrasse 32, 4600 Olten (SO)",
+      "latitude": 47.351286,
+      "longitude": 7.902851,
+      "website": "https://www.wefashion.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/2401985281"
+    },
+    {
+      "id": "osm-node-7433938855",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Bernheim",
+        "en": "Bernheim",
+        "de": "Bernheim"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "latitude": 47.346351,
+      "longitude": 7.909752,
+      "openingHours": "Mo-We,Fr 08:00-18:30; Th 08:00-20:00; Sa 08:00-18:00",
+      "website": "https://bernheim.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/7433938855"
+    },
+    {
+      "id": "osm-node-5794209148",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Hüftgold",
+        "en": "Hüftgold",
+        "de": "Hüftgold"
+      },
+      "badge": {
+        "it": "Pasticceria",
+        "en": "Pastry shop",
+        "de": "Konditorei"
+      },
+      "description": {
+        "it": "Pasticceria a Olten.",
+        "en": "Pastry shop in Olten.",
+        "de": "Konditorei in Olten."
+      },
+      "latitude": 47.349696,
+      "longitude": 7.903223,
+      "openingHours": "Th,Fr 11:30-17:00; Sa 11:30-15:00",
+      "website": "https://www.hueftgold-cupcakes.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5794209148"
+    },
+    {
+      "id": "osm-node-5943229287",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Jack & Jones",
+        "en": "Jack & Jones",
+        "de": "Jack & Jones"
+      },
+      "badge": {
+        "it": "Abbigliamento",
+        "en": "Clothes shop",
+        "de": "Kleidergeschäft"
+      },
+      "description": {
+        "it": "Abbigliamento a Olten.",
+        "en": "Clothes shop in Olten.",
+        "de": "Kleidergeschäft in Olten."
+      },
+      "address": "Hauptgasse 36, 4600 Olten (SO)",
+      "latitude": 47.350087,
+      "longitude": 7.902722,
+      "openingHours": "Mo-We,Fr 09:00-18:30; Sa 09:00-17:00; Th 09:00-18:30",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5943229287"
+    },
+    {
+      "id": "osm-node-8267507283",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Cusumano",
+        "en": "Cusumano",
+        "de": "Cusumano"
+      },
+      "badge": {
+        "it": "Panificio",
+        "en": "Bakery",
+        "de": "Bäckerei"
+      },
+      "description": {
+        "it": "Panificio a Olten.",
+        "en": "Bakery in Olten.",
+        "de": "Bäckerei in Olten."
+      },
+      "latitude": 47.349936,
+      "longitude": 7.89938,
+      "phone": "+41 62 212 65 21",
+      "website": "https://www.baeckerei-cusumano.ch/",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/8267507283"
+    },
+    {
+      "id": "osm-node-9420701351",
+      "city": "Olten",
+      "category": "shopping",
+      "name": {
+        "it": "Hinterhof Olten",
+        "en": "Hinterhof Olten",
+        "de": "Hinterhof Olten"
+      },
+      "badge": {
+        "it": "Supermercato",
+        "en": "Supermarket",
+        "de": "Supermarkt"
+      },
+      "description": {
+        "it": "Supermercato a Olten.",
+        "en": "Supermarket in Olten.",
+        "de": "Supermarkt in Olten."
+      },
+      "address": "Kirchgasse 25, 4600 Olten (SO)",
+      "latitude": 47.349473,
+      "longitude": 7.900993,
+      "openingHours": "Tu-Fr 11:00-13:00, 14:00-18:30; Sa 10:00-16:00",
+      "sourceName": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/9420701351"
+    },
+    {
+      "id": "camerino-torrone",
+      "city": "Camerino",
+      "category": "typicalproducts",
+      "name": {
+        "it": "Torrone di Camerino, Casa Francucci",
+        "en": "Camerino nougat, Casa Francucci",
+        "de": "Torrone aus Camerino, Casa Francucci"
+      },
+      "badge": {
+        "it": "Dolce tipico",
+        "en": "Local sweet",
+        "de": "Süsse Spezialität"
+      },
+      "description": {
+        "it": "Torrone morbido con miele millefiori, zucchero e mandorle tostate, con marchio comunale De.Co. Lo produce la ditta Francucci, fondata nel 1890 e guidata dal 1983 da Paolo Attili. Un atto notarile lo cita già nel 1793.",
+        "en": "Soft nougat with wildflower honey, sugar and toasted almonds, with the De.Co. municipal label. It is made by the Francucci firm, founded in 1890 and run since 1983 by Paolo Attili. A notary's document mentions it as early as 1793.",
+        "de": "Weicher Nougat mit Blütenhonig, Zucker und gerösteten Mandeln, mit dem Gemeindelabel De.Co. Hergestellt von der Firma Francucci, 1890 gegründet und seit 1983 von Paolo Attili geführt. Eine notarielle Urkunde erwähnt ihn schon 1793."
+      },
+      "address": "Località Rio 4, 62032 Camerino (MC)",
+      "phone": "+39 0737 636775",
+      "email": "info@casafrancucci.it",
+      "website": "https://www.casafrancucci.it/",
+      "sourceName": "Comune di Camerino",
+      "sourceUrl": "https://turismo.comune.camerino.mc.it/luogo/torrone-camerinese-casa-francucci/"
+    },
+    {
+      "id": "camerino-ciauscolo",
+      "city": "Camerino",
+      "category": "typicalproducts",
+      "name": {
+        "it": "Ciauscolo IGP",
+        "en": "Ciauscolo PGI salami",
+        "de": "Ciauscolo-Salami g.g.A."
+      },
+      "badge": {
+        "it": "Salume",
+        "en": "Cured meat",
+        "de": "Wurstware"
+      },
+      "description": {
+        "it": "Salame morbido della tradizione contadina dell'entroterra, nell'area dell'antico Ducato di Camerino. Un elenco del 1727 nell'Archivio di Stato di Camerino lo nomina già. Ha il marchio europeo IGP dal 2009.",
+        "en": "Soft salami from the farming tradition of inland Marche, in the area of the old Duchy of Camerino. A 1727 list in the Camerino State Archive already names it. It has had the European PGI label since 2009.",
+        "de": "Weiche Salami aus der bäuerlichen Tradition des Hinterlands, im Gebiet des alten Herzogtums Camerino. Schon eine Liste von 1727 im Staatsarchiv Camerino nennt sie. Seit 2009 trägt sie das EU-Siegel g.g.A."
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ciauscolo.jpg/960px-Ciauscolo.jpg",
+          "author": "Egijd",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ciauscolo.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Ciauscolo"
+    },
+    {
+      "id": "camerino-vincisgrassi",
+      "city": "Camerino",
+      "category": "typicalproducts",
+      "name": {
+        "it": "Vincisgrassi",
+        "en": "Vincisgrassi",
+        "de": "Vincisgrassi"
+      },
+      "badge": {
+        "it": "Piatto tipico",
+        "en": "Local dish",
+        "de": "Typisches Gericht"
+      },
+      "description": {
+        "it": "Pasta al forno a strati, simile alle lasagne, con ragù di carne tagliata a pezzi e non macinata, besciamella più soda e spezie come chiodi di garofano e noce moscata. Si prepara soprattutto nei giorni di festa.",
+        "en": "Layered baked pasta, similar to lasagne, with a ragù of chopped rather than minced meat, a firmer béchamel and spices such as cloves and nutmeg. It is mostly made on holidays.",
+        "de": "Geschichtete Ofenpasta, ähnlich wie Lasagne, mit Ragù aus geschnittenem statt gehacktem Fleisch, festerer Béchamel und Gewürzen wie Nelken und Muskat. Man kocht sie vor allem an Festtagen."
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Vincisgrassi.jpg/960px-Vincisgrassi.jpg",
+          "author": "Ramagliolo9",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincisgrassi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Vincisgrassi_alla_maceratese.jpg/960px-Vincisgrassi_alla_maceratese.jpg",
+          "author": "Daniele La Monaca",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincisgrassi_alla_maceratese.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Vincisgrassi"
+    },
+    {
+      "id": "camerino-vernaccia",
+      "city": "Camerino",
+      "category": "typicalproducts",
+      "name": {
+        "it": "Vernaccia di Serrapetrona DOCG",
+        "en": "Vernaccia di Serrapetrona DOCG",
+        "de": "Vernaccia di Serrapetrona DOCG"
+      },
+      "badge": {
+        "it": "Vino",
+        "en": "Wine",
+        "de": "Wein"
+      },
+      "description": {
+        "it": "Vino rosso spumante DOCG da uva Vernaccia Nera. Si produce solo a Serrapetrona e in parte di Belforte del Chienti e San Severino Marche, in provincia di Macerata.",
+        "en": "Sparkling red DOCG wine made from Vernaccia Nera grapes. It is only produced in Serrapetrona and parts of Belforte del Chienti and San Severino Marche, in the province of Macerata.",
+        "de": "Roter DOCG-Schaumwein aus der Traube Vernaccia Nera. Er wird nur in Serrapetrona und in Teilen von Belforte del Chienti und San Severino Marche in der Provinz Macerata hergestellt."
+      },
+      "images": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vernaccia_di_Serrapetrona_01.jpg/960px-Vernaccia_di_Serrapetrona_01.jpg",
+          "author": "Giacomo Alessandroni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vernaccia_di_Serrapetrona_01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vernaccia_di_Serrapetrona_02.jpg/960px-Vernaccia_di_Serrapetrona_02.jpg",
+          "author": "Giacomo Alessandroni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vernaccia_di_Serrapetrona_02.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Vernaccia_di_Serrapetrona_03.jpg/960px-Vernaccia_di_Serrapetrona_03.jpg",
+          "author": "Giacomo Alessandroni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vernaccia_di_Serrapetrona_03.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Vernaccia_di_Serrapetrona_04.jpg/960px-Vernaccia_di_Serrapetrona_04.jpg",
+          "author": "Giacomo Alessandroni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vernaccia_di_Serrapetrona_04.jpg"
+        }
+      ],
+      "sourceName": "Wikipedia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Vernaccia_di_Serrapetrona"
+    }
+  ]
+}

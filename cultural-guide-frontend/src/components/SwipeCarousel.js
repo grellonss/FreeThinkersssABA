@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { SwipeCarouselDetail } from "./SwipeCarouselDetail";
 import { MapView } from "./ui_components/MapView";
 import Slider from "react-slick";
@@ -12,11 +12,14 @@ import {
     Edit3,
     Filter,
     Tag,
-    Compass
+    Compass,
+    Images,
+    TriangleAlert
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
-import { handleImageFallback } from '../services/imageResolver';
+import { PlaceImage } from "./ui_components/PlaceImage";
+import { formatOpeningHours } from "../utils/openingHours";
 import { fetchEatAndDrinks } from "../services/EatAndDrinksService";
 import { fetchArtAndCulture } from "../services/ArtAndCultureService";
 import { fetchArticlesAndMagazines } from "../services/ArticlesAndMagazinesService";
@@ -36,7 +39,6 @@ import { fetchEntertainmentLeisure } from "../services/EntertainmentLeisureServi
 import { fetchOrganizations } from "../services/OrganizationService";
 import { fetchRoutes } from "../services/RoutesService";
 import { fetchShopping } from "../services/ShoppingService";
-import { fetchMap } from "../services/MapService";
 
 const NextArrow = ({ onClick }) => (
     <button
@@ -150,13 +152,6 @@ export function SwipeCarousel({
         localStorage.getItem("cultural_guide_city") ||
         (isItalian ? "Camerino" : "Olten");
 
-    // Coordinates for MapView
-    const defaultLat = isItalian ? 43.1364 : 47.3522;
-    const defaultLng = isItalian ? 13.0683 : 7.9077;
-    const [centerLatitude, setCenterLatitude] = useState(defaultLat);
-    const [centerLongitude, setCenterLongitude] = useState(defaultLng);
-    const [markers, setMarkers] = useState([]);
-
     // Fetched POIs
     const [fetchedCardList, setFetchedCardList] = useState([]);
 
@@ -172,7 +167,7 @@ export function SwipeCarousel({
     const slidesToShow = slidesFor(carouselWidth);
     const isSingle = slidesToShow === 1;
     const settings = {
-        dots: !isSingle,
+        dots: !isSingle && fetchedCardList.length <= 20, // oltre vanno a capo: basta il contatore
         infinite: fetchedCardList.length > 2,
         speed: 400,
         slidesToShow,
@@ -286,26 +281,14 @@ export function SwipeCarousel({
                     return;
                 }
 
-                const normalizeItem = (item, source, index) => ({
-                    id: item.id ?? item.entityId ?? item._id ?? `${source}_${index}`,
-                    title: item.title ?? item.entityName ?? item.name ?? item.nome ?? t('carousel_poi'),
-                    description: item.description ?? item.descr ?? item.badgeText ?? null,
-                    location: item.location ?? item.address ?? item.vicinity ?? displayCity,
-                    image: item.image ?? item.imagePath ?? item.imageUrl ?? null,
-                    type: item.type ?? item.category ?? source.replace(/^fetch/, '').toLowerCase(),
-                    openingHours: item.openingHours ?? item.hours ?? null,
-                    _raw: item,
-                });
-
-                const combined = rawResults.flatMap(({ service, data }) => {
-                    const arr = Array.isArray(data) ? data : (data?.items ?? data?.locations ?? []);
-                    if (!Array.isArray(arr)) return [];
-                    return arr.map((item, index) => normalizeItem(item, service, index));
-                });
-
-                // Ogni categoria restituisce anche le card di base della città: teniamo la prima occorrenza di ogni id.
+                // Ogni categoria può ripetere un luogo: teniamo la prima occorrenza. Prima le schede con foto e, tra queste, i luoghi senza avvisi (chiusure, lavori).
                 const seen = new Set();
-                setFetchedCardList(combined.filter((card) => !seen.has(card.id) && seen.add(card.id)));
+                const rank = (card) => (card.images.length ? 2 : 0) + (card.notice ? 0 : 1);
+                setFetchedCardList(rawResults
+                    .flatMap(({ data }) => data)
+                    .filter((card) => !seen.has(card.id) && seen.add(card.id))
+                    .sort((a, b) => rank(b) - rank(a)));
+                setCurrentSlide(0);
 
             } catch (err) {
                 console.error("Error loading POI data:", err);
@@ -317,27 +300,6 @@ export function SwipeCarousel({
 
         loadAllData();
     }, [showAllCategories, displayCity, effectiveLang, profileVector, isItalian, t]);
-
-    // Fetch Map markers
-    useEffect(() => {
-        if (!displayCity) return;
-        const loadMarkersOnMap = async () => {
-            try {
-                const data = await fetchMap(displayCity, effectiveLang);
-                if (data?.locations && data.locations.length > 0) {
-                    const seen = new Set();
-                    setMarkers(data.locations.filter((m) => !seen.has(m.id) && seen.add(m.id)));
-                }
-                if (data?.center?.latitude != null && data?.center?.longitude != null) {
-                    setCenterLatitude(data.center.latitude);
-                    setCenterLongitude(data.center.longitude);
-                }
-            } catch (err) {
-                console.warn("Map marker fetch note:", err);
-            }
-        };
-        loadMarkersOnMap();
-    }, [displayCity, effectiveLang]);
 
     const onTogglePreferences = () => {
         setShowAllCategories((prev) => !prev);
@@ -359,6 +321,7 @@ export function SwipeCarousel({
         datesSummary = `${fmt(profileVector.startTime)} – ${fmt(profileVector.endTime)}`;
     }
     const theme = countryTheme(activeCountry);
+    const onMap = useMemo(() => fetchedCardList.filter((card) => card.latitude != null && card.longitude != null), [fetchedCardList]);
 
     const selectedCatKeys = (profileVector && profileVector.selectedCategories) || [];
     const categoriesList = selectedCatKeys.map(key => ({
@@ -400,7 +363,7 @@ export function SwipeCarousel({
 
     return (
         <div className="w-full overflow-x-hidden py-6 sm:py-8">
-            {selectedItem && <SwipeCarouselDetail item={selectedItem} onClose={() => setSelectedItem(null)} />}
+            {selectedItem && <SwipeCarouselDetail key={selectedItem.id} item={selectedItem} onClose={() => setSelectedItem(null)} />}
 
             <div className={`transition-all duration-300 ${selectedItem ? "pointer-events-none opacity-40" : ""}`}>
                 {/* INTESTAZIONE COMPATTA */}
@@ -489,26 +452,29 @@ export function SwipeCarousel({
                                     <div key={card.id} className="flex h-full w-full justify-center outline-none">
                                         <article className={CARD}>
                                             <div className={CARD_IMAGE}>
-                                                <img
-                                                    alt=""
-                                                    src={card.image}
-                                                    loading="lazy"
-                                                    className="h-full w-full object-cover"
-                                                    onError={(e) => handleImageFallback(e, card.title, displayCity, activeCountry)}
-                                                />
-                                                <span className={`absolute left-3 top-3 rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold ${theme.text}`}>
-                                                    {t(`cat_${String(card.type).replace(/-/g, "")}`, card.type)}
+                                                <PlaceImage src={card.images[0]?.url} />
+                                                <span className={`absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold ${theme.text}`}>
+                                                    {t(`cat_${card.type}`, card.type)}
                                                 </span>
+                                                {card.images.length > 1 && (
+                                                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-xl bg-black/70 px-2 py-1 text-sm text-white" aria-label={t("carousel_photo_count", { n: card.images.length })}>
+                                                        <Images className="h-4 w-4" aria-hidden="true" />
+                                                        {card.images.length}
+                                                    </span>
+                                                )}
                                             </div>
                                             <div className="flex flex-1 flex-col p-5">
                                                 <h2 className={CARD_TITLE}>{card.title}</h2>
-                                                <p className={CARD_TEXT}>{card.description || t("details_noDescription")}</p>
+                                                <p className={CARD_TEXT}>{card.description}</p>
                                                 <div className={CARD_INFO}>
+                                                    {card.notice && (
+                                                        <p className="flex items-start gap-2 text-amber-800 dark:text-amber-200"><TriangleAlert className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" /><span className="line-clamp-2">{card.notice}</span></p>
+                                                    )}
                                                     {card.location && (
                                                         <p className="flex items-center gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 ${theme.text}`} /><span className="truncate">{card.location}</span></p>
                                                     )}
                                                     {card.openingHours && (
-                                                        <p className="flex items-center gap-2"><Clock className={`h-4 w-4 flex-shrink-0 ${theme.text}`} /><span>{card.openingHours}</span></p>
+                                                        <p className="flex items-center gap-2"><Clock className={`h-4 w-4 flex-shrink-0 ${theme.text}`} /><span className="truncate">{formatOpeningHours(card.openingHours, effectiveLang, t).join(" · ")}</span></p>
                                                     )}
                                                 </div>
                                                 <button
@@ -540,24 +506,18 @@ export function SwipeCarousel({
                     </div>
                 )}
 
-                {/* MAPPA */}
-                <section className="mx-auto max-w-6xl px-4 sm:px-6">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{t("carousel_interactive_map")}</h2>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">
-                            {markers.length > 0 ? t("carousel_map_count", { n: markers.length }) : t("loadingSpinner_loading")}
-                        </span>
-                    </div>
-                    <div className="mt-3 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
-                        <MapView
-                            locations={markers}
-                            center={{ latitude: centerLatitude, longitude: centerLongitude }}
-                            zoom={13}
-                            height="clamp(320px, 60vh, 520px)"
-                            activeCountry={activeCountry}
-                        />
-                    </div>
-                </section>
+                {/* MAPPA: gli stessi luoghi del carosello, con lo stesso dettaglio */}
+                {!loading && onMap.length > 0 && (
+                    <section className="mx-auto max-w-6xl px-4 sm:px-6">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{t("carousel_interactive_map")}</h2>
+                            <span className="text-sm text-gray-500 dark:text-gray-400">{t("carousel_map_count", { n: onMap.length })}</span>
+                        </div>
+                        <div className="mt-3 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+                            <MapView locations={onMap} height="clamp(320px, 60vh, 520px)" onLocationClick={handleViewDetails} />
+                        </div>
+                    </section>
+                )}
             </div>
         </div>
     );

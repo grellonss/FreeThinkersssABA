@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using CulturalGuideBACKEND.Data;
+using CulturalGuideBACKEND.Models;
 using CulturalGuideBACKEND.Services;
 using CulturalGuideBACKEND.Services.SwaggerEppoiService;
 
@@ -59,7 +60,15 @@ namespace CulturalGuideBACKEND.Services
                 query = query.Where(c => categoriesMapped.Contains(c.Category) || c.Category == null);
             }
 
-            var categoryCards = await query.Take(15).ToListAsync();
+            // Dove ci sono dati verificati l'assistente li riceve tutti, con avvisi di chiusura, orari e telefono
+            var local = LocalPlaces.For(cleanCity, langCode);
+            var categoryCards = local.Select(x => new CardItemDetail
+            {
+                Title = x.Card.EntityName,
+                Category = x.Category,
+                Address = x.Card.Address,
+                Description = string.Join(" ", new[] { x.Card.Notice, x.Card.Description, x.Card.OpeningHours, x.Card.Phone, x.Card.Website }.Where(v => !string.IsNullOrWhiteSpace(v)))
+            }).Concat(await query.Where(c => c.Language == langCode).Take(15).ToListAsync()).ToList();
 
             var sb = new StringBuilder();
             sb.AppendLine($"Destination: {cleanCity}, {countryName}");
@@ -74,12 +83,12 @@ namespace CulturalGuideBACKEND.Services
                 sb.AppendLine("\nAvailable cultural attractions, sights, and places:");
                 foreach (var card in categoryCards)
                 {
-                    sb.AppendLine($"- Title: {card.Title ?? "Attrazione Culturale"}");
+                    sb.AppendLine($"- Title: {card.Title}");
                     sb.AppendLine($"  Category: {card.Category}");
                     sb.AppendLine($"  Address: {card.Address}");
                     if (!string.IsNullOrWhiteSpace(card.Description))
                     {
-                        var shortDesc = card.Description.Length > 200 ? card.Description.Substring(0, 200) + "..." : card.Description;
+                        var shortDesc = card.Description.Length > 700 ? card.Description.Substring(0, 700) + "..." : card.Description;
                         sb.AppendLine($"  Description: {shortDesc}");
                     }
                     if (card.Latitude.HasValue && card.Longitude.HasValue)

@@ -1,43 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { X, MapPin, Clock, Phone, Globe, Mail, Calendar, Info, Euro, Facebook, Instagram } from 'lucide-react';
+import { X, MapPin, Clock, Phone, Globe, Mail, Navigation, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { countryTheme } from '../theme';
-import { handleImageFallback } from '../services/imageResolver';
-import { LoadingSpinner } from './ui_components/Loading';
-import { fetchEatAndDrinkDetail } from '../services/EatAndDrinksService';
+import { formatOpeningHours } from '../utils/openingHours';
+import { PlaceImage } from './ui_components/PlaceImage';
+
+const theme = countryTheme();
+
+const InfoRow = ({ icon: Icon, label, children }) => (
+    <div className="flex items-start gap-3 rounded-xl bg-gray-50 dark:bg-gray-800 p-4">
+        <Icon className={`mt-1 h-4 w-4 flex-shrink-0 ${theme.text}`} aria-hidden="true" />
+        <div className="min-w-0 flex-1 text-base text-gray-800 dark:text-gray-200">
+            <p className="text-sm text-gray-600 dark:text-gray-300">{label}</p>
+            {children}
+        </div>
+    </div>
+);
+
+const LINK = `break-words font-semibold underline underline-offset-4 ${theme.text}`;
 
 export function SwipeCarouselDetail({ item, onClose }) {
     const { t, i18n } = useTranslation();
-
-    const [extendedData, setExtendedData] = useState(null);
-    const [isLoading, setIsLoading] = useState(false);
-
-    const activeCountry = localStorage.getItem("cultural_guide_country") || "CH";
-    const themeTextClass = countryTheme(activeCountry).text;
-
-    // -----------------------------------------------------------
-    // 1. Lazy Loading
-    // -----------------------------------------------------------
-    useEffect(() => {
-        if (!item?.id) return;
-
-        const loadDetails = async () => {
-            setIsLoading(true);
-            try {
-                const data = await fetchEatAndDrinkDetail(item.id, i18n.language);
-                if (data) {
-                    setExtendedData(data);
-                }
-            } catch (error) {
-                console.warn(`No extra info for ${item.title} (ID: ${item.id})`);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        loadDetails();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [item?.id, i18n.language]);
+    const [photo, setPhoto] = useState(0);
 
     // Esc chiude il dettaglio, come le altre finestre dell'app
     useEffect(() => {
@@ -46,151 +30,111 @@ export function SwipeCarouselDetail({ item, onClose }) {
         return () => window.removeEventListener("keydown", onKey);
     }, [onClose]);
 
-    if (!item) return null;
-
-    // -----------------------------------------------------------
-    // 2. DATA UNION
-    // -----------------------------------------------------------
-    const displayItem = {
-        ...item,
-        ...extendedData,
-        title: extendedData?.officialName || item.title,
-        description: extendedData?.description || item.description,
-        location: extendedData?.address || item.location,
-        phone: extendedData?.telephone || item.phone,
-        email: extendedData?.email || item.email,
-        website: extendedData?.website || item.website,
-        facebook: extendedData?.facebook,
-        instagram: extendedData?.instagram,
-        openingHours: extendedData?.openingHours || item.openingHours,
-        price: extendedData?.price || item.price,
-    };
-
-    const renderSafe = (val) => {
-        if (!val) return null;
-        if (typeof val === 'object') {
-            return val.it || val.en || val.de || Object.values(val)[0] || '';
-        }
-        return val;
-    };
-
-    const InfoRow = ({ icon: Icon, label, value, isLink, linkType }) => {
-        if (!value || value === "N/A" || value === "") return null;
-
-        const safeValue = renderSafe(value);
-        if (!safeValue) return null;
-
-        return (
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/70 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border border-gray-100/80 dark:border-gray-700/60">
-                <div className="p-2 bg-white dark:bg-gray-700 rounded-xl text-gray-700 dark:text-gray-200">
-                    <Icon className={`w-4 h-4 ${themeTextClass}`} />
-                </div>
-                <div className="flex-1 overflow-hidden">
-                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
-                    {isLink ? (
-                        <a
-                            href={linkType === 'email' ? `mailto:${value}` : linkType === 'tel' ? `tel:${safeValue}` : safeValue}
-                            target={linkType === 'url' ? "_blank" : undefined}
-                            rel="noopener noreferrer"
-                            className={`font-semibold text-base hover:underline truncate block ${themeTextClass}`}
-                        >
-                            {value}
-                        </a>
-                    ) : (
-                        <p className="text-gray-800 dark:text-gray-200 text-base break-words">{safeValue}</p>
-                    )}
-                </div>
-            </div>
-        );
-    };
+    const current = item.images[photo];
+    const hours = formatOpeningHours(item.openingHours, i18n.language, t);
+    const credit = current && [current.author, current.license].filter(Boolean).join(", ");
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden="true" />
+
             <div
-                className="absolute inset-0 bg-black/60 transition-opacity"
-                onClick={onClose}
-                aria-hidden="true"
-            />
-
-            <div className="relative bg-white dark:bg-gray-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl shadow-lg flex flex-col md:flex-row border border-gray-100 dark:border-gray-800 animate-in fade-in zoom-in-95 duration-200">
-
-                {/* X button */}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="place-title"
+                className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-y-auto rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-lg md:flex-row"
+            >
                 <button
+                    type="button"
+                    autoFocus
                     onClick={onClose}
-                    className="absolute top-4 right-4 z-20 p-3 bg-black/50 hover:bg-black/80 text-white rounded-xl transition-colors"
-                    title={t('carousel_close', 'Chiudi')}
+                    className="absolute right-4 top-4 z-20 rounded-xl bg-black/60 p-3 text-white transition-colors hover:bg-black/80"
+                    aria-label={t('carousel_close')}
                 >
-                    <X className="w-5 h-5" />
+                    <X className="h-5 w-5" />
                 </button>
 
-                {/* Image left */}
-                <div className="w-full md:w-5/12 h-64 md:h-auto relative bg-gray-100 dark:bg-gray-800 min-h-[250px]">
-                    <img
-                        src={displayItem.image}
-                        alt={renderSafe(displayItem.title)}
-                        className="w-full h-full object-cover"
-                        onError={(e) => handleImageFallback(e, displayItem.title, displayItem.location, activeCountry)}
-                    />
-
-                    {/* Loading */}
-                    {isLoading && (
-                        <div className="absolute inset-0 bg-white/30 dark:bg-black/40 flex items-center justify-center">
-                            <LoadingSpinner size="md" />
+                {/* Foto */}
+                <div className="w-full flex-shrink-0 md:w-1/2">
+                    <div className={`aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800 ${current ? "" : "max-h-40 w-full md:max-h-none"}`}>
+                        <PlaceImage src={current?.url} alt={item.title} />
+                    </div>
+                    {credit && (
+                        <p className="px-4 pt-2 text-sm text-gray-500 dark:text-gray-400">
+                            {t("details_photo")}{" "}
+                            {current.page ? <a href={current.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{credit}</a> : credit}
+                        </p>
+                    )}
+                    {item.images.length > 1 && (
+                        <div className="flex flex-wrap gap-2 p-4">
+                            {item.images.map((image, i) => (
+                                <button
+                                    key={image.url}
+                                    type="button"
+                                    onClick={() => setPhoto(i)}
+                                    aria-label={t("details_show_photo", { n: i + 1 })}
+                                    aria-pressed={i === photo}
+                                    className={`h-16 w-20 overflow-hidden rounded-xl border-2 ${i === photo ? "border-navy dark:border-accent" : "border-transparent"}`}
+                                >
+                                    <img src={image.url} alt="" loading="lazy" className="h-full w-full object-cover" />
+                                </button>
+                            ))}
                         </div>
                     )}
-
-                    <div className="absolute top-4 left-4">
-                        <span className="rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold text-navy dark:text-accent">
-                            {renderSafe(displayItem.type)}
-                        </span>
-                    </div>
                 </div>
 
-                {/* Information right */}
-                <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col">
-
-                    {/* Title */}
-                    <div className="mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
-                        <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white leading-tight">
-                            {renderSafe(displayItem.title)}
-                        </h2>
+                {/* Informazioni */}
+                <div className="flex w-full flex-col gap-4 p-5 md:w-1/2 md:p-8">
+                    <div className="md:pr-12">
+                        <p className={`text-base font-semibold ${theme.text}`}>{t(`cat_${item.type}`, item.type)}</p>
+                        <h2 id="place-title" className="mt-1 text-2xl font-semibold leading-tight text-gray-900 dark:text-white">{item.title}</h2>
                     </div>
 
-                    {/* Description */}
-                    <div className="mb-6">
-                        <div className="flex items-center gap-2 mb-2">
-                            <Info className={`w-4 h-4 ${themeTextClass}`} />
-                            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
-                                {t('details_about', 'Informazioni')}
-                            </h3>
-                        </div>
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line text-base">
-                            {renderSafe(displayItem.description) || t('details_noDescription', 'Nessuna descrizione disponibile.')}
+                    {item.notice && (
+                        <p className="flex gap-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-base text-amber-900 dark:text-amber-200">
+                            <TriangleAlert className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                            {item.notice}
                         </p>
+                    )}
+
+                    {item.description && <p className="max-w-[60ch] whitespace-pre-line text-base text-gray-600 dark:text-gray-300">{item.description}</p>}
+
+                    <div className="space-y-2">
+                        {item.location && <InfoRow icon={MapPin} label={t('details_address')}>{item.location}</InfoRow>}
+                        {hours.length > 0 && (
+                            <InfoRow icon={Clock} label={t('details_hours')}>
+                                {hours.map((line) => <p key={line}>{line}</p>)}
+                                <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{t("details_hours_note")}</p>
+                            </InfoRow>
+                        )}
+                        {item.phone && <InfoRow icon={Phone} label={t('details_phone')}><a className={LINK} href={`tel:${item.phone.replace(/\s/g, "")}`}>{item.phone}</a></InfoRow>}
+                        {item.email && <InfoRow icon={Mail} label={t('details_email')}><a className={LINK} href={`mailto:${item.email}`}>{item.email}</a></InfoRow>}
+                        {item.website && (
+                            <InfoRow icon={Globe} label={t('details_website')}>
+                                <a className={LINK} href={item.website} target="_blank" rel="noopener noreferrer">{new URL(item.website).hostname.replace(/^www\./, "")}</a>
+                            </InfoRow>
+                        )}
                     </div>
 
-                    {/* Details grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                        <InfoRow icon={MapPin} label={t('details_address', 'Indirizzo')} value={displayItem.location} />
-                        <InfoRow icon={Clock} label={t('details_hours', 'Orari')} value={displayItem.openingHours} />
-                        <InfoRow icon={Phone} label={t('details_phone', 'Telefono')} value={displayItem.phone} isLink linkType="tel" />
-                        <InfoRow icon={Mail} label={t('details_email', 'Email')} value={displayItem.email} isLink linkType="email" />
-                        <InfoRow icon={Globe} label={t('details_website', 'Sito Web')} value={displayItem.website} isLink linkType="url" />
-                        <InfoRow icon={Facebook} label="Facebook" value={displayItem.facebook} isLink linkType="url" />
-                        <InfoRow icon={Instagram} label="Instagram" value={displayItem.instagram} isLink linkType="url" />
-                        <InfoRow icon={Euro} label={t('details_price', 'Prezzo')} value={displayItem.price} />
-                        <InfoRow icon={Calendar} label={t('details_dates', 'Date')} value={displayItem.dates} />
-                    </div>
+                    {item.sourceUrl && (
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                            {t("details_source")}{" "}
+                            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{item.sourceName}</a>
+                            {item.checkedOn && <> · {t("details_as_of", { date: new Date(item.checkedOn).toLocaleDateString(i18n.language, { dateStyle: "long" }) })}</>}
+                        </p>
+                    )}
 
-                    {/* Footer */}
-                    <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
-                        <button
-                            onClick={onClose}
-                            className="w-full py-3 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold rounded-xl transition-colors text-base"
+                    {(item.latitude != null || item.location) && (
+                        <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.latitude != null ? `${item.latitude},${item.longitude}` : `${item.title} ${item.location}`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold transition-colors ${theme.solid}`}
                         >
-                            {t('carousel_close', 'Chiudi')}
-                        </button>
-                    </div>
+                            <Navigation className="h-4 w-4" aria-hidden="true" />
+                            {t('carousel_directions')}
+                        </a>
+                    )}
                 </div>
             </div>
         </div>

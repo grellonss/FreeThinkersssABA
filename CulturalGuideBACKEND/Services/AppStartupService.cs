@@ -47,9 +47,9 @@ namespace CulturalGuideBACKEND.Services
                 var categories = await swissService.GetCategoriesAsync("Olten", "it");
                 _logger.LogInformation($">>> Categories verified: {categories.Count()} categories loaded.");
 
-                // 3. Preload cultural cards for the main destinations (Olten CH & Camerino IT)
-                string[] startupCities = { "Olten", "Camerino", "Lugano", "Massignano" };
-                string[] startupCategories = { "artculture", "nature", "eatanddrink", "typicalproducts" };
+                // 3. Preload cultural cards for the main destinations che non hanno dati in Data/places.json
+                string[] startupCities = { "Olten", "Lugano", "Massignano" };
+                string[] startupCategories = { "artculture", "nature" };
                 string[] languages = { "it", "en" };
 
                 foreach (var city in startupCities)

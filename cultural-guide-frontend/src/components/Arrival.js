@@ -58,7 +58,10 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                         {t("transport_verified", { date: verified })}
                         {!guide.validated && <> · {t("arrival_not_validated")}</>}
                     </p>
-                    <p className="mt-4 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">{t("arrival_intro")}</p>
+                    <p className={`mt-4 flex items-start gap-3 rounded-xl p-5 text-lg font-semibold ${theme.notice}`}>
+                        <Info className="mt-1 h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                        {t("arrival_intro")}
+                    </p>
                     <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
                         {t("arrival_progress", { done: done.length, total: guide.steps.length })}
                     </p>

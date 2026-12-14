@@ -1,5 +1,3 @@
-import { getAuthenticFallbackImage } from "./imageResolver";
-
 export const API_BASE_URL = "/api/eppoiapi";
 
 export const cleanMunicipalityName = (municipality) => {
@@ -11,7 +9,7 @@ export const cleanMunicipalityName = (municipality) => {
         .trim() || municipality;
 };
 
-export const fetchCategoryCards = async (endpoint, municipality, language = "it", defaultType = "Punto di Interesse") => {
+export const fetchCategoryCards = async (endpoint, municipality, language = "it") => {
     if (!municipality) {
         return [];
     }
@@ -38,26 +36,25 @@ export const fetchCategoryCards = async (endpoint, municipality, language = "it"
         const data = await response.json();
         const items = Array.isArray(data) ? data : (data?.items || []);
 
-        return items.map((item, idx) => {
-            const img = item.imagePath || item.image || item.primaryImage;
-
-            const title = item.entityName || item.title || item.name || "Attrazione Culturale";
-            const authenticImg = (!img || img.includes("photo-1568084680786-a84f91d1153c"))
-                ? getAuthenticFallbackImage(title, cleanCity, country, idx)
-                : img;
-
-            return {
-                id: item.entityId || item.id || `poi-${Math.random().toString(36).substring(2, 9)}`,
-                type: item.badgeText || item.type || defaultType,
-                image: authenticImg,
-                title: title,
-                description: item.description || item.badgeText || "",
-                location: item.address || item.location || `${cleanCity}`,
-                openingHours: item.openingHours || null,
-                latitude: item.latitude ?? null,
-                longitude: item.longitude ?? null,
-            };
-        });
+        // Solo quello che dice il server: ciò che manca resta vuoto, niente testi o foto di riempimento
+        return items.map((item) => ({
+            id: item.entityId,
+            type: item.badgeText || endpoint.replace(/-/g, ""),
+            title: item.entityName,
+            description: item.description,
+            notice: item.notice,
+            images: item.images?.length ? item.images : item.imagePath ? [{ url: item.imagePath }] : [],
+            location: item.address,
+            openingHours: item.openingHours,
+            phone: item.phone,
+            email: item.email,
+            website: item.website,
+            sourceName: item.sourceName,
+            sourceUrl: item.sourceUrl,
+            checkedOn: item.checkedOn,
+            latitude: item.latitude,
+            longitude: item.longitude,
+        }));
     } catch (err) {
         console.warn(`Error fetching ${endpoint} for ${cleanCity}:`, err);
         throw err;

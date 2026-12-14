@@ -4,7 +4,8 @@ const PALETTE = {
     solid: "bg-navy hover:bg-navy-light text-white dark:bg-accent dark:hover:bg-accent-light dark:text-navy",
     soft: "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100",
     border: "border-gray-200 dark:border-gray-700",
-    current: "border-2 border-accent",
+    current: "border-2 border-navy dark:border-blue-400",
+    notice: "bg-navy text-white dark:border dark:border-blue-400",
     hoverBorder: "hover:border-navy dark:hover:border-accent",
     ring: "focus-visible:ring-navy dark:focus-visible:ring-accent",
 };
