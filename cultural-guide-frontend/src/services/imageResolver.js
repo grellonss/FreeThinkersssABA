@@ -16,12 +16,10 @@ export const SWISS_AUTHENTIC_IMAGES = [
 
 export const ITALIAN_AUTHENTIC_IMAGES = [
     "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino_veduta_04.jpg?width=900",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_Camerino.jpg?width=900",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Rocca_Borgesca_Camerino.jpg?width=900",
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo%20Ducale%20%28Camerino%29%2003.jpg?width=900",
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Rocca%20del%20Borgia%20Camerino%20%28MC%29.jpg?width=900",
     "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_Urbino.jpg?width=900",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Piazza_del_Popolo_Ascoli_Piceno.jpg?width=900",
     "https://commons.wikimedia.org/wiki/Special:FilePath/Sferisterio_di_Macerata.jpg?width=900",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Jesi_mura_rinascimentali.jpg?width=900",
     "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=80"
 ];
 

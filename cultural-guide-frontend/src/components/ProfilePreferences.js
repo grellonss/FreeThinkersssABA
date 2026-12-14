@@ -129,12 +129,12 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
         onComplete?.({ country: activeCountry, municipality: selectedCity, profileVector: profileVectorData });
     };
 
-    const section = "rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6";
-    const sectionTitle = "text-lg font-semibold text-gray-900 dark:text-white";
-    const label = "block text-sm font-medium text-gray-700 dark:text-gray-300";
-    const input = "mt-1.5 w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gray-400";
+    const section = "rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6";
+    const sectionTitle = "text-xl font-semibold text-gray-900 dark:text-white";
+    const label = "block text-base text-gray-700 dark:text-gray-300";
+    const input = "mt-2 w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent";
     const chip = (active) =>
-        `rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors ${
+        `rounded-xl border px-4 py-3 text-base transition-colors ${
             active ? `${theme.solid} border-transparent` : `border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 ${theme.hoverBorder}`
         }`;
 
@@ -142,21 +142,21 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
         <form onSubmit={handleSave} className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 {onBack && (
-                    <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                    <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-base text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
                         <ArrowLeft className="h-4 w-4" />
                         {t("home_back")}
                     </button>
                 )}
                 {onSwitchCountry && (
-                    <button type="button" onClick={onSwitchCountry} className={`text-sm font-medium underline underline-offset-4 ${theme.text}`}>
-                        {theme.flag} {t("home_change_destination")}
+                    <button type="button" onClick={onSwitchCountry} className={`text-base underline underline-offset-4 ${theme.text}`}>
+                        {t("home_change_destination")}
                     </button>
                 )}
             </div>
 
             <header>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">{t("profile_headline")}</h1>
-                <p className="mt-1 text-base text-gray-600 dark:text-gray-300">{t("profile_intro")}</p>
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">{t("profile_headline")}</h1>
+                <p className="mt-1 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">{t("profile_intro")}</p>
             </header>
 
             <section className={section}>
@@ -187,7 +187,7 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
                         const active = selectedCity.toLowerCase() === name.toLowerCase();
                         return (
                             <button key={city.legalName} type="button" aria-pressed={active} onClick={() => setSelectedCity(name)} className={chip(active)}>
-                                {name} <span className="opacity-60">{city.canton || activeCountry}</span>
+                                {name} <span className="opacity-75">{city.canton || activeCountry}</span>
                             </button>
                         );
                     })}
@@ -196,7 +196,7 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
 
             <section className={section}>
                 <h2 className={sectionTitle}>{t("profile_stay_title")}</h2>
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{t("profile_stay_desc")}</p>
+                <p className="mt-1 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">{t("profile_stay_desc")}</p>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={t("profile_stay_title")}>
                     {STAY_TYPES.map((type) => (
                         <button key={type} type="button" aria-pressed={stayType === type} onClick={() => chooseStay(type)} className={chip(stayType === type)}>
@@ -219,7 +219,7 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
                         {t("profile_stay_indicative")}{" "}
                         {university && (
                             <a href={university.links[0].url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 underline underline-offset-2 ${theme.text}`}>
-                                {university.name} <ExternalLink className="h-3.5 w-3.5" />
+                                {university.name} <ExternalLink className="h-4 w-4" />
                             </a>
                         )}
                     </p>
@@ -232,7 +232,7 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
                     <button
                         type="button"
                         onClick={() => setSelectedCategories(selectedCategories.length === CATEGORY_ITEMS.length ? [] : CATEGORY_ITEMS.map((c) => c.id))}
-                        className={`text-sm font-medium underline underline-offset-4 ${theme.text}`}
+                        className={`text-base underline underline-offset-4 ${theme.text}`}
                     >
                         {selectedCategories.length === CATEGORY_ITEMS.length ? t("profile_deselect_all") : t("profile_select_all")}
                     </button>
@@ -250,7 +250,7 @@ export function ProfilePreferences({ user, activeCountry = "CH", onSwitchCountry
                             >
                                 <img src={item.image} alt="" loading="lazy" className="h-24 w-full object-cover sm:h-28" />
                                 <span className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
-                                <span className="absolute bottom-2 left-3 right-9 text-sm font-semibold leading-tight text-white">{t(`cat_${item.id}`)}</span>
+                                <span className="absolute bottom-2 left-3 right-9 text-base font-semibold leading-tight text-white">{t(`cat_${item.id}`)}</span>
                                 <span className={`absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full ${active ? theme.solid : "bg-white/80 text-transparent"}`}>
                                     <Check className="h-4 w-4" />
                                 </span>

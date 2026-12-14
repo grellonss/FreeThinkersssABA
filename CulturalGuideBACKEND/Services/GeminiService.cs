@@ -188,8 +188,8 @@ namespace CulturalGuideBACKEND.Services
             if (isDe)
             {
                 sb.AppendLine(isItalian 
-                    ? $"🇮🇹 Kulturführer Italien & Marken – Empfehlungen für {municipality}:" 
-                    : $"🇨🇭 Schweizer Kulturführer – Empfehlungen für {municipality}:");
+                    ? $"Kulturführer Italien & Marken – Empfehlungen für {municipality}:" 
+                    : $"Schweizer Kulturführer – Empfehlungen für {municipality}:");
                 sb.AppendLine();
                 if (relevantPois.Any())
                 {
@@ -197,8 +197,8 @@ namespace CulturalGuideBACKEND.Services
                     foreach (var poi in relevantPois.Take(3))
                     {
                         sb.AppendLine($"• **{poi.Title}**");
-                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  📍 {poi.Address}");
-                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  ℹ️ {poi.Description}");
+                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  {poi.Address}");
+                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  {poi.Description}");
                     }
                 }
                 else
@@ -211,8 +211,8 @@ namespace CulturalGuideBACKEND.Services
             else if (isEn)
             {
                 sb.AppendLine(isItalian
-                    ? $"🇮🇹 Cultural Guide Italy & Marche – Recommendations for {municipality}:"
-                    : $"🇨🇭 Swiss Cultural Guide – Recommendations for {municipality}:");
+                    ? $"Cultural Guide Italy & Marche – Recommendations for {municipality}:"
+                    : $"Swiss Cultural Guide – Recommendations for {municipality}:");
                 sb.AppendLine();
                 if (relevantPois.Any())
                 {
@@ -220,8 +220,8 @@ namespace CulturalGuideBACKEND.Services
                     foreach (var poi in relevantPois.Take(3))
                     {
                         sb.AppendLine($"• **{poi.Title}**");
-                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  📍 {poi.Address}");
-                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  ℹ️ {poi.Description}");
+                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  {poi.Address}");
+                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  {poi.Description}");
                     }
                 }
                 else
@@ -234,8 +234,8 @@ namespace CulturalGuideBACKEND.Services
             else
             {
                 sb.AppendLine(isItalian
-                    ? $"🇮🇹 Guida Culturale Italia & Marche – Suggerimenti per {municipality}:"
-                    : $"🇨🇭 Guida Culturale Svizzera – Suggerimenti per {municipality}:");
+                    ? $"Guida Culturale Italia & Marche – Suggerimenti per {municipality}:"
+                    : $"Guida Culturale Svizzera – Suggerimenti per {municipality}:");
                 sb.AppendLine();
                 if (relevantPois.Any())
                 {
@@ -243,8 +243,8 @@ namespace CulturalGuideBACKEND.Services
                     foreach (var poi in relevantPois.Take(3))
                     {
                         sb.AppendLine($"• **{poi.Title}**");
-                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  📍 {poi.Address}");
-                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  ℹ️ {poi.Description}");
+                        if (!string.IsNullOrWhiteSpace(poi.Address)) sb.AppendLine($"  {poi.Address}");
+                        if (!string.IsNullOrWhiteSpace(poi.Description)) sb.AppendLine($"  {poi.Description}");
                     }
                 }
                 else

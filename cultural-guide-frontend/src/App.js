@@ -12,6 +12,7 @@ import { Arrival } from "./components/Arrival";
 import { useTranslation } from "react-i18next";
 import { MessageCircle } from "lucide-react";
 import { Header } from "./components/Header";
+import { countryTheme } from "./theme";
 import { AuthView, loadProfile, readProfile, startView, storeProfile } from "./data/profile";
 
 function App() {
@@ -141,7 +142,7 @@ function App() {
     const showAssistant = user && currentView && ![AuthView.LOGIN, AuthView.REGISTER, AuthView.RECOVERY, AuthView.COUNTRY_SELECT].includes(currentView);
 
     return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-bold text-gray-500">Cultural Guide…</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-semibold text-gray-500">Cultural Guide…</div>}>
             <Header
                 activeCountry={user && currentView !== AuthView.COUNTRY_SELECT ? activeCountry : null}
                 selectedCity={user && currentView !== AuthView.COUNTRY_SELECT ? selectedCity : null}
@@ -244,9 +245,7 @@ function App() {
                     onClick={openChat}
                     aria-label={t("assistant_open")}
                     title={t("assistant_open")}
-                    className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 ${
-                        activeCountry === "IT" ? "bg-emerald-700 focus-visible:ring-emerald-300" : "bg-red-800 focus-visible:ring-red-300"
-                    }`}
+                    className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-colors focus:outline-none focus-visible:ring-4 ${countryTheme(activeCountry).solid} ${countryTheme(activeCountry).ring}`}
                     style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}
                 >
                     <MessageCircle className="h-6 w-6" />

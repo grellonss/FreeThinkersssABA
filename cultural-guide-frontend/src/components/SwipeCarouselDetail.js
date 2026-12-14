@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, MapPin, Clock, Phone, Globe, Mail, Calendar, Info, Euro, Facebook, Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { countryTheme } from '../theme';
 import { handleImageFallback } from '../services/imageResolver';
 import { LoadingSpinner } from './ui_components/Loading';
 import { fetchEatAndDrinkDetail } from '../services/EatAndDrinksService';
@@ -12,9 +13,7 @@ export function SwipeCarouselDetail({ item, onClose }) {
     const [isLoading, setIsLoading] = useState(false);
 
     const activeCountry = localStorage.getItem("cultural_guide_country") || "CH";
-    const isIt = activeCountry === "IT";
-    const themeBgClass = isIt ? 'bg-emerald-700' : 'bg-red-800';
-    const themeTextClass = isIt ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-800 dark:text-red-400';
+    const themeTextClass = countryTheme(activeCountry).text;
 
     // -----------------------------------------------------------
     // 1. Lazy Loading
@@ -83,22 +82,22 @@ export function SwipeCarouselDetail({ item, onClose }) {
 
         return (
             <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/70 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border border-gray-100/80 dark:border-gray-700/60">
-                <div className="p-2 bg-white dark:bg-gray-700 rounded-full shadow-xs text-gray-700 dark:text-gray-200">
+                <div className="p-2 bg-white dark:bg-gray-700 rounded-xl text-gray-700 dark:text-gray-200">
                     <Icon className={`w-4 h-4 ${themeTextClass}`} />
                 </div>
                 <div className="flex-1 overflow-hidden">
-                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-0.5">{label}</p>
                     {isLink ? (
                         <a
                             href={linkType === 'email' ? `mailto:${value}` : linkType === 'tel' ? `tel:${safeValue}` : safeValue}
                             target={linkType === 'url' ? "_blank" : undefined}
                             rel="noopener noreferrer"
-                            className={`font-semibold text-xs md:text-sm hover:underline truncate block ${themeTextClass}`}
+                            className={`font-semibold text-base hover:underline truncate block ${themeTextClass}`}
                         >
                             {value}
                         </a>
                     ) : (
-                        <p className="text-gray-800 dark:text-gray-200 font-medium text-xs md:text-sm break-words">{safeValue}</p>
+                        <p className="text-gray-800 dark:text-gray-200 text-base break-words">{safeValue}</p>
                     )}
                 </div>
             </div>
@@ -108,17 +107,17 @@ export function SwipeCarouselDetail({ item, onClose }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             <div
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+                className="absolute inset-0 bg-black/60 transition-opacity"
                 onClick={onClose}
                 aria-hidden="true"
             />
 
-            <div className="relative bg-white dark:bg-gray-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl flex flex-col md:flex-row border border-gray-100 dark:border-gray-800 animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative bg-white dark:bg-gray-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl shadow-lg flex flex-col md:flex-row border border-gray-100 dark:border-gray-800 animate-in fade-in zoom-in-95 duration-200">
 
                 {/* X button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 z-20 p-2.5 bg-black/50 hover:bg-black/80 text-white rounded-full transition-all shadow-lg backdrop-blur-md"
+                    className="absolute top-4 right-4 z-20 p-3 bg-black/50 hover:bg-black/80 text-white rounded-xl transition-colors"
                     title={t('carousel_close', 'Chiudi')}
                 >
                     <X className="w-5 h-5" />
@@ -132,17 +131,16 @@ export function SwipeCarouselDetail({ item, onClose }) {
                         className="w-full h-full object-cover"
                         onError={(e) => handleImageFallback(e, displayItem.title, displayItem.location, activeCountry)}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
                     {/* Loading */}
                     {isLoading && (
-                        <div className="absolute inset-0 bg-white/30 dark:bg-black/40 backdrop-blur-xs flex items-center justify-center">
+                        <div className="absolute inset-0 bg-white/30 dark:bg-black/40 flex items-center justify-center">
                             <LoadingSpinner size="md" />
                         </div>
                     )}
 
                     <div className="absolute top-4 left-4">
-                        <span className={`px-3 py-1 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-lg ${themeBgClass}`}>
+                        <span className="rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold text-navy dark:text-accent">
                             {renderSafe(displayItem.type)}
                         </span>
                     </div>
@@ -153,7 +151,7 @@ export function SwipeCarouselDetail({ item, onClose }) {
 
                     {/* Title */}
                     <div className="mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
-                        <h2 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white leading-tight">
+                        <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white leading-tight">
                             {renderSafe(displayItem.title)}
                         </h2>
                     </div>
@@ -162,11 +160,11 @@ export function SwipeCarouselDetail({ item, onClose }) {
                     <div className="mb-6">
                         <div className="flex items-center gap-2 mb-2">
                             <Info className={`w-4 h-4 ${themeTextClass}`} />
-                            <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
                                 {t('details_about', 'Informazioni')}
                             </h3>
                         </div>
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line text-sm">
+                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line text-base">
                             {renderSafe(displayItem.description) || t('details_noDescription', 'Nessuna descrizione disponibile.')}
                         </p>
                     </div>
@@ -188,7 +186,7 @@ export function SwipeCarouselDetail({ item, onClose }) {
                     <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
                         <button
                             onClick={onClose}
-                            className="w-full py-3 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold rounded-xl transition-colors text-sm"
+                            className="w-full py-3 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold rounded-xl transition-colors text-base"
                         >
                             {t('carousel_close', 'Chiudi')}
                         </button>

@@ -103,7 +103,7 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
         <div className="flex justify-center px-4 py-6 sm:min-h-[calc(100vh-68px-6rem)] sm:items-center sm:px-6 sm:py-10">
             <div className="w-full max-w-md">
 
-                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
+                <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
 
                     {/* Brand header */}
                     <div className="text-center mb-6 flex flex-col items-center">
@@ -111,23 +111,23 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                             <CulturalGuideLogo size="md" showText={true} showSubtitle={true} />
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
+                        <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white tracking-tight">
                             {t("register_title", "Crea il tuo Account")}
                         </h1>
-                        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-base text-gray-500 dark:text-gray-400 mt-1">
                             {t("register_subtitle", "Unisciti alla community Erasmus & Cultural Guide")}
                         </p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-3.5">
+                    <form onSubmit={handleSubmit} className="space-y-4">
 
                         {/* NAME */}
                         <div>
-                            <label htmlFor="name" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
+                            <label htmlFor="name" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
                                 {t("register_name", "Nome e Cognome")}
                             </label>
                             <div className="relative">
-                                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="name"
                                     type="text"
@@ -137,19 +137,19 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                                         setNameError("");
                                     }}
                                     placeholder={t("register_namePlaceholder", "Mario Rossi")}
-                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700 dark:focus:ring-emerald-500 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {nameError && <p className="text-red-500 text-xs font-semibold mt-1">{nameError}</p>}
+                            {nameError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{nameError}</p>}
                         </div>
 
                         {/* EMAIL */}
                         <div>
-                            <label htmlFor="email" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
+                            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
                                 {t("register_email", "Indirizzo Email")}
                             </label>
                             <div className="relative">
-                                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="email"
                                     type="email"
@@ -159,19 +159,19 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                                         setEmailError("");
                                     }}
                                     placeholder={t("register_emailPlaceholder", "nome@esempio.com")}
-                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700 dark:focus:ring-emerald-500 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {emailError && <p className="text-red-500 text-xs font-semibold mt-1">{emailError}</p>}
+                            {emailError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{emailError}</p>}
                         </div>
 
                         {/* PASSWORD */}
                         <div>
-                            <label htmlFor="password" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
+                            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
                                 {t("register_password", "Password")}
                             </label>
                             <div className="relative">
-                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="password"
                                     type="password"
@@ -181,19 +181,19 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                                         setPasswordError("");
                                     }}
                                     placeholder="••••••••"
-                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700 dark:focus:ring-emerald-500 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {passwordError && <p className="text-red-500 text-xs font-semibold mt-1">{passwordError}</p>}
+                            {passwordError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{passwordError}</p>}
                         </div>
 
                         {/* CONFIRM PASSWORD */}
                         <div>
-                            <label htmlFor="confirmPassword" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
+                            <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
                                 {t("register_confirmPassword", "Conferma Password")}
                             </label>
                             <div className="relative">
-                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="confirmPassword"
                                     type="password"
@@ -203,10 +203,10 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                                         setConfirmPasswordError("");
                                     }}
                                     placeholder="••••••••"
-                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700 dark:focus:ring-emerald-500 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {confirmPasswordError && <p className="text-red-500 text-xs font-semibold mt-1">{confirmPasswordError}</p>}
+                            {confirmPasswordError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{confirmPasswordError}</p>}
                         </div>
 
                         {/* TERMS */}
@@ -219,13 +219,13 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                                         setTermsAndConditions(e.target.checked);
                                         setTermsAndConditionsError("");
                                     }}
-                                    className="w-4 h-4 text-emerald-700 rounded border-gray-300 focus:ring-emerald-700 dark:border-gray-600 dark:bg-gray-700 mt-0.5"
+                                    className="w-4 h-4 accent-navy dark:accent-accent rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 mt-1"
                                 />
-                                <span className="ml-2 text-xs font-medium text-gray-600 dark:text-gray-300">
+                                <span className="ml-2 text-sm text-gray-600 dark:text-gray-300">
                                     {t("register_error_agreeTerms", "Accetto i termini di servizio e le informative sulla privacy")}
                                 </span>
                             </label>
-                            {termsAndConditionsError && <p className="text-red-500 text-xs font-semibold mt-1">{termsAndConditionsError}</p>}
+                            {termsAndConditionsError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{termsAndConditionsError}</p>}
                         </div>
 
                         {/* SUBMIT BUTTON */}
@@ -233,7 +233,7 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full py-3.5 px-4 rounded-xl font-black text-sm text-white bg-gradient-to-r from-emerald-700 via-green-800 to-emerald-900 hover:from-emerald-800 hover:to-green-900 shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 group"
+                                className="w-full py-4 px-4 rounded-xl font-semibold text-base bg-navy hover:bg-navy-light text-white dark:bg-accent dark:hover:bg-accent-light dark:text-navy transition-colors flex items-center justify-center gap-2 disabled:opacity-50 group"
                             >
                                 {isLoading ? (
                                     <LoadingSpinner size="sm" className="mx-auto" />
@@ -250,12 +250,12 @@ export function RegisterForm({ onRegister, onSwitchToLogin }) {
 
                     {/* LOGIN REDIRECT */}
                     <div className="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800 text-center">
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                             {t("register_alreadyHaveAccount", "Hai già un account?")}{" "}
                             <button
                                 type="button"
                                 onClick={onSwitchToLogin}
-                                className="font-bold text-red-700 dark:text-red-400 hover:underline transition-colors ml-1"
+                                className="font-semibold text-navy dark:text-accent underline underline-offset-4 hover:no-underline transition-colors ml-1"
                             >
                                 {t("register_loginNow", "Accedi qui")}
                             </button>

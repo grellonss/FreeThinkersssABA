@@ -38,39 +38,35 @@ import { fetchRoutes } from "../services/RoutesService";
 import { fetchShopping } from "../services/ShoppingService";
 import { fetchMap } from "../services/MapService";
 
-const NextArrow = ({ onClick, isItalian }) => (
+const NextArrow = ({ onClick }) => (
     <button
         onClick={onClick}
         type="button"
         aria-label={i18n.t('carousel_next')}
-        className={`absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full shadow-2xl hidden sm:flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border border-gray-200 dark:border-gray-700 ${
-            isItalian ? "text-emerald-800 dark:text-emerald-300 hover:border-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/60" : "text-red-800 dark:text-red-300 hover:border-red-700 hover:bg-red-50 dark:hover:bg-red-950/60"
-        }`}
+        className={`absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full hidden sm:flex items-center justify-center border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-navy dark:text-accent transition-colors hover:border-navy dark:hover:border-accent`}
     >
         <ChevronRight className="w-6 h-6" />
     </button>
 );
 
-const PrevArrow = ({ onClick, isItalian }) => (
+const PrevArrow = ({ onClick }) => (
     <button
         onClick={onClick}
         type="button"
         aria-label={i18n.t('carousel_prev')}
-        className={`absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full shadow-2xl hidden sm:flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border border-gray-200 dark:border-gray-700 ${
-            isItalian ? "text-emerald-800 dark:text-emerald-300 hover:border-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/60" : "text-red-800 dark:text-red-300 hover:border-red-700 hover:bg-red-50 dark:hover:bg-red-950/60"
-        }`}
+        className={`absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full hidden sm:flex items-center justify-center border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-navy dark:text-accent transition-colors hover:border-navy dark:hover:border-accent`}
     >
         <ChevronLeft className="w-6 h-6" />
     </button>
 );
 
 // Classi condivise tra card vera e segnaposto: stessa altezza, così la pagina non salta quando arrivano i dati
-const CARD = "flex h-full w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm";
+const CARD = "flex h-full w-full max-w-[420px] flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900";
 const CARD_IMAGE = "relative aspect-[4/3] overflow-hidden bg-gray-200 dark:bg-gray-800";
-const CARD_TITLE = "line-clamp-2 min-h-[2.75em] text-lg font-semibold leading-snug text-gray-900 dark:text-white";
-const CARD_TEXT = "mt-2 line-clamp-3 min-h-[4.5em] text-sm leading-normal text-gray-600 dark:text-gray-300";
-const CARD_INFO = "mt-auto space-y-1.5 pt-4 text-sm text-gray-500 dark:text-gray-400";
-const CARD_BUTTON = "mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors";
+const CARD_TITLE = "line-clamp-2 min-h-[2.75em] text-xl font-semibold leading-snug text-gray-900 dark:text-white";
+const CARD_TEXT = "mt-2 line-clamp-3 min-h-[4.5em] text-base leading-normal text-gray-600 dark:text-gray-300";
+const CARD_INFO = "mt-auto space-y-2 pt-4 text-sm text-gray-500 dark:text-gray-400";
+const CARD_BUTTON = "mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold transition-colors";
 const PLACEHOLDER = "bg-gray-200 dark:bg-gray-800";
 
 const CardSkeleton = () => (
@@ -99,21 +95,6 @@ const ALL_CATEGORIES = [
     "sleep",
     "typicalproducts"
 ];
-
-const CATEGORY_META = {
-    artculture: { icon: "🏛️" },
-    eatanddrink: { icon: "🍷" },
-    nature: { icon: "🌲" },
-    routes: { icon: "🥾" },
-    events: { icon: "🎭" },
-    typicalproducts: { icon: "🧀" },
-    shopping: { icon: "🛍️" },
-    entertainmentleisure: { icon: "🎡" },
-    sleep: { icon: "🏨" },
-    articles: { icon: "📰" },
-    organizations: { icon: "🤝" },
-    services: { icon: "ℹ️" },
-};
 
 export function SwipeCarousel({
     onViewDetails,
@@ -163,14 +144,6 @@ export function SwipeCarousel({
 
     const isItalian = activeCountry === "IT";
 
-    // Country Theme styles: Bordeaux Red for CH vs Emerald Green for IT
-    const themeBgBtn = isItalian
-        ? "bg-gradient-to-r from-emerald-700 to-green-800 hover:from-emerald-800 hover:to-green-900"
-        : "bg-gradient-to-r from-red-800 to-rose-900 hover:from-red-900 hover:to-rose-950";
-    const themeBadgeClass = isItalian
-        ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
-        : "bg-red-50 dark:bg-red-950/60 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80";
-
     const displayCity =
         (profileVector && profileVector.municipality) ||
         municipality ||
@@ -206,8 +179,8 @@ export function SwipeCarousel({
         slidesToScroll: 1,
         centerMode: true,
         centerPadding: isSingle ? "32px" : "0px",
-        nextArrow: <NextArrow isItalian={isItalian} />,
-        prevArrow: <PrevArrow isItalian={isItalian} />,
+        nextArrow: <NextArrow />,
+        prevArrow: <PrevArrow />,
         beforeChange: (_current, next) => setCurrentSlide(next),
     };
 
@@ -391,24 +364,23 @@ export function SwipeCarousel({
     const categoriesList = selectedCatKeys.map(key => ({
         id: key,
         label: t(`cat_${key}`, key),
-        icon: CATEGORY_META[key]?.icon || "🏷️"
     }));
 
     // If user has no preferences yet
     if (hasProfileVector === false && !preferences) {
         return (
             <div className="min-h-[80vh] flex items-center justify-center p-4">
-                <div className="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-8 text-center border border-gray-100">
-                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-xs ${themeBadgeClass}`}>
+                <div className="max-w-md w-full bg-white rounded-xl p-8 text-center border border-gray-100">
+                    <div className={`w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-5 ${theme.soft}`}>
                         <Compass className="w-8 h-8" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('profile_onboarding_title', 'Imposta il tuo Profilo')}</h2>
-                    <p className="text-gray-600 text-sm mb-6 leading-relaxed">
+                    <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('profile_onboarding_title', 'Imposta il tuo Profilo')}</h2>
+                    <p className="text-gray-600 text-base mb-6 leading-relaxed">
                         {t('profile_onboarding_subtitle', 'Definisci i tuoi interessi e le date del soggiorno per scoprire le migliori raccomandazioni.')}
                     </p>
                     <button
                         onClick={onNavigateToPreferences}
-                        className={`w-full py-3.5 px-6 text-white font-bold text-sm rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 ${themeBgBtn}`}
+                        className={`w-full py-4 px-6 font-semibold text-base rounded-xl flex items-center justify-center gap-2 ${theme.solid}`}
                     >
                         <Edit3 className="w-4 h-4" />
                         <span>{t('dashboard_card1_btn', 'Compila Profilo & Preferenze')}</span>
@@ -416,7 +388,7 @@ export function SwipeCarousel({
                     {onBack && (
                         <button
                             onClick={onBack}
-                            className="mt-4 text-xs font-semibold text-gray-500 hover:text-gray-700 underline"
+                            className="mt-4 text-sm font-semibold text-gray-500 hover:text-gray-700 underline"
                         >
                             {t('carousel_back_dashboard', 'Torna alla Dashboard')}
                         </button>
@@ -434,15 +406,15 @@ export function SwipeCarousel({
                 {/* INTESTAZIONE COMPATTA */}
                 <header className="mx-auto max-w-6xl px-4 sm:px-6">
                     {onBack && (
-                        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+                        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-base text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
                             <ChevronLeft className="h-4 w-4" />
                             {t("home_back")}
                         </button>
                     )}
-                    <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    <h1 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
                         {t("carousel_title", { city: displayCity })}
                     </h1>
-                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+                    <p className="mt-1 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">
                         {loading ? t("loadingSpinner_loading") : !error && t("carousel_count", { count: fetchedCardList.length })}
                         {datesSummary && <>{!error && " · "}{datesSummary}</>}
                     </p>
@@ -450,8 +422,8 @@ export function SwipeCarousel({
                     {categoriesList.length > 0 && (
                         <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
                             {categoriesList.map((cat) => (
-                                <span key={cat.id} className={`flex-shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${theme.soft}`}>
-                                    {cat.icon} {cat.label}
+                                <span key={cat.id} className={`flex-shrink-0 rounded-xl px-3 py-2 text-base ${theme.soft}`}>
+                                    {cat.label}
                                 </span>
                             ))}
                         </div>
@@ -461,7 +433,7 @@ export function SwipeCarousel({
                         <button
                             type="button"
                             onClick={onNavigateToPreferences}
-                            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${theme.solid}`}
+                            className={`inline-flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold transition-colors ${theme.solid}`}
                         >
                             <Edit3 className="h-4 w-4" />
                             {t("carousel_edit_prefs")}
@@ -470,7 +442,7 @@ export function SwipeCarousel({
                             type="button"
                             onClick={onTogglePreferences}
                             aria-pressed={showAllCategories}
-                            className="inline-flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200"
+                            className="inline-flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-700 dark:text-gray-200"
                         >
                             <Filter className="h-4 w-4" />
                             {showAllCategories ? t("carousel_show_mine") : t("carousel_show_all")}
@@ -479,7 +451,7 @@ export function SwipeCarousel({
                 </header>
 
                 {error && !loading && (
-                    <p className="mx-4 my-6 rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-5 text-center text-sm text-red-800 dark:text-red-200 sm:mx-auto sm:max-w-3xl">
+                    <p className="mx-4 my-6 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-5 text-center text-base text-red-800 dark:text-red-200 sm:mx-auto sm:max-w-3xl">
                         {error}
                     </p>
                 )}
@@ -487,7 +459,7 @@ export function SwipeCarousel({
                 {/* CAROSELLO */}
                 {!error && (loading || fetchedCardList.length > 0) && (
                     <div className="relative mt-4 mb-10" aria-busy={loading}>
-                        <p className="mx-auto max-w-6xl px-4 text-right text-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6" aria-live="polite">
+                        <p className="mx-auto max-w-6xl px-4 text-right text-sm text-gray-500 dark:text-gray-400 sm:px-6" aria-live="polite">
                             {loading ? <span className="sr-only">{t("loadingSpinner_loading")}</span> : `${currentSlide + 1} / ${fetchedCardList.length}`}&nbsp;
                         </p>
                         <style>
@@ -498,7 +470,8 @@ export function SwipeCarousel({
                                 .carousel-full-width .slick-slide > div { height: 100%; display: flex; justify-content: center; }
                                 .carousel-full-width .slick-slide.slick-center, .carousel-full-width .slick-slide.slick-current { opacity: 1 !important; transform: none !important; }
                                 .carousel-full-width .slick-dots { bottom: -24px; }
-                                .carousel-full-width .slick-dots li button:before { font-size: 8px; color: ${isItalian ? "#047857" : "#991b1b"}; opacity: .3; }
+                                .carousel-full-width .slick-dots li button:before { font-size: 8px; color: #181b3a; opacity: .3; }
+                                .dark .carousel-full-width .slick-dots li button:before { color: #5ee7f0; }
                                 .carousel-full-width .slick-dots li.slick-active button:before { opacity: 1; }
                                 @media (prefers-reduced-motion: reduce) { .carousel-full-width .slick-slide { transition: none; } }
                             `}
@@ -523,7 +496,7 @@ export function SwipeCarousel({
                                                     className="h-full w-full object-cover"
                                                     onError={(e) => handleImageFallback(e, card.title, displayCity, activeCountry)}
                                                 />
-                                                <span className={`absolute left-3 top-3 rounded-full bg-white/95 dark:bg-gray-900/90 px-3 py-1 text-xs font-semibold ${theme.text}`}>
+                                                <span className={`absolute left-3 top-3 rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold ${theme.text}`}>
                                                     {t(`cat_${String(card.type).replace(/-/g, "")}`, card.type)}
                                                 </span>
                                             </div>
@@ -557,11 +530,11 @@ export function SwipeCarousel({
                 )}
 
                 {!loading && !error && fetchedCardList.length === 0 && (
-                    <div className="mx-4 my-8 rounded-3xl border border-dashed border-gray-300 dark:border-gray-700 px-5 py-14 text-center sm:mx-auto sm:max-w-2xl">
+                    <div className="mx-4 my-8 rounded-xl border border-dashed border-gray-300 dark:border-gray-700 px-5 py-14 text-center sm:mx-auto sm:max-w-2xl">
                         <Tag className="mx-auto h-10 w-10 text-gray-400" />
-                        <h2 className="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{t("carousel_empty_title")}</h2>
-                        <p className="mx-auto mt-1 max-w-sm text-sm text-gray-600 dark:text-gray-300">{t("carousel_empty_desc", { city: displayCity })}</p>
-                        <button type="button" onClick={onTogglePreferences} className={`mt-4 rounded-xl px-4 py-2.5 text-sm font-semibold ${theme.solid}`}>
+                        <h2 className="mt-3 text-xl font-semibold text-gray-900 dark:text-white">{t("carousel_empty_title")}</h2>
+                        <p className="mx-auto mt-1 max-w-sm text-base text-gray-600 dark:text-gray-300">{t("carousel_empty_desc", { city: displayCity })}</p>
+                        <button type="button" onClick={onTogglePreferences} className={`mt-4 rounded-xl px-4 py-3 text-base font-semibold ${theme.solid}`}>
                             {t("carousel_show_all")}
                         </button>
                     </div>
@@ -575,7 +548,7 @@ export function SwipeCarousel({
                             {markers.length > 0 ? t("carousel_map_count", { n: markers.length }) : t("loadingSpinner_loading")}
                         </span>
                     </div>
-                    <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800">
+                    <div className="mt-3 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
                         <MapView
                             locations={markers}
                             center={{ latitude: centerLatitude, longitude: centerLongitude }}

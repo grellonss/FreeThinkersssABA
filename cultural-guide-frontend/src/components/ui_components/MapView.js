@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, MapPin, Clock, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { countryTheme } from '../../theme';
 import { handleImageFallback } from '../../services/imageResolver';
 
 // 1. Import Leaflet components and CSS
@@ -47,9 +48,7 @@ export function MapView({
     const [mapCenter, setMapCenter] = useState(defaultCenter);
     const { t } = useTranslation();
 
-    // Primary country colors
-    const themeColor = isItalian ? '#047857' : '#991b1b'; // emerald-700 vs red-800
-    const themeBgClass = isItalian ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-red-800 hover:bg-red-900';
+    const theme = countryTheme(activeCountry);
 
     // Initialize center logic
     useEffect(() => {
@@ -79,22 +78,20 @@ export function MapView({
 
     // Custom marker icon using country color
     const createCustomIcon = (title, isSelected) => {
-        const pinBg = isItalian
-            ? (isSelected ? '#065f46' : '#047857')
-            : (isSelected ? '#7f1d1d' : '#991b1b');
+        const pinBg = isSelected ? '#2a2e5c' : '#181b3a';
 
         return new L.DivIcon({
             className: 'custom-marker-icon',
             html: `
-                <div class="relative ${isSelected ? 'animate-bounce' : ''} transform -translate-x-1/2 -translate-y-full cursor-pointer">
-                    <div style="background-color: ${pinBg}; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" class="w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                <div class="relative transform -translate-x-1/2 -translate-y-full cursor-pointer">
+                    <div style="background-color: ${pinBg};" class="w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                         isSelected ? 'ring-4 ring-white' : ''
                     }">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     </div>
                     <div style="border-top-color: ${pinBg};" class="absolute left-1/2 top-full w-0 h-0 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[7px] border-l-transparent border-r-transparent"></div>
                     <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 whitespace-nowrap pointer-events-none">
-                        <div class="bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md shadow-md text-[11px] text-gray-900 font-bold border border-gray-100">
+                        <div class="bg-white px-2 py-0.5 rounded-xl shadow-md text-sm text-gray-900 font-semibold border border-gray-100">
                             ${(title || 'POI').length > 25 ? (title || 'POI').substring(0, 25) + '…' : (title || 'POI')}
                         </div>
                     </div>
@@ -106,7 +103,7 @@ export function MapView({
     };
 
     return (
-        <div className="relative w-full rounded-2xl overflow-hidden shadow-md" style={{ height, zIndex: 0 }}>
+        <div className="relative w-full rounded-xl overflow-hidden" style={{ height, zIndex: 0 }}>
             {/* The Real Map Container */}
             <MapContainer
                 center={mapCenter}
@@ -145,17 +142,17 @@ export function MapView({
             {/* Modal Detail Overlay for Clicked Location (Never cut off, easy to close, country styled) */}
             {selectedLocation && (
                 <div
-                    className="absolute inset-0 z-[1500] bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+                    className="absolute inset-0 z-[1500] bg-black/40 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) closeBanner();
                     }}
                 >
-                    <div className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl max-w-md w-full max-h-[92%] overflow-hidden flex flex-col border border-gray-100 dark:border-gray-800 animate-in zoom-in-95 duration-200">
+                    <div className="relative bg-white dark:bg-gray-900 rounded-xl shadow-lg max-w-md w-full max-h-[92%] overflow-hidden flex flex-col border border-gray-100 dark:border-gray-800 animate-in zoom-in-95 duration-200">
                         {/* Guaranteed visible Close Button */}
                         <button
                             type="button"
                             onClick={closeBanner}
-                            className="absolute top-3 right-3 z-30 w-9 h-9 bg-black/60 hover:bg-black/80 text-white rounded-full backdrop-blur-md flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95"
+                            className="absolute top-3 right-3 z-30 w-9 h-9 bg-black/60 hover:bg-black/80 text-white rounded-full flex items-center justify-center"
                             aria-label={t('carousel_close')}
                         >
                             <X className="w-5 h-5" />
@@ -172,9 +169,8 @@ export function MapView({
                                         handleImageFallback(e, selectedLocation.title, selectedLocation.location, localStorage.getItem('cultural_guide_country') || 'CH');
                                     }}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                                 <div className="absolute bottom-3 left-4">
-                                    <span className="inline-block px-3 py-1 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-full text-xs font-bold shadow-sm capitalize text-gray-800 dark:text-gray-200">
+                                    <span className="inline-block px-3 py-1 bg-white dark:bg-gray-800 rounded-xl text-sm font-semibold shadow-sm capitalize text-gray-800 dark:text-gray-200">
                                         {selectedLocation.type || t('carousel_poi')}
                                     </span>
                                 </div>
@@ -184,56 +180,56 @@ export function MapView({
                         {/* Scrollable Content */}
                         <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
                             {!selectedLocation.image && (
-                                <div className="inline-block px-3 py-1 rounded-full text-xs font-bold border mb-2 shadow-2xs" style={{ borderColor: themeColor, color: themeColor }}>
+                                <div className={`inline-block px-3 py-1 rounded-xl text-sm font-semibold border mb-2 ${theme.text}`}>
                                     {selectedLocation.type || t('carousel_poi')}
                                 </div>
                             )}
 
                             <div>
-                                <h3 className="text-lg font-black text-gray-900 dark:text-white leading-snug">
+                                <h3 className="text-xl font-semibold text-gray-900 dark:text-white leading-snug">
                                     {selectedLocation.title || selectedLocation.type}
                                 </h3>
                                 {selectedLocation.description && (
-                                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-2 leading-relaxed line-clamp-3">
+                                    <p className="max-w-[60ch] text-base text-gray-600 dark:text-gray-300 mt-2 leading-relaxed line-clamp-3">
                                         {selectedLocation.description}
                                     </p>
                                 )}
                             </div>
 
-                            <div className="space-y-2.5 pt-2 text-xs border-t border-gray-100 dark:border-gray-800 text-gray-600 dark:text-gray-300">
+                            <div className="space-y-3 pt-2 text-sm border-t border-gray-100 dark:border-gray-800 text-gray-600 dark:text-gray-300">
                                 {selectedLocation.location && (
-                                    <div className="flex items-start gap-2.5">
-                                        <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: themeColor }} />
+                                    <div className="flex items-start gap-3">
+                                        <MapPin className={`w-4 h-4 flex-shrink-0 mt-1 ${theme.text}`} />
                                         <span className="leading-snug">{selectedLocation.location}</span>
                                     </div>
                                 )}
 
                                 {selectedLocation.openingHours && (
-                                    <div className="flex items-start gap-2.5">
-                                        <Clock className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: themeColor }} />
+                                    <div className="flex items-start gap-3">
+                                        <Clock className={`w-4 h-4 flex-shrink-0 mt-1 ${theme.text}`} />
                                         <span>{selectedLocation.openingHours}</span>
                                     </div>
                                 )}
                             </div>
 
                             {/* Buttons */}
-                            <div className="pt-2 grid grid-cols-2 gap-2.5">
+                            <div className="pt-2 grid grid-cols-2 gap-3">
                                 <a
                                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                                         `${selectedLocation.title || ''} ${selectedLocation.location || ''}`
                                     )}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`w-full py-2.5 px-3 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all ${themeBgClass}`}
+                                    className={`w-full py-3 px-3 rounded-xl font-semibold text-base flex items-center justify-center gap-2 ${theme.solid}`}
                                 >
-                                    <Navigation className="w-3.5 h-3.5" />
+                                    <Navigation className="w-4 h-4" />
                                     <span>{t('carousel_directions', 'Indicazioni')}</span>
                                 </a>
 
                                 <button
                                     type="button"
                                     onClick={closeBanner}
-                                    className="w-full py-2.5 px-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-bold text-xs hover:bg-gray-50 dark:hover:bg-gray-800 transition-all flex items-center justify-center gap-1.5"
+                                    className="w-full py-3 px-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-semibold text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all flex items-center justify-center gap-2"
                                 >
                                     <span>{t('carousel_close', 'Chiudi')}</span>
                                 </button>

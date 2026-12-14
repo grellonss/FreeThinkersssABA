@@ -8,7 +8,7 @@ import { cleanMunicipalityName } from "../services/apiUtils";
 const formatted = (text) =>
     String(text).split(/(\*\*.+?\*\*|https?:\/\/\S+)/g).map((part, i) => {
         if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
-        if (/^https?:/.test(part)) return <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-2">{part}</a>;
+        if (/^https?:/.test(part)) return <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-words underline underline-offset-2">{part.replace(/^https?:\/\/(www\.)?/, "")}</a>;
         return part;
     });
 
@@ -22,10 +22,13 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
     const [inputText, setInputText] = useState("");
     const [isTyping, setIsTyping] = useState(false);
     const endRef = useRef(null);
+    const lastRef = useRef(null);
     const inputRef = useRef(null);
 
     useEffect(() => {
-        endRef.current?.scrollIntoView({ behavior: "smooth" });
+        // Una risposta lunga si legge dall'inizio, non dalla fine
+        if (isTyping || messages.at(-1)?.sender !== "bot") endRef.current?.scrollIntoView({ behavior: "smooth" });
+        else lastRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, [messages, isTyping, open]);
 
     useEffect(() => {
@@ -65,8 +68,8 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
     };
 
     const suggestions = [t("assistant_suggest_1"), t("assistant_suggest_2"), t("assistant_suggest_3")];
-    const bubble = "max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap";
-    const botBubble = `${bubble} rounded-tl-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700`;
+    const bubble = "max-w-[85%] rounded-xl px-4 py-3 text-base leading-relaxed whitespace-pre-wrap";
+    const botBubble = `${bubble} bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700`;
 
     return (
         <section
@@ -74,7 +77,7 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
             role="dialog"
             aria-modal="false"
             aria-labelledby="assistant-title"
-            className={`${open ? "flex" : "hidden"} fixed inset-0 z-50 flex-col bg-slate-50 dark:bg-gray-950 sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(640px,calc(100vh-6rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-gray-200 sm:dark:border-gray-800 sm:shadow-2xl`}
+            className={`${open ? "flex" : "hidden"} fixed inset-0 z-50 flex-col bg-slate-50 dark:bg-gray-950 sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(640px,calc(100vh-6rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-xl sm:border sm:border-gray-200 sm:dark:border-gray-800 sm:shadow-lg`}
             style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
         >
             <header className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3">
@@ -83,7 +86,7 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
                 </span>
                 <div className="min-w-0 flex-1">
                     <h2 id="assistant-title" className="font-semibold text-gray-900 dark:text-white">{t("assistant_title")}</h2>
-                    <p className="truncate text-xs text-gray-500 dark:text-gray-400">{theme.flag} {cityName} · {t("assistant_subtitle")}</p>
+                    <p className="truncate text-sm text-gray-500 dark:text-gray-400">{cityName} · {t("assistant_subtitle")}</p>
                 </div>
                 <button
                     type="button"
@@ -107,7 +110,7 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
                                 key={s}
                                 type="button"
                                 onClick={() => send(s)}
-                                className={`rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-200 transition-colors ${theme.hoverBorder}`}
+                                className={`rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-left text-base text-gray-700 dark:text-gray-200 transition-colors ${theme.hoverBorder}`}
                             >
                                 {s}
                             </button>
@@ -115,9 +118,9 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
                     </div>
                 )}
 
-                {messages.map((m) => (
-                    <div key={m.id} className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"}`}>
-                        <p className={m.sender === "user" ? `${bubble} rounded-tr-sm ${theme.solid}` : botBubble}>{formatted(m.text)}</p>
+                {messages.map((m, i) => (
+                    <div key={m.id} ref={i === messages.length - 1 ? lastRef : null} className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"}`}>
+                        <p className={m.sender === "user" ? `${bubble} ${theme.solid}` : botBubble}>{formatted(m.text)}</p>
                     </div>
                 ))}
 
@@ -145,7 +148,7 @@ export function Chatbot({ user, name, city, activeCountry, open, onClose }) {
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder={t("assistant_placeholder")}
                     disabled={isTyping}
-                    className="min-w-0 flex-1 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-gray-400 disabled:opacity-60"
+                    className="min-w-0 flex-1 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent disabled:opacity-60"
                 />
                 <button
                     type="submit"

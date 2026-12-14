@@ -40,31 +40,31 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
             <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                className="inline-flex items-center gap-2 text-base text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
             >
                 <ArrowLeft className="w-4 h-4" />
                 {t("home_back")}
             </button>
 
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 {t("arrival_title", { city: cityName })}
             </h1>
 
             {!guide ? (
-                <p className="mt-4 text-base text-gray-600 dark:text-gray-300">{t("arrival_none", { city: cityName })}</p>
+                <p className="mt-4 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">{t("arrival_none", { city: cityName })}</p>
             ) : (
                 <>
                     <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                         {t("transport_verified", { date: verified })}
                         {!guide.validated && <> · {t("arrival_not_validated")}</>}
                     </p>
-                    <p className="mt-4 text-base text-gray-600 dark:text-gray-300">{t("arrival_intro")}</p>
+                    <p className="mt-4 max-w-[60ch] text-base text-gray-600 dark:text-gray-300">{t("arrival_intro")}</p>
                     <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
                         {t("arrival_progress", { done: done.length, total: guide.steps.length })}
                     </p>
 
                     {guide.draft && (
-                        <p className="mt-4 flex gap-3 rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
+                        <p className="mt-4 flex gap-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-base text-amber-900 dark:text-amber-200">
                             <TriangleAlert className="w-5 h-5 flex-shrink-0" />
                             {t("arrival_draft")}
                         </p>
@@ -88,12 +88,12 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                         return (
                                             <li
                                                 key={step.id}
-                                                className={`rounded-2xl border p-5 ${
+                                                className={`rounded-xl border p-5 ${
                                                     isNext ? theme.current : "border-gray-200 dark:border-gray-800"
                                                 } ${isLocked ? "bg-gray-50 dark:bg-gray-950" : "bg-white dark:bg-gray-900"}`}
                                             >
                                                 {isNext && (
-                                                    <p className={`mb-3 inline-block rounded-xl px-3 py-1 text-sm font-semibold ${theme.solid}`}>{t("arrival_start_here")}</p>
+                                                    <p className={`mb-3 inline-block rounded-xl px-3 py-1 text-base font-semibold ${theme.solid}`}>{t("arrival_start_here")}</p>
                                                 )}
                                                 <label className={`flex items-start gap-4 ${isLocked ? "cursor-not-allowed" : "cursor-pointer"}`}>
                                                     <input
@@ -105,26 +105,26 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                                     />
                                                     <span
                                                         aria-hidden="true"
-                                                        className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border-2 transition peer-focus-visible:ring-2 ${theme.ring} ${
+                                                        className={`mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border-2 transition peer-focus-visible:ring-2 ${theme.ring} ${
                                                             isDone ? `${theme.solid} border-transparent` : "border-gray-300 dark:border-gray-600"
                                                         }`}
                                                     >
                                                         {isDone && <Check className="h-4 w-4" />}
-                                                        {isLocked && <Lock className="h-3.5 w-3.5 text-gray-500 dark:text-gray-400" />}
+                                                        {isLocked && <Lock className="h-4 w-4 text-gray-500 dark:text-gray-400" />}
                                                     </span>
                                                     <span className="flex-1">
-                                                        <span className={`block text-lg font-semibold ${isLocked || isDone ? "text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-white"} ${isDone ? "line-through" : ""}`}>
+                                                        <span className={`block text-xl font-semibold ${isLocked || isDone ? "text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-white"} ${isDone ? "line-through" : ""}`}>
                                                             {guide.steps.indexOf(step) + 1}. {step.title}
                                                         </span>
                                                         {step.time && (
-                                                            <span className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 px-2 py-1 text-sm text-gray-700 dark:text-gray-200">
+                                                            <span className="mt-1 inline-flex items-center gap-2 rounded-xl bg-gray-100 dark:bg-gray-800 px-2 py-1 text-base text-gray-700 dark:text-gray-200">
                                                                 <Clock className="h-4 w-4" aria-hidden="true" />
                                                                 <span className="sr-only">{t("arrival_time")}:</span>
                                                                 {step.time}
                                                             </span>
                                                         )}
                                                         {isLocked && (
-                                                            <span className="mt-2 flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
+                                                            <span className="mt-2 flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-base font-semibold text-amber-900 dark:text-amber-200">
                                                                 <TriangleAlert className="h-4 w-4 flex-shrink-0" />
                                                                 {t("arrival_needs", { steps: missing.map(titleOf).join(", ") })}
                                                             </span>
@@ -133,7 +133,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                                 </label>
 
                                                 {confirming === step.id && (
-                                                    <div role="alert" className="ml-11 mt-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
+                                                    <div role="alert" className="ml-11 mt-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-base text-amber-900 dark:text-amber-200">
                                                         <p>{t("arrival_untick_warning", { steps: alsoUnticked(step.id).map(titleOf).join(", ") })}</p>
                                                         <div className="mt-3 flex flex-wrap gap-2">
                                                             <button type="button" onClick={() => apply(step.id)} className={`rounded-xl px-4 py-2 font-semibold ${theme.solid}`}>
@@ -151,7 +151,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                                         <p className={`text-base ${isLocked ? "text-gray-500 dark:text-gray-400" : "text-gray-600 dark:text-gray-300"}`}>{step.text}</p>
 
                                                         {step.bring && (
-                                                            <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
+                                                            <p className="mt-3 text-base text-gray-700 dark:text-gray-300">
                                                                 <strong>{t("arrival_bring")}:</strong> {step.bring.join(" · ")}
                                                             </p>
                                                         )}
@@ -162,7 +162,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                                                     <button
                                                                         type="button"
                                                                         onClick={onOpenTransport}
-                                                                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${theme.solid}`}
+                                                                        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-base font-semibold transition-colors ${theme.solid}`}
                                                                     >
                                                                         {t("home_transport_btn")}
                                                                         <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                                                         href={link.url}
                                                                         target="_blank"
                                                                         rel="noopener noreferrer"
-                                                                        className={`inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-700 px-4 py-2 text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors ${theme.hoverBorder}`}
+                                                                        className={`inline-flex items-center gap-2 rounded-xl border border-gray-300 dark:border-gray-700 px-4 py-2 text-base text-gray-800 dark:text-gray-200 transition-colors ${theme.hoverBorder}`}
                                                                     >
                                                                         {link.label}
                                                                         <ExternalLink className="w-4 h-4" />
@@ -189,15 +189,15 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                                     })}
                                 </ol>
                                 {isSetUp && (
-                                    <div role="status" className={`mt-6 rounded-2xl border p-5 ${theme.soft} ${theme.border}`}>
-                                        <p className="text-lg font-semibold">{t("arrival_next_title")}</p>
+                                    <div role="status" className={`mt-6 rounded-xl border p-5 ${theme.soft} ${theme.border}`}>
+                                        <p className="text-xl font-semibold">{t("arrival_next_title")}</p>
                                         <div className="mt-3 flex flex-wrap gap-2">
                                             {[
                                                 ["arrival_next_announcements", onBack],
                                                 ["arrival_next_transport", onOpenTransport],
                                                 ["arrival_next_events", onOpenEvents],
                                             ].map(([label, open]) => (
-                                                <button key={label} type="button" onClick={open} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${theme.solid}`}>
+                                                <button key={label} type="button" onClick={open} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-base font-semibold transition-colors ${theme.solid}`}>
                                                     {t(label)}
                                                     <ArrowRight className="h-4 w-4" />
                                                 </button>
@@ -209,26 +209,26 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEv
                         );
                     })}
 
-                    <section className={`mt-8 rounded-2xl border p-5 ${theme.soft} ${theme.border}`}>
+                    <section className={`mt-8 rounded-xl border p-5 ${theme.soft} ${theme.border}`}>
                         <h2 className="text-sm font-semibold uppercase tracking-wide">{t("arrival_tips")}</h2>
                         <ul className="mt-3 space-y-2">
                             {guide.tips.map((tip) => (
                                 <li key={tip} className="flex gap-2 text-base">
-                                    <Info className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                                    <Info className="w-5 h-5 flex-shrink-0 mt-1" />
                                     <span>{tip}</span>
                                 </li>
                             ))}
                         </ul>
                     </section>
 
-                    <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">{t("arrival_saved_here")}</p>
+                    <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">{t("arrival_saved_here")}</p>
                 </>
             )}
 
             <button
                 type="button"
                 onClick={onOpenChat}
-                className={`mt-8 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}
+                className={`mt-8 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-semibold transition-colors ${theme.solid}`}
             >
                 <MessageSquare className="w-4 h-4" />
                 {t("transport_ask")}

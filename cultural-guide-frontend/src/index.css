@@ -43,3 +43,16 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Contorno di focus sempre visibile da tastiera; ciano sull'intestazione blu notte */
+@layer base {
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-navy dark:outline-accent;
+  }
+
+  header.bg-navy > div > :focus-visible,
+  header.bg-navy button[aria-expanded]:focus-visible,
+  header.bg-navy button[aria-label]:focus-visible {
+    @apply outline-accent;
+  }
+}

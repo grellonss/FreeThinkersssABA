@@ -16,7 +16,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
 
     const emblem = (
         <div
-            className="relative overflow-hidden shadow-md flex-shrink-0 border border-black/10 transition-transform duration-200 group-hover:scale-105"
+            className="relative overflow-hidden flex-shrink-0"
             style={{
                 width: cfg.width,
                 height: cfg.height,
@@ -32,7 +32,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
                 <div className="relative w-full h-full flex items-center justify-end pr-[2px]">
                     {/* Vertical bar of white cross */}
                     <div
-                        className="absolute bg-white rounded-xs shadow-xs"
+                        className="absolute bg-white rounded-xs"
                         style={{
                             width: `${cfg.width * 0.16}px`,
                             height: `${cfg.height * 0.54}px`,
@@ -41,7 +41,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
                     />
                     {/* Horizontal bar of white cross */}
                     <div
-                        className="absolute bg-white rounded-xs shadow-xs"
+                        className="absolute bg-white rounded-xs"
                         style={{
                             width: `${cfg.width * 0.36}px`,
                             height: `${cfg.height * 0.16}px`,
@@ -71,7 +71,7 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
 
     if (!showText) {
         return onClick ? (
-            <button onClick={onClick} className="group flex items-center focus:outline-none">
+            <button onClick={onClick} className="group flex items-center">
                 {emblem}
             </button>
         ) : emblem;
@@ -85,21 +85,17 @@ export function CulturalGuideLogo({ size = "md", showText = true, showSubtitle =
             {emblem}
 
             <div className="flex flex-col text-left">
-                <span className={`font-black tracking-tight leading-tight transition-colors ${
+                <span className={`font-semibold tracking-tight leading-tight transition-colors ${
                     size === "lg" ? "text-2xl md:text-3xl" :
-                    size === "sm" ? "text-[15px] sm:text-base" :
+                    size === "sm" ? "text-base sm:text-base" :
                     "text-xl"
                 }`}>
-                    <span className="text-red-600 dark:text-red-400">Cultural</span>
-                    <span className="text-green-700 dark:text-emerald-400 ml-1">Guide</span>
+                    <span>Cultural</span>
+                    <span className="ml-1">Guide</span>
                 </span>
 
                 {showSubtitle && (
-                    <div className="hidden min-[380px]:flex items-center gap-1.5 text-[11px] font-semibold text-gray-500 tracking-wide mt-0.5">
-                        <span className="inline-flex items-center text-red-600 dark:text-red-400 font-bold">🇨🇭 Olten</span>
-                        <span className="text-gray-300">•</span>
-                        <span className="inline-flex items-center text-green-700 dark:text-emerald-400 font-bold">🇮🇹 Camerino</span>
-                    </div>
+                    <span className="hidden min-[380px]:block text-sm opacity-80">Olten · Camerino</span>
                 )}
             </div>
         </div>

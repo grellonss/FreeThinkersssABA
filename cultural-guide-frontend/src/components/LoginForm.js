@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Lock, LogIn, ArrowRight, Sparkles } from "lucide-react";
+import { Mail, Lock, LogIn, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CulturalGuideLogo } from "./CulturalGuideLogo";
 
@@ -70,8 +70,8 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
         <div className="flex justify-center px-4 py-6 sm:min-h-[calc(100vh-68px-6rem)] sm:items-center sm:px-6 sm:py-10">
             <div className="w-full max-w-md">
 
-                {/* Main Glassmorphic Card */}
-                <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
+                {/* Card */}
+                <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-5 sm:p-9 transition-all">
 
                     {/* Brand & Partner Badge */}
                     <div className="text-center mb-6 flex flex-col items-center">
@@ -79,10 +79,10 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
                             <CulturalGuideLogo size="md" showText={true} showSubtitle={true} />
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
+                        <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white tracking-tight">
                             {t("login_title", "Bentornato")}
                         </h1>
-                        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-base text-gray-500 dark:text-gray-400 mt-1">
                             {t("login_subtitle", "Accedi al tuo account per continuare")}
                         </p>
                     </div>
@@ -91,11 +91,11 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
 
                         {/* EMAIL FIELD */}
                         <div>
-                            <label htmlFor="email" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                                 {t("login_email", "Indirizzo Email")}
                             </label>
                             <div className="relative">
-                                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="email"
                                     type="email"
@@ -105,28 +105,28 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
                                         setEmailError("");
                                     }}
                                     placeholder={t("login_emailPlaceholder", "nome@esempio.com")}
-                                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-800 dark:focus:ring-red-600 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {emailError && <p className="text-red-500 text-xs font-semibold mt-1">{emailError}</p>}
+                            {emailError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{emailError}</p>}
                         </div>
 
                         {/* PASSWORD FIELD */}
                         <div>
-                            <div className="flex items-center justify-between mb-1.5">
-                                <label htmlFor="password" className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                            <div className="flex items-center justify-between mb-2">
+                                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                                     {t("login_password", "Password")}
                                 </label>
                                 <button
                                     type="button"
                                     onClick={onSwitchToRecovery}
-                                    className="text-xs font-semibold text-red-700 dark:text-red-400 hover:underline transition-colors"
+                                    className="text-sm font-semibold text-navy dark:text-accent underline underline-offset-4 hover:no-underline transition-colors"
                                 >
                                     {t("login_forgotPassword", "Password dimenticata?")}
                                 </button>
                             </div>
                             <div className="relative">
-                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
                                     id="password"
                                     type="password"
@@ -136,10 +136,10 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
                                         setPasswordError("");
                                     }}
                                     placeholder="••••••••"
-                                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-800 dark:focus:ring-red-600 focus:bg-white dark:focus:bg-gray-850 transition-all shadow-xs"
+                                    className="w-full pl-10 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-base text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-navy dark:focus:ring-accent focus:bg-white transition-all"
                                 />
                             </div>
-                            {passwordError && <p className="text-red-500 text-xs font-semibold mt-1">{passwordError}</p>}
+                            {passwordError && <p className="text-red-700 dark:text-red-400 text-sm font-semibold mt-1">{passwordError}</p>}
                         </div>
 
                         {/* REMEMBER ME */}
@@ -149,9 +149,9 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
                                     type="checkbox"
                                     checked={stayLoggedIn}
                                     onChange={(e) => setStayLoggedIn(e.target.checked)}
-                                    className="w-4 h-4 text-red-800 rounded border-gray-300 focus:ring-red-800 dark:border-gray-600 dark:bg-gray-700"
+                                    className="w-4 h-4 accent-navy dark:accent-accent rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700"
                                 />
-                                <span className="ml-2 text-xs font-medium text-gray-600 dark:text-gray-300">
+                                <span className="ml-2 text-sm text-gray-600 dark:text-gray-300">
                                     {t("login_stayLoggedIn", "Resta collegato")}
                                 </span>
                             </label>
@@ -162,11 +162,10 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full py-3.5 px-4 rounded-xl font-black text-sm text-white bg-gradient-to-r from-red-800 via-rose-900 to-emerald-800 hover:from-red-900 hover:to-emerald-900 shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group"
+                                className="w-full py-4 px-4 rounded-xl font-semibold text-base bg-navy hover:bg-navy-light text-white dark:bg-accent dark:hover:bg-accent-light dark:text-navy transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group"
                             >
                                 {isLoading ? (
                                     <span className="flex items-center gap-2">
-                                        <Sparkles className="w-4 h-4 animate-spin" />
                                         <span>{t('loadingSpinner_loading')}</span>
                                     </span>
                                 ) : (
@@ -182,12 +181,12 @@ export function LoginForm({ onLogin, onSwitchToRegister, onSwitchToRecovery }) {
 
                     {/* REGISTER REDIRECT */}
                     <div className="mt-6 pt-5 border-t border-gray-100 dark:border-gray-800 text-center">
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                             {t("login_noAccount", "Non hai ancora un account?")}{" "}
                             <button
                                 type="button"
                                 onClick={onSwitchToRegister}
-                                className="font-bold text-emerald-700 dark:text-emerald-400 hover:underline transition-colors ml-1"
+                                className="font-semibold text-navy dark:text-accent underline underline-offset-4 hover:no-underline transition-colors ml-1"
                             >
                                 {t("login_registerNow", "Registrati ora")}
                             </button>

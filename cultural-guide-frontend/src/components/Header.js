@@ -63,7 +63,7 @@ export function Header({
         setMenuOpen(false);
         action();
     };
-    const menuItem = "flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus-visible:bg-gray-100 dark:focus-visible:bg-gray-700";
+    const menuItem = "flex w-full items-center gap-3 px-4 py-3 text-left text-base text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 -outline-offset-2 focus-visible:bg-gray-100 dark:focus-visible:bg-gray-700";
 
     const hasValidJWT = () => {
         const token = localStorage.getItem("jwt");
@@ -87,7 +87,7 @@ export function Header({
     };
 
     return (
-        <header className="fixed top-0 left-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800 z-50 transition-colors duration-200">
+        <header className="fixed top-0 left-0 w-full bg-navy text-white z-50">
             <div className="max-w-7xl mx-auto flex h-[60px] sm:h-[68px] items-center justify-between gap-2 px-3 sm:px-4">
 
                 <CulturalGuideLogo size="sm" showText showSubtitle onClick={onLogoClick} />
@@ -97,28 +97,23 @@ export function Header({
                     <button
                         type="button"
                         onClick={onSwitchCountry}
-                        className={`hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
-                            activeCountry === "IT"
-                                ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
-                                : "bg-red-50 dark:bg-red-950/60 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80 hover:bg-red-100 dark:hover:bg-red-900/40"
-                        }`}
+                        className="hidden lg:inline-flex items-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm transition-colors hover:bg-white/10"
                         title={t('home_change_destination')}
                     >
-                        <span className="text-sm">{activeCountry === "IT" ? "🇮🇹" : "🇨🇭"}</span>
                         <span>{selectedCity || (activeCountry === "IT" ? t('country_italy') : t('country_switzerland'))}</span>
-                        <span className="underline opacity-75">{t('header_change')}</span>
+                        <span className="underline underline-offset-4">{t('header_change')}</span>
                     </button>
                 )}
 
-                <div className="flex items-center gap-1.5 sm:gap-2.5">
+                <div className="flex items-center gap-2 sm:gap-3">
                     <button
                         type="button"
                         onClick={onToggleTheme}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white/10"
                         title={theme === "dark" ? t('theme_light') : t('theme_dark')}
                         aria-label={theme === "dark" ? t('theme_light') : t('theme_dark')}
                     >
-                        {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-gray-600" />}
+                        {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                     </button>
 
                     {!user ? (
@@ -133,7 +128,7 @@ export function Header({
                                 aria-controls="main-menu"
                                 aria-label={t('menu_label')}
                                 title={t('menu_label')}
-                                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white/10"
                             >
                                 <Menu className="h-5 w-5" />
                             </button>
@@ -150,7 +145,7 @@ export function Header({
                                         </>
                                     )}
                                     <div role="group" aria-label={t('carousel_language')} className="border-y border-gray-200 dark:border-gray-700 py-1">
-                                        <p className="px-4 pt-2 text-xs text-gray-500 dark:text-gray-400">{t('carousel_language')}</p>
+                                        <p className="px-4 pt-2 text-sm text-gray-500 dark:text-gray-400">{t('carousel_language')}</p>
                                         {languages.map(({ code, label }) => (
                                             <button key={code} type="button" lang={code} aria-pressed={activeLang.startsWith(code)} onClick={fromMenu(() => handleLanguageChange(code))} className={`${menuItem} justify-between`}>
                                                 {label}

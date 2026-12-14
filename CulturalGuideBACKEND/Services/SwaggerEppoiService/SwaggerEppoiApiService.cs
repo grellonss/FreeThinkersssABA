@@ -1100,7 +1100,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     T("Rocca Borgesca di Camerino", "Rocca Borgesca (Borgia Fortress)", "Rocca Borgesca (Borgia-Festung)"),
                     T("Monumento rinascimentale", "Renaissance monument", "Renaissance-Denkmal"),
                     $"Piazzale della Rocca, 62032 Camerino (MC), {italy}",
-                    "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino_veduta_04.jpg?width=800",
+                    "https://commons.wikimedia.org/wiki/Special:FilePath/Rocca%20del%20Borgia%20Camerino%20%28MC%29.jpg?width=800",
                     T("Fortezza rinascimentale del 1503 voluta da Cesare Borgia, con giardini pubblici e un belvedere sui Monti Sibillini.",
                       "Renaissance fortress built in 1503 for Cesare Borgia, with public gardens and views of the Sibillini Mountains.",
                       "Renaissance-Festung von 1503, erbaut für Cesare Borgia, mit öffentlichem Park und Blick auf die Sibillinischen Berge."),
@@ -1110,7 +1110,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     T("Palazzo Ducale dei Da Varano", "Ducal Palace of the Da Varano", "Herzogspalast der Da Varano"),
                     T("Patrimonio storico", "Historic heritage", "Historisches Erbe"),
                     $"Piazza Cavour, 62032 Camerino (MC), {italy}",
-                    "https://images.unsplash.com/photo-1548625361-19597282b0f4?w=800&auto=format&fit=crop&q=80",
+                    "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo%20Ducale%20%28Camerino%29%2003.jpg?width=800",
                     T("Sede della signoria dei Da Varano e dell'Università di Camerino (UNICAM), fondata nel 1336, con cortile rinascimentale porticato.",
                       "Seat of the Da Varano dukes and of the University of Camerino (UNICAM), founded in 1336, with a Renaissance arcaded courtyard.",
                       "Sitz der Herzöge Da Varano und der 1336 gegründeten Universität Camerino (UNICAM), mit Renaissance-Arkadenhof."),
@@ -1120,7 +1120,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     T("Orto Botanico Carmela Cortini (UNICAM)", "UNICAM Botanical Garden", "Botanischer Garten der UNICAM"),
                     T("Natura e scienza", "Nature and science", "Natur und Wissenschaft"),
                     $"Viale Pieragostini 1, 62032 Camerino (MC), {italy}",
-                    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&auto=format&fit=crop&q=80",
+                    "https://commons.wikimedia.org/wiki/Special:FilePath/Camerino%20-%20da%20sotto%20l%27orto%20botanico.jpg?width=800",
                     T("Fondato nel 1828 sotto le mura ducali, conserva oltre 1000 specie dell'Appennino centrale ed è gestito dall'Università di Camerino.",
                       "Founded in 1828 below the ducal walls, it holds over 1,000 species from the central Apennines and is run by the University of Camerino.",
                       "1828 unterhalb der Herzogsmauern gegründet, mit über 1000 Arten aus dem zentralen Apennin, betrieben von der Universität Camerino."),
@@ -1172,7 +1172,9 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     T($"Sentieri dei Monti Sibillini vicino a {cleanCity}", $"Sibillini nature trails near {cleanCity}", $"Wanderwege der Sibillinischen Berge bei {cleanCity}"),
                     T("Natura e colline", "Nature and hills", "Natur und Hügel"),
                     $"{cleanCity} ({city.ProvinceOrCanton}), {italy}",
-                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80",
+                    cleanCity.Equals("Camerino", StringComparison.OrdinalIgnoreCase)
+                        ? "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo%20Ducale%20%28Camerino%29%2005%20%28panorama%29.jpg?width=800"
+                        : "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80",
                     T("Percorsi nella natura tra le colline marchigiane e le vette dell'Appennino.",
                       "Nature trails through the rolling Marche hills with views of the Apennine peaks.",
                       "Naturwege durch die Hügel der Marken mit Blick auf die Gipfel des Apennins."),
@@ -1207,6 +1209,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                             existing.Title = c.EntityName ?? existing.Title;
                             existing.Description = c.Description ?? c.BadgeText;
                             existing.Address = c.Address ?? existing.Address;
+                            existing.PrimaryImage = c.ImagePath ?? existing.PrimaryImage;
                             existing.JsonPayload = payload;
                             savedCount++;
                         }
