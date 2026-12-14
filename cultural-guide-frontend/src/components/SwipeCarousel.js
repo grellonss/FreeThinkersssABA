@@ -29,7 +29,6 @@ import { fetchRecreationAndFun } from "../services/RecreationAndFunService";
 import { fetchServices } from "../services/ServicesService";
 import { fetchSleep } from "../services/SleepService";
 import { fetchTypicalProducts } from "../services/TypicalProductsService";
-import { LoadingSpinner } from "./ui_components/Loading";
 import { countryTheme } from "../theme";
 import { slidesFor } from "../utils/slidesFor";
 import { mapCategoriesToEndpoints } from "../services/PoiToEnpointMapper";
@@ -63,6 +62,27 @@ const PrevArrow = ({ onClick, isItalian }) => (
     >
         <ChevronLeft className="w-6 h-6" />
     </button>
+);
+
+// Classi condivise tra card vera e segnaposto: stessa altezza, così la pagina non salta quando arrivano i dati
+const CARD = "flex h-full w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm";
+const CARD_IMAGE = "relative aspect-[4/3] overflow-hidden bg-gray-200 dark:bg-gray-800";
+const CARD_TITLE = "line-clamp-2 min-h-[2.75em] text-lg font-semibold leading-snug text-gray-900 dark:text-white";
+const CARD_TEXT = "mt-2 line-clamp-3 min-h-[4.5em] text-sm leading-normal text-gray-600 dark:text-gray-300";
+const CARD_INFO = "mt-auto space-y-1.5 pt-4 text-sm text-gray-500 dark:text-gray-400";
+const CARD_BUTTON = "mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors";
+const PLACEHOLDER = "bg-gray-200 dark:bg-gray-800";
+
+const CardSkeleton = () => (
+    <div className={`${CARD} animate-pulse motion-reduce:animate-none`} aria-hidden="true">
+        <div className={CARD_IMAGE} />
+        <div className="flex flex-1 flex-col p-5">
+            <div className={CARD_TITLE}><div className={`h-[1em] w-3/4 rounded ${PLACEHOLDER}`} /></div>
+            <div className={CARD_TEXT}><div className={`h-[1em] w-full rounded ${PLACEHOLDER}`} /></div>
+            <div className={CARD_INFO}>&nbsp;</div>
+            <div className={`${CARD_BUTTON} ${PLACEHOLDER}`}>&nbsp;</div>
+        </div>
+    </div>
 );
 
 const ALL_CATEGORIES = [
@@ -108,7 +128,7 @@ export function SwipeCarousel({
     const { t, i18n } = useTranslation();
     const effectiveLang = currentLanguage || i18n.language || "it";
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -169,7 +189,7 @@ export function SwipeCarousel({
 
     // Le card si contano sullo spazio del carosello, non sulla finestra: con monitor esterno, zoom o Teams i due valori divergono
     const [carousel, setCarousel] = useState(null);
-    const [carouselWidth, setCarouselWidth] = useState(0);
+    const [carouselWidth, setCarouselWidth] = useState(window.innerWidth); // stima per il primo fotogramma, poi misura reale
     useEffect(() => {
         if (!carousel) return undefined;
         const observer = new ResizeObserver(([entry]) => setCarouselWidth(entry.contentRect.width));
@@ -458,12 +478,6 @@ export function SwipeCarousel({
                     </div>
                 </header>
 
-                {loading && (
-                    <div className="py-20 text-center">
-                        <LoadingSpinner size="lg" />
-                    </div>
-                )}
-
                 {error && !loading && (
                     <p className="mx-4 my-6 rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-5 text-center text-sm text-red-800 dark:text-red-200 sm:mx-auto sm:max-w-3xl">
                         {error}
@@ -471,10 +485,10 @@ export function SwipeCarousel({
                 )}
 
                 {/* CAROSELLO */}
-                {!loading && !error && fetchedCardList.length > 0 && (
-                    <div className="relative mt-4 mb-10">
+                {!error && (loading || fetchedCardList.length > 0) && (
+                    <div className="relative mt-4 mb-10" aria-busy={loading}>
                         <p className="mx-auto max-w-6xl px-4 text-right text-xs font-medium text-gray-500 dark:text-gray-400 sm:px-6" aria-live="polite">
-                            {currentSlide + 1} / {fetchedCardList.length}
+                            {loading ? <span className="sr-only">{t("loadingSpinner_loading")}</span> : `${currentSlide + 1} / ${fetchedCardList.length}`}&nbsp;
                         </p>
                         <style>
                             {`
@@ -490,11 +504,18 @@ export function SwipeCarousel({
                             `}
                         </style>
                         <div ref={setCarousel} className="carousel-full-width relative mx-auto w-full max-w-7xl sm:px-4 md:px-8">
+                            {loading ? (
+                                <div className={`flex py-4 ${isSingle ? "px-8" : ""}`}>
+                                    {Array.from({ length: slidesToShow }, (_, i) => (
+                                        <div key={i} className="flex flex-1 justify-center px-2"><CardSkeleton /></div>
+                                    ))}
+                                </div>
+                            ) : (
                             <Slider {...settings}>
                                 {fetchedCardList.map((card) => (
                                     <div key={card.id} className="flex h-full w-full justify-center outline-none">
-                                        <article className="flex h-full w-full max-w-[420px] flex-col overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
-                                            <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-gray-800">
+                                        <article className={CARD}>
+                                            <div className={CARD_IMAGE}>
                                                 <img
                                                     alt=""
                                                     src={card.image}
@@ -507,9 +528,9 @@ export function SwipeCarousel({
                                                 </span>
                                             </div>
                                             <div className="flex flex-1 flex-col p-5">
-                                                <h2 className="line-clamp-2 text-lg font-semibold leading-snug text-gray-900 dark:text-white">{card.title}</h2>
-                                                <p className="mt-2 line-clamp-3 text-sm text-gray-600 dark:text-gray-300">{card.description || t("details_noDescription")}</p>
-                                                <div className="mt-auto space-y-1.5 pt-4 text-sm text-gray-500 dark:text-gray-400">
+                                                <h2 className={CARD_TITLE}>{card.title}</h2>
+                                                <p className={CARD_TEXT}>{card.description || t("details_noDescription")}</p>
+                                                <div className={CARD_INFO}>
                                                     {card.location && (
                                                         <p className="flex items-center gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 ${theme.text}`} /><span className="truncate">{card.location}</span></p>
                                                     )}
@@ -520,7 +541,7 @@ export function SwipeCarousel({
                                                 <button
                                                     type="button"
                                                     onClick={() => handleViewDetails(card)}
-                                                    className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${theme.solid}`}
+                                                    className={`${CARD_BUTTON} ${theme.solid}`}
                                                 >
                                                     {t("carousel_view_details")}
                                                     <ChevronRight className="h-4 w-4" />
@@ -530,6 +551,7 @@ export function SwipeCarousel({
                                     </div>
                                 ))}
                             </Slider>
+                            )}
                         </div>
                     </div>
                 )}
