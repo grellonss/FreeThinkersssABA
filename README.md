@@ -1,123 +1,134 @@
-# 🇨🇭 Guida Culturale Svizzera (Swiss Cultural Guide)
+# Cultural Guide: Camerino
 
-Applicazione web full-stack per la scoperta del patrimonio culturale, storico, paesaggistico ed enogastronomico della **Svizzera (Confederazione Elvetica)** attraverso l'integrazione con **API svizzere aperte e 100% gratuite**, senza chiavi a pagamento.
+A web app for international students who arrive in **Camerino (Italy)** to study at **UNICAM, the University of Camerino**. It puts the first steps in the right order, explains local transport, shows university announcements and suggests places to visit and eat.
 
-L'architettura include un **backend in .NET 9 (C#)** con persistenza SQLite e un **frontend in React (TailwindCSS, Leaflet & Lucide Icons)** con supporto multilingua (Italiano, Tedesco, Inglese).
-
----
-
-## 🏔️ Nuove API Svizzere Gratuite Integrate
-
-La piattaforma è stata completamente reingegnerizzata per operare sul territorio elvetico (26 cantoni):
-
-1. **GeoAdmin API (`api3.geo.admin.ch`) - Ufficio Federale di Topografia (Swisstopo)**
-   - **Ricerca Comuni in tempo reale (`origins=gg25`)**: Ritorna qualsiasi comune svizzero ufficiale (BFS ID, cantone, coordinate e confini).
-   - **Inventario PBC / KGS (`layer=ch.babs.kulturgueter`)**: Protezione beni culturali svizzeri di importanza nazionale e regionale (classe A e B), con indirizzi, classificazioni, link e fotografie ufficiali della Confederazione.
-2. **Wikipedia & Wikimedia Commons Geosearch (`*.wikipedia.org`)**
-   - Ricerca geospaziale di musei, monumenti, vette alpine, laghi e castelli in base alle coordinate del comune svizzero selezionato.
-   - Fornisce estratti storici dettagliati e immagini ad alta risoluzione in italiano, tedesco e inglese.
-3. **Database Locale SQLite e Caching**
-   - Memorizza i punti di interesse e i profili di preferenza degli utenti (`ProfileVector`), consentendo al chatbot AI con Google Gemini di avere il contesto completo della destinazione per fornire consigli personalizzati.
+The app is available in Italian, English and German. It has a **.NET** backend with SQLite and a **React** frontend.
 
 ---
 
-## 🏛️ Struttura del Progetto
+## Features
 
-```bash
-CulturalGuide/
-├─ CulturalGuideBACKEND/            # Backend Web API .NET 9
-│  ├─ Controllers/                 # SwaggerController (EppoiApiController), ChatbotController, AuthController
-│  ├─ Services/                    # SwissCulturalApiService, GeminiService, ChatContextService
-│  ├─ Models/                      # Municipality, CardItem, CardItemDetail, ProfileVector, User
-│  ├─ DTO/                         # DTO per comuni, schede unificate, categorie e dettagli
-│  ├─ Data/                        # AppDbContext (Entity Framework Core SQLite)
-│  └─ Program.cs                   # Configurazione middleware, CORS, JWT e DB startup
-├─ cultural-guide-frontend/        # Frontend React
-│  ├─ src/
-│  │  ├─ components/              # InterestSelection, SwipeCarousel, MapView, Chatbot, Start, Header
-│  │  ├─ services/                # Servizi per categorie svizzere e client unificato (apiUtils.js)
-│  │  ├─ locales/                 # Traduzioni (it.json, de.json, en.json)
-│  │  └─ App.js                   # Navigazione e gestione viste
-│  └─ package.json
+- **Arrival checklist**: tax code, courses, visa, housing, enrolment, residence permit, bus pass and canteen, in order. A step that depends on another one says so, and students tick what they have done.
+- **Transport guide**: how to reach Camerino, how to activate the free UNICAMMOBILITÀ bus pass, and links to the official timetables.
+- **University announcements**: the university referee publishes and deletes news from inside the app, and students see it on their home screen.
+- **Things to do**: places chosen from the student's interests, as cards and on a map. Each place shows its source and, where available, photos with credits, opening hours, contacts and directions.
+- **Assistant**: a chat that answers questions about Camerino using the same verified places. It works without an API key, with predefined answers, and can use Google Gemini.
+- **Light and dark theme**, usable on phone and desktop.
+
+---
+
+## Where the data comes from
+
+The 80 places in Camerino are stored in `CulturalGuideBACKEND/Data/places.json`. Each one has texts in three languages and a link to its source. They were last checked on 14 December 2026.
+
+| Source | Used for |
+| --- | --- |
+| OpenStreetMap | Restaurants, shops, places to stay, map and positions |
+| Municipality of Camerino (tourism website) | Monuments, museums, routes and events |
+| Wikipedia and Wikimedia Commons | Descriptions and photos, with author and licence |
+| UNICAM, museums and local organisations | Their own venues |
+
+The checklist and the transport guide are in `cultural-guide-frontend/src/data/`. They are based on interviews with students and on official pages, which are linked in the app. Rules and opening hours can change, so always check the official source.
+
+---
+
+## Project structure
+
+```text
+├─ CulturalGuideBACKEND/             # .NET Web API
+│  ├─ Controllers/                  # Login, announcements, places, assistant
+│  ├─ Services/                     # Places, assistant, email
+│  ├─ Models/  DTO/                 # Database entities and API objects
+│  ├─ Data/                         # Database context and places.json
+│  ├─ CulturalGuideBACKEND.Tests/   # Backend tests
+│  └─ Program.cs                    # Configuration and startup
+├─ cultural-guide-frontend/          # React app
+│  └─ src/
+│     ├─ components/                # Screens and interface elements
+│     ├─ data/                      # Checklist, transport and university data
+│     ├─ services/                  # Calls to the backend
+│     ├─ locales/                   # Translations (it, en, de)
+│     └─ App.js                     # Navigation between screens
 └─ README.md
 ```
 
 ---
 
-## 🚀 Avvio dell'Applicazione
+## Getting started
 
-### 1. Avvio del Backend (.NET 9)
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and [Node.js](https://nodejs.org) with npm. Run the backend and the frontend in two separate terminals, both starting from the project folder.
+
+### 1. Start the backend
 
 ```bash
 cd CulturalGuideBACKEND
-
-# Ripristino pacchetti e build
-dotnet restore
-dotnet build
-
-# Avvio del server API (su http://localhost:5203)
 dotnet run
 ```
 
-Al primo avvio, il servizio di warmup popola automaticamente il database SQLite con i principali comuni elvetici (Lugano, Zurigo, Berna, Ginevra, Lucerna, Bellinzona, Zermatt, ecc.) e precarica le schede culturali.
+The API runs on `http://localhost:5203`. The first start creates the SQLite database and the demo accounts. The list of endpoints is at `http://localhost:5203/swagger`.
 
-### 2. Avvio del Frontend (React)
+### 2. Start the frontend
 
 ```bash
 cd cultural-guide-frontend
-
-# Installazione dipendenze
 npm install
-
-# Avvio del server di sviluppo (su http://localhost:3000)
-npm run dev
-# oppure
 npm start
 ```
 
-Il dev server inoltra tutte le chiamate `/api` al backend (`src/setupProxy.js`), quindi il frontend non contiene indirizzi del backend.
+The app opens on `http://localhost:3000`. The development server forwards every `/api` call to the backend (`src/setupProxy.js`), so the frontend contains no backend address.
 
-### 3. Provarla dal telefono
+### 3. Demo accounts (development only)
 
-1. Telefono e Mac devono essere sulla stessa rete Wi-Fi.
-2. Avvia backend e frontend come sopra.
-3. Nel terminale del frontend, `npm start` stampa una riga `On Your Network: http://192.168.x.x:3000`: apri quell'indirizzo dal browser del telefono.
-
-Il backend resta in ascolto solo sul Mac: è il dev server a inoltrargli le richieste.
-
-### 4. Chiave Gemini per l'assistente (facoltativa)
-
-Senza chiave l'assistente funziona lo stesso, con risposte predefinite. Per usare Gemini la chiave va impostata **solo sul proprio computer**, mai in `appsettings.json`:
-
-```bash
-dotnet user-secrets set "Gemini:ApiKey" "LA-TUA-CHIAVE" --project CulturalGuideBACKEND
-```
-
-In alternativa, come variabile d'ambiente (doppio trattino basso):
-
-```bash
-export Gemini__ApiKey="LA-TUA-CHIAVE"
-```
-
-Entrambe sostituiscono il valore segnaposto `Gemini:ApiKey` di `appsettings.json`. Dopo averla impostata riavvia il backend. Per tornare alle risposte predefinite: `dotnet user-secrets remove "Gemini:ApiKey" --project CulturalGuideBACKEND`.
-
-### 5. Account di prova (solo in sviluppo)
-
-| Account | Email | Password | Cosa può fare |
+| Account | Email | Password | What it can do |
 | --- | --- | --- | --- |
-| Studente | `test@example.com` | `Password123` | Usa l'app |
-| Referente universitario | `referee@example.com` | `Password123` | Pubblica ed elimina gli annunci per Camerino e Olten |
+| Student | `test@example.com` | `Password123` | Use the app |
+| University referee | `referee@example.com` | `Password123` | Publish and delete announcements |
 
-I referenti si configurano per destinazione nella sezione `Referees` di `appsettings*.json` (in `appsettings.Development.json` c'è quello di prova).
+Referees are listed by destination in the `Referees` section of `appsettings.json`. The demo referee is in `appsettings.Development.json`.
+
+Use these accounts to try the app: email sending is not configured in this repository, so sign-up and password recovery do not work out of the box.
+
+### 4. Try it on your phone
+
+1. Connect the phone and the computer to the same Wi-Fi network.
+2. Start the backend and the frontend as above.
+3. `npm start` prints a line like `On Your Network: http://192.168.x.x:3000`. Open that address on the phone.
+
+The backend listens only on the computer: the development server forwards the requests to it.
+
+### 5. Gemini key for the assistant (optional)
+
+Set the key **only on your own computer**, never in `appsettings.json`:
+
+```bash
+dotnet user-secrets set "Gemini:ApiKey" "YOUR-KEY" --project CulturalGuideBACKEND
+```
+
+Or use an environment variable, with a double underscore:
+
+```bash
+export Gemini__ApiKey="YOUR-KEY"
+```
+
+Restart the backend after setting it. To go back to the predefined answers:
+
+```bash
+dotnet user-secrets remove "Gemini:ApiKey" --project CulturalGuideBACKEND
+```
 
 ---
 
-## 🗺️ Funzionalità Chiave
+## Tests
 
-- **Selezione Destinazione Svizzera**: Ricerca intelligente di qualsiasi comune dei 26 cantoni elvetici o selezione rapida tra le città principali con badge cantonale (es. *Lugano (TI)*, *Zürich (ZH)*, *Bern (BE)*).
-- **Disponibilità e Preferenze**: Definizione data/ora e selezione degli interessi tra Arte & Musei, Enogastronomia & Grotti, Natura & Vette Alpine, Sentieri & Itinerari, Cioccolato & Prodotti Tipici, Hotel & Chalet.
-- **Swipe Carousel Interattivo**: Navigazione a scorrimento tra le schede culturali svizzere con fotografie, distanze, orari e vista dettagliata.
-- **Mappa Interattiva Leaflet**: Visualizzazione geografica dei marker su mappa OpenStreetMap centrata automaticamente sulla Svizzera e sulle coordinate del comune scelto.
-- **Assistente AI Chatbot**: Assistente virtuale basato su Gemini che risponde in lingua naturale con consigli culturali contestualizzati sui luoghi e sui monumenti della destinazione svizzera selezionata.
+From the project folder, backend:
 
----
+```bash
+dotnet test CulturalGuideBACKEND/CulturalGuideBACKEND.Tests
+```
+
+Frontend:
+
+```bash
+cd cultural-guide-frontend
+npm test
+```
