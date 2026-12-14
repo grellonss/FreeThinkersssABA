@@ -407,5 +407,9 @@
   "arrival_untick_warning": "Togliendo questa spunta si tolgono anche: {{steps}}.",
   "arrival_untick_confirm": "Togli la spunta",
   "arrival_untick_cancel": "Annulla",
-  "arrival_time": "Tempo stimato"
+  "arrival_time": "Tempo stimato",
+  "arrival_next_title": "Hai finito i primi passi. Tieni d'occhio:",
+  "arrival_next_announcements": "Annunci dell'università",
+  "arrival_next_transport": "Trasporti",
+  "arrival_next_events": "Eventi"
 }

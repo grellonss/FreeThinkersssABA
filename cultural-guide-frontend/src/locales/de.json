@@ -405,5 +405,9 @@
   "arrival_untick_warning": "Damit werden auch diese Schritte wieder offen: {{steps}}.",
   "arrival_untick_confirm": "Haken entfernen",
   "arrival_untick_cancel": "Abbrechen",
-  "arrival_time": "Geschätzte Dauer"
+  "arrival_time": "Geschätzte Dauer",
+  "arrival_next_title": "Alles eingerichtet. Behalte im Blick:",
+  "arrival_next_announcements": "Mitteilungen der Universität",
+  "arrival_next_transport": "Verkehr",
+  "arrival_next_events": "Events"
 }

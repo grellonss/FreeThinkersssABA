@@ -406,5 +406,9 @@
   "arrival_untick_warning": "Unticking this step also unticks: {{steps}}.",
   "arrival_untick_confirm": "Untick",
   "arrival_untick_cancel": "Cancel",
-  "arrival_time": "Estimated time"
+  "arrival_time": "Estimated time",
+  "arrival_next_title": "You're set up. Keep an eye on:",
+  "arrival_next_announcements": "University announcements",
+  "arrival_next_transport": "Transport",
+  "arrival_next_events": "Events"
 }

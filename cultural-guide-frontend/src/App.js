@@ -219,6 +219,7 @@ function App() {
                         activeCountry={activeCountry}
                         onBack={backHome}
                         onOpenTransport={() => setCurrentView(AuthView.TRANSPORT)}
+                        onOpenEvents={() => setCurrentView(AuthView.SWIPECAROUSEL)}
                         onOpenChat={openChat}
                     />
                 )}

@@ -7,7 +7,7 @@ import { cleanMunicipalityName } from "../services/apiUtils";
 
 const PHASES = ["before", "first", "later"];
 
-export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenChat }) {
+export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenEvents, onOpenChat }) {
     const { t, i18n } = useTranslation();
     const theme = countryTheme(activeCountry);
     const cityName = cleanMunicipalityName(city);
@@ -73,6 +73,7 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                     {PHASES.map((phase) => {
                         const steps = guide.steps.filter((s) => s.phase === phase);
                         if (!steps.length) return null;
+                        const isSetUp = phase === "first" && steps.every((s) => done.includes(s.id));
                         return (
                             <section key={phase} className="mt-8">
                                 <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
@@ -187,6 +188,23 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                                         );
                                     })}
                                 </ol>
+                                {isSetUp && (
+                                    <div role="status" className={`mt-6 rounded-2xl border p-5 ${theme.soft} ${theme.border}`}>
+                                        <p className="text-lg font-semibold">{t("arrival_next_title")}</p>
+                                        <div className="mt-3 flex flex-wrap gap-2">
+                                            {[
+                                                ["arrival_next_announcements", onBack],
+                                                ["arrival_next_transport", onOpenTransport],
+                                                ["arrival_next_events", onOpenEvents],
+                                            ].map(([label, open]) => (
+                                                <button key={label} type="button" onClick={open} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${theme.solid}`}>
+                                                    {t(label)}
+                                                    <ArrowRight className="h-4 w-4" />
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </section>
                         );
                     })}
