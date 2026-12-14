@@ -5,17 +5,6 @@ import { countryTheme } from "../theme";
 
 const DESTINATIONS = [
     {
-        country: "CH",
-        city: "Olten",
-        name: "country_switzerland",
-        tag: "country_switzerland_tag",
-        desc: "country_switzerland_desc",
-        dest: "country_ch_dest",
-        community: "country_ch_community",
-        assets: "country_ch_assets",
-        alt: "Alte Holzbrücke, Olten",
-    },
-    {
         country: "IT",
         city: "Camerino",
         name: "country_italy",
@@ -25,6 +14,18 @@ const DESTINATIONS = [
         community: "country_it_community",
         assets: "country_it_assets",
         alt: "Camerino",
+    },
+    {
+        country: "CH",
+        city: "Olten",
+        name: "country_switzerland",
+        tag: "country_switzerland_tag",
+        desc: "country_switzerland_desc",
+        dest: "country_ch_dest",
+        community: "country_ch_community",
+        assets: "country_ch_assets",
+        alt: "Alte Holzbrücke, Olten",
+        comingSoon: true,
     },
 ];
 
@@ -50,33 +51,41 @@ export function CountrySelection({ onSelectCountry, onBack }) {
                 {DESTINATIONS.map((d) => {
                     const theme = countryTheme(d.country);
                     return (
-                        <button
-                            key={d.country}
-                            type="button"
-                            onClick={() => onSelectCountry(d.country, d.city)}
-                            className={`group flex flex-col overflow-hidden rounded-3xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-4 ${theme.hoverBorder} ${theme.ring}`}
-                        >
-                            <div className="relative h-40 w-full overflow-hidden sm:h-56">
-                                <img src={theme.image} alt={d.alt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                                <div className="absolute bottom-3 left-4 right-4 text-white">
-                                    <p className="text-sm font-medium text-white/85">{theme.flag} {theme.label}</p>
-                                    <h2 className="text-2xl font-bold">{t(d.name)}</h2>
-                                </div>
-                            </div>
-                            <div className="flex flex-1 flex-col p-5">
-                                <p className="text-[15px] text-gray-600 dark:text-gray-300">{t(d.desc)}</p>
-                                <ul className="mt-4 mb-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                                    <li className="flex gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_dest_label")}:</strong> {t(d.dest)}</span></li>
-                                    <li className="flex gap-2"><GraduationCap className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_uni_label")}:</strong> {t(d.community)}</span></li>
-                                    <li className="flex gap-2"><Sparkles className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_assets_label")}:</strong> {t(d.assets)}</span></li>
-                                </ul>
-                                <span className={`mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}>
-                                    {t(d.country === "IT" ? "country_italy_btn" : "country_switzerland_btn")}
-                                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        <div key={d.country} className="relative flex">
+                            {d.comingSoon && (
+                                <span className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-xl bg-gray-900 dark:bg-white px-5 py-3 text-base font-semibold text-white dark:text-gray-900 shadow-lg">
+                                    {t("country_coming_soon")}
                                 </span>
-                            </div>
-                        </button>
+                            )}
+                            <button
+                                type="button"
+                                disabled={d.comingSoon}
+                                aria-disabled={d.comingSoon}
+                                onClick={() => onSelectCountry(d.country, d.city)}
+                                className={`group flex w-full flex-col overflow-hidden disabled:pointer-events-none disabled:select-none disabled:blur-sm rounded-3xl border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-left shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-4 ${theme.hoverBorder} ${theme.ring}`}
+                            >
+                                <div className="relative h-40 w-full overflow-hidden sm:h-56">
+                                    <img src={theme.image} alt={d.alt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                                    <div className="absolute bottom-3 left-4 right-4 text-white">
+                                        <p className="text-sm font-medium text-white/85">{theme.flag} {theme.label}</p>
+                                        <h2 className="text-2xl font-bold">{t(d.name)}</h2>
+                                    </div>
+                                </div>
+                                <div className="flex flex-1 flex-col p-5">
+                                    <p className="text-[15px] text-gray-600 dark:text-gray-300">{t(d.desc)}</p>
+                                    <ul className="mt-4 mb-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                                        <li className="flex gap-2"><MapPin className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_dest_label")}:</strong> {t(d.dest)}</span></li>
+                                        <li className="flex gap-2"><GraduationCap className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_uni_label")}:</strong> {t(d.community)}</span></li>
+                                        <li className="flex gap-2"><Sparkles className={`h-4 w-4 flex-shrink-0 mt-0.5 ${theme.text}`} /><span><strong>{t("country_assets_label")}:</strong> {t(d.assets)}</span></li>
+                                    </ul>
+                                    <span className={`mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${theme.solid}`}>
+                                        {t(d.country === "IT" ? "country_italy_btn" : "country_switzerland_btn")}
+                                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                    </span>
+                                </div>
+                            </button>
+                        </div>
                     );
                 })}
             </div>

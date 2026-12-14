@@ -399,5 +399,6 @@
   "carousel_error_server": "Cannot reach the server. Check that the backend and frontend are running (restart them after an update) and try again.",
   "menu_label": "Menu",
   "menu_edit_preferences": "Edit preferences",
-  "menu_logout": "Log out"
+  "menu_logout": "Log out",
+  "country_coming_soon": "Coming soon"
 }

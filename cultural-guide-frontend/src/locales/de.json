@@ -398,5 +398,6 @@
   "carousel_error_server": "Der Server ist nicht erreichbar. Prüfe, ob Backend und Frontend laufen (nach einem Update neu starten), und versuche es erneut.",
   "menu_label": "Menü",
   "menu_edit_preferences": "Einstellungen bearbeiten",
-  "menu_logout": "Abmelden"
+  "menu_logout": "Abmelden",
+  "country_coming_soon": "Demnächst verfügbar"
 }

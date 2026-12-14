@@ -400,5 +400,6 @@
   "carousel_error_server": "Non riesco a contattare il server. Controlla che backend e frontend siano avviati (dopo un aggiornamento vanno riavviati) e riprova.",
   "menu_label": "Menu",
   "menu_edit_preferences": "Modifica preferenze",
-  "menu_logout": "Esci"
+  "menu_logout": "Esci",
+  "country_coming_soon": "In arrivo"
 }
