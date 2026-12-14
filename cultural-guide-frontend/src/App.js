@@ -82,7 +82,10 @@ function App() {
         setPreferences(profile.preferences);
         setCurrentView(startView(profile));
     };
-    const goToStart = () => openProfile(readProfile());
+    const goToStart = () => {
+        openProfile(readProfile());
+        window.scrollTo(0, 0); // se si è già sulla home currentView non cambia
+    };
 
     const enter = async (nextUser) => {
         localStorage.setItem("user_email", nextUser.email);
