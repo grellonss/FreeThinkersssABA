@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Info, Lock, MessageSquare, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, ExternalLink, Info, Lock, MessageSquare, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { countryTheme } from "../theme";
 import { getArrivalGuide, loadDone, saveDone, toggleStep } from "../data/arrival";
@@ -115,6 +115,13 @@ export function Arrival({ city, activeCountry, onBack, onOpenTransport, onOpenCh
                                                         <span className={`block text-lg font-semibold ${isLocked || isDone ? "text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-white"} ${isDone ? "line-through" : ""}`}>
                                                             {guide.steps.indexOf(step) + 1}. {step.title}
                                                         </span>
+                                                        {step.time && (
+                                                            <span className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 px-2 py-1 text-sm text-gray-700 dark:text-gray-200">
+                                                                <Clock className="h-4 w-4" aria-hidden="true" />
+                                                                <span className="sr-only">{t("arrival_time")}:</span>
+                                                                {step.time}
+                                                            </span>
+                                                        )}
                                                         {isLocked && (
                                                             <span className="mt-2 flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-sm font-semibold text-amber-900 dark:text-amber-200">
                                                                 <TriangleAlert className="h-4 w-4 flex-shrink-0" />

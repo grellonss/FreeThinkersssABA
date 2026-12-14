@@ -405,5 +405,6 @@
   "arrival_start_here": "Start here",
   "arrival_untick_warning": "Unticking this step also unticks: {{steps}}.",
   "arrival_untick_confirm": "Untick",
-  "arrival_untick_cancel": "Cancel"
+  "arrival_untick_cancel": "Cancel",
+  "arrival_time": "Estimated time"
 }

@@ -404,5 +404,6 @@
   "arrival_start_here": "Hier anfangen",
   "arrival_untick_warning": "Damit werden auch diese Schritte wieder offen: {{steps}}.",
   "arrival_untick_confirm": "Haken entfernen",
-  "arrival_untick_cancel": "Abbrechen"
+  "arrival_untick_cancel": "Abbrechen",
+  "arrival_time": "Geschätzte Dauer"
 }

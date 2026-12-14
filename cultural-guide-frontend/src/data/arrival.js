@@ -139,6 +139,31 @@ const OLTEN_TEXT = {
     },
 };
 
+// Tempi stimati, DA COMPILARE dal team: quanto ci vuole e dopo quanto arriva il risultato, es. "30 min · result in 2 weeks".
+// Finché sono vuoti non viene mostrato nulla. Non inserire stime non verificate.
+const TIMES = {
+    camerino: {
+        codice: { it: "", en: "", de: "" },
+        courses: { it: "", en: "", de: "" },
+        visa: { it: "", en: "", de: "" },
+        housing: { it: "", en: "", de: "" },
+        health: { it: "", en: "", de: "" },
+        enrol: { it: "", en: "", de: "" },
+        permit: { it: "", en: "", de: "" },
+        bus: { it: "", en: "", de: "" },
+        canteen: { it: "", en: "", de: "" },
+        sports: { it: "", en: "", de: "" },
+    },
+    olten: {
+        courses: { it: "", en: "", de: "" },
+        visa: { it: "", en: "", de: "" },
+        housing: { it: "", en: "", de: "" },
+        register: { it: "", en: "", de: "" },
+        insurance: { it: "", en: "", de: "" },
+        transport: { it: "", en: "", de: "" },
+    },
+};
+
 const GUIDES = {
     camerino: { steps: CAMERINO_STEPS, text: CAMERINO_TEXT, verified: "2026-11", validated: false, draft: false },
     olten: { steps: OLTEN_STEPS, text: OLTEN_TEXT, verified: "2026-11", validated: false, draft: true },
@@ -146,11 +171,13 @@ const GUIDES = {
 
 // Restituisce la checklist per città e lingua, oppure null se la città non è coperta.
 export function getArrivalGuide(city, lang) {
-    const guide = GUIDES[(city || "").trim().toLowerCase()];
+    const cityKey = (city || "").trim().toLowerCase();
+    const guide = GUIDES[cityKey];
     if (!guide) return null;
-    const text = guide.text[(lang || "it").slice(0, 2)] || guide.text.it;
+    const langKey = guide.text[(lang || "it").slice(0, 2)] ? (lang || "it").slice(0, 2) : "it";
+    const text = guide.text[langKey];
     return {
-        steps: guide.steps.map((s) => ({ ...s, ...text.steps[s.id] })),
+        steps: guide.steps.map((s) => ({ ...s, ...text.steps[s.id], time: TIMES[cityKey][s.id][langKey] })),
         tips: text.tips,
         verified: guide.verified,
         validated: guide.validated,

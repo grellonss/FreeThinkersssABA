@@ -42,3 +42,14 @@ test("i dati salvati senza prerequisiti vengono scartati", () => {
     expect(loadDone("Camerino")).toEqual(["housing"]);
     expect(loadDone("Urbino")).toEqual([]);
 });
+
+test("ogni passo ha un tempo in tutte le lingue, oppure in nessuna", () => {
+    for (const city of ["Camerino", "Olten"]) {
+        const times = ["it", "en", "de"].map((lang) => getArrivalGuide(city, lang).steps.map((s) => s.time));
+        times.flat().forEach((time) => expect(typeof time).toBe("string"));
+        times[0].forEach((time, i) => {
+            expect(Boolean(times[1][i])).toBe(Boolean(time));
+            expect(Boolean(times[2][i])).toBe(Boolean(time));
+        });
+    }
+});

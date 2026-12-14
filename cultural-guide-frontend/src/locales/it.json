@@ -406,5 +406,6 @@
   "arrival_start_here": "Inizia da qui",
   "arrival_untick_warning": "Togliendo questa spunta si tolgono anche: {{steps}}.",
   "arrival_untick_confirm": "Togli la spunta",
-  "arrival_untick_cancel": "Annulla"
+  "arrival_untick_cancel": "Annulla",
+  "arrival_time": "Tempo stimato"
 }
