@@ -88,21 +88,23 @@ function App() {
         window.scrollTo(0, 0); // se si è già sulla home currentView non cambia
     };
 
-    const enter = async (nextUser) => {
+    // Dopo un accesso si passa sempre dalla scelta della destinazione; ricaricando la pagina si riprende da dove si era
+    const enter = async (nextUser, resumed = false) => {
         localStorage.setItem("user_email", nextUser.email);
         const profile = await loadProfile(nextUser.email);
         setUser(nextUser);
         openProfile(profile);
+        if (!resumed) setCurrentView(AuthView.COUNTRY_SELECT);
     };
 
-    const handleLogin = (email) => enter({ email, name: email.split("@")[0], emailVerified: true });
+    const handleLogin = (email, resumed) => enter({ email, name: email.split("@")[0], emailVerified: true }, resumed);
 
     const handleRegister = (email, name) => enter({ email, name: name || email.split("@")[0], emailVerified: false });
 
     // Già collegato: riprende la sessione salvata
     useEffect(() => {
         const savedEmail = localStorage.getItem("user_email");
-        if (localStorage.getItem("jwt") && savedEmail) handleLogin(savedEmail);
+        if (localStorage.getItem("jwt") && savedEmail) handleLogin(savedEmail, true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
