@@ -39,11 +39,13 @@ export const fetchCategoryCards = async (endpoint, municipality, language = "it"
         // Solo quello che dice il server: ciò che manca resta vuoto, niente testi o foto di riempimento
         return items.map((item) => ({
             id: item.entityId,
+            category: endpoint,
             type: item.badgeText || endpoint.replace(/-/g, ""),
             title: item.entityName,
             description: item.description,
             notice: item.notice,
             images: item.images?.length ? item.images : item.imagePath ? [{ url: item.imagePath }] : [],
+            genericImage: item.genericImage,
             location: item.address,
             openingHours: item.openingHours,
             phone: item.phone,

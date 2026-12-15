@@ -406,7 +406,7 @@
   "arrival_next_announcements": "University announcements",
   "arrival_next_transport": "Transport",
   "arrival_next_events": "Events",
-  "photo_none": "No photo available",
+  "photo_generic": "Illustrative photo",
   "details_photo": "Photo:",
   "details_show_photo": "Show photo {{n}}",
   "details_source": "Source:",

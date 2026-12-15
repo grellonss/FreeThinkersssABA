@@ -467,7 +467,7 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
                     .Where(c => c.Municipality == cleanCity && c.Category == normalizedCategory && c.Language == langCode)
                     .ToListAsync())
                 .Select(c => FromPayload(c.JsonPayload)).OfType<EppoiUnifiedCardDTO>().ToList();
-            if (cached.Count >= 3) return cached;
+            if (cached.Count >= 3) return WithGenericImages(cached);
 
             // 3. Fonti dal vivo. Nessun riempitivo: se non c'è niente, la categoria resta vuota.
             var results = isItalian
@@ -490,7 +490,13 @@ namespace CulturalGuideBACKEND.Services.SwaggerEppoiService
             // Prima le schede con foto
             results = results.OrderByDescending(r => r.ImagePath != null).ToList();
             await SaveCardsToDbAsync(results, cleanCity, normalizedCategory, langCode);
-            return results;
+            return WithGenericImages(results);
+
+            List<EppoiUnifiedCardDTO> WithGenericImages(List<EppoiUnifiedCardDTO> cards)
+            {
+                foreach (var card in cards) card.GenericImage = LocalPlaces.GenericFor(card.EntityName, normalizedCategory);
+                return cards;
+            }
         }
 
         public static bool SamePlace(EppoiUnifiedCardDTO a, EppoiUnifiedCardDTO b, string city)

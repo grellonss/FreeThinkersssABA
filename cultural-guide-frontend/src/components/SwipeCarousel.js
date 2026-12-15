@@ -452,7 +452,7 @@ export function SwipeCarousel({
                                     <div key={card.id} className="flex h-full w-full justify-center outline-none">
                                         <article className={CARD}>
                                             <div className={CARD_IMAGE}>
-                                                <PlaceImage src={card.images[0]?.url} />
+                                                <PlaceImage srcs={card.images.map((image) => image.url)} generic={card.genericImage?.url} category={card.category} />
                                                 <span className={`absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-xl bg-white dark:bg-gray-900 px-3 py-1 text-sm font-semibold ${theme.text}`}>
                                                     {t(`cat_${card.type}`, card.type)}
                                                 </span>

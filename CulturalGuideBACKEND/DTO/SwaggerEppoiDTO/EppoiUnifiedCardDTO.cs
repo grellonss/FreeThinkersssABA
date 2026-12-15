@@ -8,6 +8,8 @@ namespace CulturalGuideBACKEND.DTO.SwaggerEppoiDTO
         public string? EntityName { get; set; }
         public string? ImagePath { get; set; }
         public List<CardImage> Images { get; set; } = new();
+        // Foto di un posto dello stesso tipo: il frontend la mostra, con etichetta, solo se mancano le foto vere
+        public CardImage? GenericImage { get; set; }
         public string? BadgeText { get; set; }
         public string? Address { get; set; }
 

@@ -16,13 +16,25 @@ namespace CulturalGuideBACKEND.Tests.Services
                 foreach (var text in new[] { p.Name, p.Badge, p.Description, p.Notice }.OfType<Dictionary<string, string>>())
                     new[] { "it", "en", "de" }.Should().OnlyContain(l => !string.IsNullOrWhiteSpace(text.GetValueOrDefault(l)), p.Id);
                 p.SourceUrl.Should().StartWith("https://", p.Id);
-                foreach (var photo in p.Images ?? new())
-                {
-                    photo.Url.Should().Contain("wikimedia.org", p.Id);
-                    photo.Author.Should().NotBeNullOrWhiteSpace(p.Id);
-                    photo.License.Should().NotBeNullOrWhiteSpace(p.Id);
-                }
             }
+            foreach (var photo in LocalPlaces.Data.Places.SelectMany(p => p.Images ?? new()).Concat(LocalPlaces.Data.GenericImages.Values.SelectMany(x => x)))
+            {
+                photo.Url.Should().Contain("wikimedia.org");
+                photo.Author.Should().NotBeNullOrWhiteSpace(photo.Url);
+                photo.License.Should().NotBeNullOrWhiteSpace(photo.Url);
+            }
+        }
+
+        [Fact]
+        public void Every_place_has_a_generic_photo_kept_apart_from_its_own()
+        {
+            var cards = LocalPlaces.For("Camerino", "en").Concat(LocalPlaces.For("Olten", "en")).Select(x => x.Card).ToList();
+            cards.Should().OnlyContain(c => c.GenericImage != null && (c.ImagePath == null) == (c.Images.Count == 0));
+            LocalPlaces.GenericFor("Santa Maria del Soccorso, Petriolo", "art-culture").Should().Be(LocalPlaces.Data.GenericImages["Church"][0]);
+            LocalPlaces.GenericFor("Palazzo Buonaccorsi", "art-culture").Should().NotBeNull();
+
+            var restaurants = LocalPlaces.For("Camerino", "en").Select(x => x.Card).Where(c => c.BadgeText == "Restaurant").ToList();
+            restaurants.Zip(restaurants.Skip(1)).Should().OnlyContain(x => x.First.GenericImage != x.Second.GenericImage);
         }
 
         [Fact]

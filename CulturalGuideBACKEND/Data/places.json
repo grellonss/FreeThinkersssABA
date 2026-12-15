@@ -1,5 +1,545 @@
 {
   "checkedOn": "2026-12-14",
+  "genericImages": {
+    "Restaurant": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Trattoria_Da_Antonio%2C_Warsaw_Ochota_03.jpg/960px-Trattoria_Da_Antonio%2C_Warsaw_Ochota_03.jpg",
+        "author": "Kgbo",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Trattoria_Da_Antonio,_Warsaw_Ochota_03.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Table_setting_in_a_restaurant.JPG/960px-Table_setting_in_a_restaurant.JPG",
+        "author": "Mattes",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Table_setting_in_a_restaurant.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Trattoria_Da_Antonio%2C_Warsaw_Ochota_04.jpg/960px-Trattoria_Da_Antonio%2C_Warsaw_Ochota_04.jpg",
+        "author": "Kgbo",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Trattoria_Da_Antonio,_Warsaw_Ochota_04.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/White_tablecloth_on_restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/960px-White_tablecloth_on_restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:White_tablecloth_on_restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+      }
+    ],
+    "Café": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cornetto_e_cappuccino.jpg/960px-Cornetto_e_cappuccino.jpg",
+        "author": "Ensahequ",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cornetto_e_cappuccino.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Espresso_machine_and_counter_of_a_coffee_bar_in_Rome.jpg/960px-Espresso_machine_and_counter_of_a_coffee_bar_in_Rome.jpg",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Espresso_machine_and_counter_of_a_coffee_bar_in_Rome.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg/960px-Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg",
+        "author": "Blackcat, Danyele",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg"
+      }
+    ],
+    "Bar": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Aperol_Spritz_-_Santa_Ynez_Kitchen_-_Sarah_Stierch.jpg/960px-Aperol_Spritz_-_Santa_Ynez_Kitchen_-_Sarah_Stierch.jpg",
+        "author": "Missvain",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Aperol_Spritz_-_Santa_Ynez_Kitchen_-_Sarah_Stierch.jpg"
+      }
+    ],
+    "Pub": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Beer_taps.jpg/960px-Beer_taps.jpg",
+        "author": "Bruno Girin",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Beer_taps.jpg"
+      }
+    ],
+    "Takeaway": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Alice_Pizza_Piola_3.jpg/960px-Alice_Pizza_Piola_3.jpg",
+        "author": "Saggittarius A",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Alice_Pizza_Piola_3.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Pizza_al_taglio_at_restaurant_Red_Onion.jpg/960px-Pizza_al_taglio_at_restaurant_Red_Onion.jpg",
+        "author": "JIP",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pizza_al_taglio_at_restaurant_Red_Onion.jpg"
+      }
+    ],
+    "Supermarket": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Aisle_in_L_Intermarche_supermarket_in_Quebec_City.jpg/960px-Aisle_in_L_Intermarche_supermarket_in_Quebec_City.jpg",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Aisle_in_L_Intermarche_supermarket_in_Quebec_City.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Interior_of_a_%D0%9A%D0%90%D0%9C_supermarket_in_Skopje%2C_2026.jpg/960px-Interior_of_a_%D0%9A%D0%90%D0%9C_supermarket_in_Skopje%2C_2026.jpg",
+        "author": "Bdx",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_%D0%9A%D0%90%D0%9C_supermarket_in_Skopje,_2026.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Fruits_and_vegetables_displayed_for_sale_in_Spar_Supermarket_in_Tj%C3%B8me%2C_Norway._2018-12-16_A.jpg/960px-Fruits_and_vegetables_displayed_for_sale_in_Spar_Supermarket_in_Tj%C3%B8me%2C_Norway._2018-12-16_A.jpg",
+        "author": "Wolfmann",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fruits_and_vegetables_displayed_for_sale_in_Spar_Supermarket_in_Tj%C3%B8me,_Norway._2018-12-16_A.jpg"
+      }
+    ],
+    "Grocery shop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg/960px-2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg",
+        "author": "Dion Hinchcliffe",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg/960px-Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg"
+      }
+    ],
+    "Greengrocer": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Mercato_di_sant%27ambrogio%2C_ortofrutta_02.JPG/960px-Mercato_di_sant%27ambrogio%2C_ortofrutta_02.JPG",
+        "author": "sailko",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mercato_di_sant%27ambrogio,_ortofrutta_02.JPG"
+      }
+    ],
+    "Bakery": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Bread_at_a_Massachusetts_bakery.jpg/960px-Bread_at_a_Massachusetts_bakery.jpg",
+        "author": "Kurt Kaiser",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Bread_at_a_Massachusetts_bakery.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Bread_-_Ekmek.jpg/960px-Bread_-_Ekmek.jpg",
+        "author": "Zeynel Cebeci",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Bread_-_Ekmek.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Laugenbroetchen_und_Laugenbrezel.JPG/960px-Laugenbroetchen_und_Laugenbrezel.JPG",
+        "author": "RudolfSimon",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Laugenbroetchen_und_Laugenbrezel.JPG"
+      }
+    ],
+    "Pastry shop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Patisserie.jpg/960px-Patisserie.jpg",
+        "author": "M. Rehemtulla",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Patisserie.jpg"
+      }
+    ],
+    "Butcher": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Carnicer%C3%ADa%2C_carne_expuesta_para_su_venta.jpg/960px-Carnicer%C3%ADa%2C_carne_expuesta_para_su_venta.jpg",
+        "author": "Juan Emilio Prades Bel",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Carnicer%C3%ADa,_carne_expuesta_para_su_venta.jpg"
+      }
+    ],
+    "Bookshop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Interior_of_New_Edition_Bookshop_September_2025.jpg/960px-Interior_of_New_Edition_Bookshop_September_2025.jpg",
+        "author": "Nick-D",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Interior_of_New_Edition_Bookshop_September_2025.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Interior_of_Cantys_Bookshop_July_2022.jpg/960px-Interior_of_Cantys_Bookshop_July_2022.jpg",
+        "author": "Nick-D",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Cantys_Bookshop_July_2022.jpg"
+      }
+    ],
+    "Clothes shop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Clothing_racks_in_second_hand_shop%2C_Prague.jpg/960px-Clothing_racks_in_second_hand_shop%2C_Prague.jpg",
+        "author": "MAKY.OREL",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Clothing_racks_in_second_hand_shop,_Prague.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Clothes_and_armchair_at_K%C3%A4mp_Galleria_in_April_2024.jpg/960px-Clothes_and_armchair_at_K%C3%A4mp_Galleria_in_April_2024.jpg",
+        "author": "JIP",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Clothes_and_armchair_at_K%C3%A4mp_Galleria_in_April_2024.jpg"
+      }
+    ],
+    "Copy shop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sharp_MX-7500_photocopier.jpg/960px-Sharp_MX-7500_photocopier.jpg",
+        "author": "Baron Maddock",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sharp_MX-7500_photocopier.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Konica_Minolta_Bizhub_C454e_photocopier.jpg/960px-Konica_Minolta_Bizhub_C454e_photocopier.jpg",
+        "author": "Baron Maddock",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Konica_Minolta_Bizhub_C454e_photocopier.jpg"
+      }
+    ],
+    "Stationery shop": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/001_2019_12_03_Bueromaterial.jpg/960px-001_2019_12_03_Bueromaterial.jpg",
+        "author": "Friedrich Haag",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:001_2019_12_03_Bueromaterial.jpg"
+      }
+    ],
+    "Household and toiletries": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Langenstein%27s_Supermarket_Uptown_New_Orleans%2C_Center_aisle%2C_March_2021_01.jpg/960px-Langenstein%27s_Supermarket_Uptown_New_Orleans%2C_Center_aisle%2C_March_2021_01.jpg",
+        "author": "Infrogmation of New Orleans",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Langenstein%27s_Supermarket_Uptown_New_Orleans,_Center_aisle,_March_2021_01.jpg"
+      }
+    ],
+    "Laundry": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Coin_Dryer_at_Motomachi_Coin_Laundry_Kadoma.jpg/960px-Coin_Dryer_at_Motomachi_Coin_Laundry_Kadoma.jpg",
+        "author": "Mr.ちゅらさん",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Coin_Dryer_at_Motomachi_Coin_Laundry_Kadoma.jpg"
+      }
+    ],
+    "Hotel": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Hotel_Italia_Palace_Luxury_bedroom.jpg/960px-Hotel_Italia_Palace_Luxury_bedroom.jpg",
+        "author": "Albergo Italia SRL",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Hotel_Italia_Palace_Luxury_bedroom.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Galatina%2C_Hotel_Hermitage_%283%29.jpg/960px-Galatina%2C_Hotel_Hermitage_%283%29.jpg",
+        "author": "Palickap",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Galatina,_Hotel_Hermitage_(3).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Hotel_room_in_Rome_with_red_and_yellow_tapestry.jpg/960px-Hotel_room_in_Rome_with_red_and_yellow_tapestry.jpg",
+        "author": "Alex Sirac",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Hotel_room_in_Rome_with_red_and_yellow_tapestry.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mercure_hotel_taksim.jpg/960px-Mercure_hotel_taksim.jpg",
+        "author": "Amin",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mercure_hotel_taksim.jpg"
+      }
+    ],
+    "Guest house": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Room_in_the_CitizenM_hotel_Rome_November_2024.jpg/960px-Room_in_the_CitizenM_hotel_Rome_November_2024.jpg",
+        "author": "Nick-D",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Room_in_the_CitizenM_hotel_Rome_November_2024.jpg"
+      }
+    ],
+    "Religious guest house": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Hotel_room_at_Colomba_doro_hotel_in_Verona.jpg/960px-Hotel_room_at_Colomba_doro_hotel_in_Verona.jpg",
+        "author": "Alex Sirac",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Hotel_room_at_Colomba_doro_hotel_in_Verona.jpg"
+      }
+    ],
+    "Museum": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Cuneo%2C_Museo_Diocesano_San_Sebastiano%2C_interno%2C_sala_di_San_Sebastiano%2C_veduta_d%27insieme.jpg/960px-Cuneo%2C_Museo_Diocesano_San_Sebastiano%2C_interno%2C_sala_di_San_Sebastiano%2C_veduta_d%27insieme.jpg",
+        "author": "Sonia Ponzo",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cuneo,_Museo_Diocesano_San_Sebastiano,_interno,_sala_di_San_Sebastiano,_veduta_d%27insieme.jpg"
+      }
+    ],
+    "Sport": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Sports_Hall%2C_interior%2C_2020_G%C3%B6d.jpg/960px-Sports_Hall%2C_interior%2C_2020_G%C3%B6d.jpg",
+        "author": "Globetrotter19",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sports_Hall,_interior,_2020_G%C3%B6d.jpg"
+      }
+    ],
+    "Local sweet": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Almond-2190456.jpg/960px-Almond-2190456.jpg",
+        "author": "Hyuki",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Almond-2190456.jpg"
+      }
+    ],
+    "Mountain": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Monti_Sibillini.jpg/960px-Monti_Sibillini.jpg",
+        "author": "Alessandro Mangione",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Monti_Sibillini.jpg"
+      }
+    ],
+    "Arboretum": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Trees_in_Derby_Arboretum_%2801%29.jpg/960px-Trees_in_Derby_Arboretum_%2801%29.jpg",
+        "author": "Doyle of London",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Trees_in_Derby_Arboretum_(01).jpg"
+      }
+    ],
+    "Cycle route": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Monti_Sibillini_1.jpg/960px-Monti_Sibillini_1.jpg",
+        "author": "Piergiacomo Pagano",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Monti_Sibillini_1.jpg"
+      }
+    ],
+    "Long-distance walk": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vallelunga_%28Monti_Sibillini%29.jpg/960px-Vallelunga_%28Monti_Sibillini%29.jpg",
+        "author": "FedeGrad",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Vallelunga_(Monti_Sibillini).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mount_Porche.jpg/960px-Mount_Porche.jpg",
+        "author": "Simone Mencarelli",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mount_Porche.jpg"
+      }
+    ],
+    "Information": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pertisau_tourist_information_office.jpg/960px-Pertisau_tourist_information_office.jpg",
+        "author": "ArticCynda",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pertisau_tourist_information_office.jpg"
+      }
+    ],
+    "camerino-festa-torrone": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tureck%C3%BD_med.jpg/960px-Tureck%C3%BD_med.jpg",
+        "author": "647264",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tureck%C3%BD_med.jpg"
+      }
+    ],
+    "camerino-corsa-alla-spada": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/MAZZARINO_Corteo_storico_Seicentesco_Carafa_01.jpg/960px-MAZZARINO_Corteo_storico_Seicentesco_Carafa_01.jpg",
+        "author": "Hiron1986",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:MAZZARINO_Corteo_storico_Seicentesco_Carafa_01.jpg"
+      }
+    ],
+    "camerino-fonte-figareto": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Il_paradiso_della_porta_accanto_-_Flickr_-_enrico.pighetti.jpg/960px-Il_paradiso_della_porta_accanto_-_Flickr_-_enrico.pighetti.jpg",
+        "author": "Enrico Pighetti",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Il_paradiso_della_porta_accanto_-_Flickr_-_enrico.pighetti.jpg"
+      }
+    ],
+    "osm-node-10964424827": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Doner_kebab_takeaway_focus_1.jpg/960px-Doner_kebab_takeaway_focus_1.jpg",
+        "author": "Acabashi",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Doner_kebab_takeaway_focus_1.jpg"
+      }
+    ],
+    "osm-node-10994519726": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tagliatelle_al_ragu_Bolognese.jpg/960px-Tagliatelle_al_ragu_Bolognese.jpg",
+        "author": "Petar Milošević",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_ragu_Bolognese.jpg"
+      }
+    ],
+    "osm-node-11524573535": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tagliatelle_bolognese_at_Il_Forno.jpg/960px-Tagliatelle_bolognese_at_Il_Forno.jpg",
+        "author": "JIP",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tagliatelle_bolognese_at_Il_Forno.jpg"
+      }
+    ],
+    "Castle": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg",
+        "author": "Mongolo1984",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_01.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Camerino_-_Rocca_d%27Ajello_esterno_003.jpg/960px-Camerino_-_Rocca_d%27Ajello_esterno_003.jpg",
+        "author": "Cristina Morettini 95",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Rocca_d%27Ajello_esterno_003.jpg"
+      }
+    ],
+    "Fortress and garden": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg",
+        "author": "Mongolo1984",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_01.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Camerino_-_Rocca_d%27Ajello_esterno_003.jpg/960px-Camerino_-_Rocca_d%27Ajello_esterno_003.jpg",
+        "author": "Cristina Morettini 95",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Rocca_d%27Ajello_esterno_003.jpg"
+      }
+    ],
+    "Church": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sanvenanzio.basilica.JPG/960px-Sanvenanzio.basilica.JPG",
+        "author": "Tuvok89",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sanvenanzio.basilica.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camerino_-_Duomo_di_Camerino_-_0034.JPG/960px-Camerino_-_Duomo_di_Camerino_-_0034.JPG",
+        "author": "Diego Baglieri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Duomo_di_Camerino_-_0034.JPG"
+      }
+    ],
+    "Former church": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sanvenanzio.basilica.JPG/960px-Sanvenanzio.basilica.JPG",
+        "author": "Tuvok89",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sanvenanzio.basilica.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Camerino_-_Duomo_di_Camerino_-_0034.JPG/960px-Camerino_-_Duomo_di_Camerino_-_0034.JPG",
+        "author": "Diego Baglieri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Camerino_-_Duomo_di_Camerino_-_0034.JPG"
+      }
+    ],
+    "Monastery and museum": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sanvenanzio.basilica.JPG/960px-Sanvenanzio.basilica.JPG",
+        "author": "Tuvok89",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sanvenanzio.basilica.JPG"
+      }
+    ],
+    "Renaissance palace": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg/960px-Cammino_Francescano_della_Marca%2C_Camerino%2C_Rocca_Varano%2C_veduta_01.jpg",
+        "author": "Mongolo1984",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Camerino,_Rocca_Varano,_veduta_01.jpg"
+      }
+    ],
+    "Theatre": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Palazzo_Ducale_%28Camerino%29_04.jpg/960px-Palazzo_Ducale_%28Camerino%29_04.jpg",
+        "author": "Elisa.rolle",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_(Camerino)_04.jpg"
+      }
+    ],
+    "Lake": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Monti_Sibillini.jpg/960px-Monti_Sibillini.jpg",
+        "author": "Alessandro Mangione",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Monti_Sibillini.jpg"
+      }
+    ],
+    "Nature reserve": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vallelunga_%28Monti_Sibillini%29.jpg/960px-Vallelunga_%28Monti_Sibillini%29.jpg",
+        "author": "FedeGrad",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Vallelunga_(Monti_Sibillini).jpg"
+      }
+    ],
+    "Botanical garden": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Trees_in_Derby_Arboretum_%2801%29.jpg/960px-Trees_in_Derby_Arboretum_%2801%29.jpg",
+        "author": "Doyle of London",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Trees_in_Derby_Arboretum_(01).jpg"
+      }
+    ],
+    "Walk": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vallelunga_%28Monti_Sibillini%29.jpg/960px-Vallelunga_%28Monti_Sibillini%29.jpg",
+        "author": "FedeGrad",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Vallelunga_(Monti_Sibillini).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mount_Porche.jpg/960px-Mount_Porche.jpg",
+        "author": "Simone Mencarelli",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mount_Porche.jpg"
+      }
+    ],
+    "Cured meat": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg/960px-2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg",
+        "author": "Dion Hinchcliffe",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2019-10-07_charcuterie_store_in_Barcelona_jammed_to_the_rafters_with_dry_cured_meats_and_sausages.jpg"
+      }
+    ],
+    "Local dish": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Table_setting_in_a_restaurant.JPG/960px-Table_setting_in_a_restaurant.JPG",
+        "author": "Mattes",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Table_setting_in_a_restaurant.JPG"
+      }
+    ],
+    "Wine": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Table_setting_in_a_restaurant.JPG/960px-Table_setting_in_a_restaurant.JPG",
+        "author": "Mattes",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Table_setting_in_a_restaurant.JPG"
+      }
+    ],
+    "art-culture": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Palazzo_Ducale_%28Camerino%29_04.jpg/960px-Palazzo_Ducale_%28Camerino%29_04.jpg",
+        "author": "Elisa.rolle",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_(Camerino)_04.jpg"
+      }
+    ],
+    "nature": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Monti_Sibillini.jpg/960px-Monti_Sibillini.jpg",
+        "author": "Alessandro Mangione",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Monti_Sibillini.jpg"
+      }
+    ]
+  },
   "places": [
     {
       "id": "camerino-rocca-borgesca",

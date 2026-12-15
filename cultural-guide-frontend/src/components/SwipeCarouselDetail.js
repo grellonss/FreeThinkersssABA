@@ -22,6 +22,7 @@ const LINK = `break-words font-semibold underline underline-offset-4 ${theme.tex
 export function SwipeCarouselDetail({ item, onClose }) {
     const { t, i18n } = useTranslation();
     const [photo, setPhoto] = useState(0);
+    const [broken, setBroken] = useState([]);
 
     // Esc chiude il dettaglio, come le altre finestre dell'app
     useEffect(() => {
@@ -32,7 +33,8 @@ export function SwipeCarouselDetail({ item, onClose }) {
 
     const current = item.images[photo];
     const hours = formatOpeningHours(item.openingHours, i18n.language, t);
-    const credit = current && [current.author, current.license].filter(Boolean).join(", ");
+    const shown = [current, item.genericImage].find((image) => image && !broken.includes(image.url));
+    const credit = shown && [shown.author, shown.license].filter(Boolean).join(", ");
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -56,13 +58,13 @@ export function SwipeCarouselDetail({ item, onClose }) {
 
                 {/* Foto */}
                 <div className="w-full flex-shrink-0 md:w-1/2">
-                    <div className={`aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800 ${current ? "" : "max-h-40 w-full md:max-h-none"}`}>
-                        <PlaceImage src={current?.url} alt={item.title} />
+                    <div className={`aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-800 ${shown ? "" : "max-h-40 w-full md:max-h-none"}`}>
+                        <PlaceImage srcs={current ? [current.url] : []} generic={item.genericImage?.url} category={item.category} alt={item.title} onBroken={(url) => setBroken((urls) => [...urls, url])} />
                     </div>
                     {credit && (
                         <p className="px-4 pt-2 text-sm text-gray-500 dark:text-gray-400">
                             {t("details_photo")}{" "}
-                            {current.page ? <a href={current.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{credit}</a> : credit}
+                            {shown.page ? <a href={shown.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{credit}</a> : credit}
                         </p>
                     )}
                     {item.images.length > 1 && (
